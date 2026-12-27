@@ -263,6 +263,11 @@
             Guía Interactiva Offline · 4º de la ESO
           </span>
           <h1 class="text-4xl sm:text-5xl font-extrabold text-marista-dark tracking-tight mb-4">Super Guia J</h1>
+          <div class="mb-4">
+            <button onclick="openTutorialModal()" class="inline-flex items-center gap-2 bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300 font-extrabold text-sm px-5 py-2.5 rounded-2xl shadow-sm transition">
+              📖 ¿Cómo usar este material para estudiar?
+            </button>
+          </div>
           <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto">
             Aprende paso a paso, sin saltarte ni el paso más obvio. Cada tema tiene <strong>las secciones que necesita para ser claro</strong> y siempre termina con su apartado de <strong>Repaso / Modo Examen</strong>.
           </p>
@@ -1243,6 +1248,37 @@
     </div>
   </footer>
 
+  <!-- MODAL TUTORIAL / CÓMO ESTUDIAR -->
+  <div id="tutorial-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 flex flex-col max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xl font-extrabold text-marista-dark">📖 Cómo estudiar con Super Guia J</h3>
+        <button onclick="closeTutorialModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold leading-none">&times;</button>
+      </div>
+      <div class="space-y-3 text-sm text-slate-700">
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5">
+          <p class="font-extrabold text-marista-dark">1️⃣ Empieza por la teoría "Desde 0"</p>
+          <p class="text-xs mt-1">No vayas directo a los ejercicios. Lee primero las reglas básicas, los avisos de errores típicos y prueba los simuladores interactivos (Ruffini, Gauss, Radicales, Intervalos).</p>
+        </div>
+        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3.5">
+          <p class="font-extrabold text-rose-900">2️⃣ Mira los vídeos si te atascas</p>
+          <p class="text-xs mt-1">En cada apartado tienes vídeos en español de 4º ESO con el mismo método que los apuntes de clase.</p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5">
+          <p class="font-extrabold text-amber-900">3️⃣ Haz los ejercicios en papel primero</p>
+          <p class="text-xs mt-1">Escribe tu respuesta en la caja y pulsa <strong>Comprobar</strong>. Si quieres verificar el resultado oficial, pulsa <strong>👁️ Ver resultado (PDF)</strong> y compáralo con tu cuaderno.</p>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+          <p class="font-extrabold text-emerald-900">4️⃣ Ponte a prueba con el Modo Examen</p>
+          <p class="text-xs mt-1">Al final de cada tema tienes un apartado de <strong>Repaso / Modo Examen</strong> y en Cálculo el bloque de <strong>Exámenes Reales</strong>.</p>
+        </div>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button onclick="closeTutorialModal()" class="bg-marista hover:bg-marista-light text-white text-sm font-bold px-6 py-2.5 rounded-xl shadow transition">¡Entendido, a estudiar!</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL AGENT.MD -->
   <div id="agent-md-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 flex flex-col max-h-[85vh]">
@@ -1255,11 +1291,15 @@
 
 1. Todo el contenido debe estar en un único archivo HTML autocontenido (`index.html`), sin dependencias locales externas (solo Tailwind CDN y Google Fonts).
 2. Sin referencias a "Maristas" ni nombres de centros educativos.
-3. Explicaciones paso a paso pensadas para alguien que empieza desde cero (nivel principiante, claro y visual).
+3. Explicaciones paso a paso pensadas para alguien que empieza desde cero (nivel principiante, claro y visual), incluyendo hasta los pasos obvios.
 4. Priorizar el aprendizaje antes que los ejercicios: el alumno debe aprender primero las reglas básicas, conceptos fundamentales y posibles errores típicos antes de practicar.
-5. En los ejercicios: mostrar siempre el enunciado en el HTML y un botón "Ver resultado (PDF)" para poder comprobar la respuesta oficial del profesor.
-5. Avisos motivadores activados por defecto desde el inicio.
-6. Progreso guardado en `localStorage` del navegador.</textarea>
+5. Formato matemático real: raíces (`.math-root`) con barra superior cubriendo todo el radicando y fracciones (`.math-frac`) apiladas (numerador arriba, línea en medio, denominador abajo).
+6. En cada sección de Cálculo: incluir vídeos recomendados de YouTube en español (4º ESO, mismo método que los apuntes) con tarjetas grandes y visibles.
+7. En los ejercicios: mostrar siempre el enunciado en el HTML y un botón "Ver resultado (PDF)" para comprobar la respuesta oficial; en Exámenes Reales mostrar solo el nombre del PDF y la página (sin enlaces rotos a PDFs).
+8. Navegación limpia: ocultar el botón "Volver al Panel de Temas" al entrar en una subsección.
+9. Diseño responsive adaptado a móvil (botones y campos con altura táctil >= 44px, tablas con scroll horizontal).
+10. Tutorial inicial automático en la primera visita y botón "¿Cómo usar este material para estudiar?" bajo el título principal.
+11. Avisos motivadores activados por defecto desde el inicio y progreso guardado en `localStorage`.</textarea>
       <div class="mt-4 flex justify-end gap-2">
         <button onclick="navigator.clipboard.writeText(document.getElementById('agent-md-content').value).then(()=>showToast('agent.md copiado al portapapeles'))" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2 rounded-xl transition">📋 Copiar todo</button>
         <button onclick="document.getElementById('agent-md-modal').classList.add('hidden')" class="bg-marista text-white text-sm font-bold px-5 py-2 rounded-xl">Cerrar</button>
@@ -2052,14 +2092,22 @@
             </div>
             <span class="text-xs font-bold text-marista bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">📄 CORRECCIÓN ,EXÁMENES.pdf · Pág. ${ex.page}</span>
           </div>
-          <p class="font-extrabold text-slate-800 text-sm sm:text-base my-2">${ex.title}</p>
+          <p class="font-extrabold text-slate-800 text-sm sm:text-base my-2">${formatMathHTML(ex.title)}</p>
           <button onclick="document.getElementById('rx-sol-${ex.id}').classList.toggle('hidden')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">👁️ Ver corrección</button>
           <div id="rx-sol-${ex.id}" class="hidden mt-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-sm text-emerald-950">
             <ol class="list-decimal list-inside space-y-1 mb-2">${ex.steps.map(s => `<li>${s}</li>`).join('')}</ol>
-            <p class="font-extrabold text-emerald-900">Resultado: ${ex.result}</p>
+            <p class="font-extrabold text-emerald-900">Resultado: ${formatMathHTML(ex.result)}</p>
           </div>
         </div>
       `).join('');
+    }
+
+    function openTutorialModal() {
+      document.getElementById('tutorial-modal')?.classList.remove('hidden');
+    }
+    function closeTutorialModal() {
+      document.getElementById('tutorial-modal')?.classList.add('hidden');
+      try { localStorage.setItem('superguia_tutorial_seen', '1'); } catch (e) {}
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -2073,6 +2121,9 @@
       generateExamSet('random'); generateTema2ExamSet('random'); generateTema3ExamSet('random'); generateTema4ExamSet('random'); generateFyq1ExamSet('random');
       generateRealExamSet();
       updateProgressUI();
+      try {
+        if (!localStorage.getItem('superguia_tutorial_seen')) openTutorialModal();
+      } catch (e) {}
     });
   </script>
 </body>
