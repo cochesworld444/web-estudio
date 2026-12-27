@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Guia J — 4º ESO Maristas Cartagena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            marista: {
+              dark: '#002B54',
+              DEFAULT: '#004A8F',
+              light: '#0072CE',
+              sky: '#E6F2FB',
+              gold: '#F59E0B',
+              goldSoft: '#FEF3C7',
+              teal: '#0D9488',
+              tealSoft: '#CCFBF1'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --marista-dark: #002B54;
+      --marista-main: #004A8F;
+      --marista-light: #0072CE;
+      --marista-sky: #E6F2FB;
+      --marista-gold: #F59E0B;
+      --bg-page: #D6E4F2;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(180deg, #CFE0F0 0%, #DCE9F5 50%, #C8DBED 100%);
+      background-attachment: fixed;
+      color: #1E293B;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .marista-header-bg {
+      background: linear-gradient(135deg, #002B54 0%, #004A8F 60%, #0072CE 100%);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.35s ease-out forwards;
+    }
+
+    .strike-anim {
+      position: relative;
+      display: inline-block;
+      transition: all 0.4s ease;
+    }
+    .strike-anim::after {
+      content: '';
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 50%;
+      height: 3px;
+      background-color: #E11D48;
+      transform: scaleX(0) rotate(-12deg);
+      transform-origin: left center;
+      transition: transform 0.5s ease;
+      border-radius: 2px;
+    }
+    .strike-anim.cancelled {
+      opacity: 0.45;
+      color: #94A3B8;
+    }
+    .strike-anim.cancelled::after {
+      transform: scaleX(1) rotate(-12deg);
+    }
+
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2rem;
+      font-weight: 600;
+    }
+    .math-frac .num {
+      border-bottom: 2px solid currentColor;
+      padding: 0 0.35rem 0.1rem;
+      line-height: 1.15;
+    }
+    .math-frac .den {
+      padding: 0.1rem 0.35rem 0;
+      line-height: 1.15;
+    }
+
+    .formula-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 0.75rem;
+      padding: 0.35rem 0.7rem;
+      display: inline-block;
+    }
+
+    .tontos-box {
+      display: none;
+      animation: fadeSlideIn 0.3s ease-out forwards;
+    }
+    .tontos-box.open {
+      display: block;
+    }
+
+    .ruffini-cell {
+      transition: all 0.35s ease;
+      min-width: 2.6rem;
+      text-align: center;
+      padding: 0.45rem 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      border-radius: 0.5rem;
+    }
+    .ruffini-highlight {
+      background-color: #FEF3C7 !important;
+      color: #92400E !important;
+      box-shadow: 0 0 0 2px #F59E0B;
+      transform: scale(1.06);
+    }
+
+    .gauss-zero {
+      background-color: #DCFCE7 !important;
+      color: #166534 !important;
+      border-color: #22C55E !important;
+      font-weight: 800;
+    }
+
+    .view-section {
+      display: none;
+    }
+    .view-section.active {
+      display: block;
+      animation: fadeSlideIn 0.35s ease-out forwards;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #E2E8F0; }
+    ::-webkit-scrollbar-thumb { background: #94A3B8; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748B; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================== CABECERA GLOBAL ===================== -->
+  <header class="marista-header-bg text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none group">
+        <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/30 flex items-center justify-center shadow-inner group-hover:bg-white/25 transition">
+          <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" aria-hidden="true">
+            <path d="M20 3L34 8V20C34 29 27.5 34.5 20 37C12.5 34.5 6 29 6 20V8L20 3Z" fill="#FFFFFF" fill-opacity="0.95"/>
+            <path d="M20 7L30 10.6V19.6C30 26.2 25.3 30.4 20 32.3C14.7 30.4 10 26.2 10 19.6V10.6L20 7Z" fill="#004A8F"/>
+            <path d="M13 24V15L20 20L27 15V24" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="12" r="1.8" fill="#FBBF24"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block text-lg sm:text-xl font-extrabold tracking-tight leading-none">Super Guia J</span>
+          <span class="block text-[11px] sm:text-xs text-sky-200 font-medium mt-0.5">4º ESO · Estilo Maristas Cartagena</span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+        <div class="bg-white/15 backdrop-blur px-3 py-1.5 rounded-xl flex items-center gap-2 border border-white/20">
+          <span class="text-amber-300 text-base">🔥</span>
+          <div>
+            <span id="stat-days" class="font-bold">0</span>
+            <span class="text-sky-100 hidden sm:inline"> días activos</span>
+          </div>
+        </div>
+        <div class="bg-white/15 backdrop-blur px-3 py-1.5 rounded-xl flex items-center gap-2 border border-white/20">
+          <span class="text-emerald-300 text-base">✅</span>
+          <div>
+            <span id="stat-topics" class="font-bold">0/32</span>
+            <span class="text-sky-100 hidden sm:inline"> vistos</span>
+          </div>
+        </div>
+        <div class="bg-white/15 backdrop-blur px-3 py-1.5 rounded-xl flex items-center gap-2 border border-white/20">
+          <span class="text-sky-200 text-base">🏆</span>
+          <div>
+            <span id="stat-points" class="font-bold">0</span>
+            <span class="text-sky-100 hidden sm:inline"> pts</span>
+          </div>
+        </div>
+        <button onclick="openProgressModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-3 py-1.5 rounded-xl shadow transition flex items-center gap-1.5">
+          <span>Mi Progreso</span>
+        </button>
+        <button onclick="openFocusModal()" id="focus-header-btn" class="bg-white/15 hover:bg-white/25 text-white font-bold px-3 py-1.5 rounded-xl border border-white/25 transition flex items-center gap-1.5" title="Configurar avisos motivadores con sonido">
+          <span>🔔</span>
+          <span id="focus-status-label" class="hidden md:inline">Avisos OFF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- VISTA 1: HOME -->
+    <section id="view-home" class="view-section active">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10 text-center mb-8 relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-sky-100 opacity-70 pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-amber-100 opacity-60 pointer-events-none"></div>
+        <div class="relative z-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-marista font-bold text-xs uppercase tracking-wider mb-4">
+            Guía Interactiva Offline · 4º de la ESO
+          </span>
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-marista-dark tracking-tight mb-4">Super Guia J</h1>
+          <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto">
+            Aprende paso a paso, sin saltarte ni el paso más obvio. Cada tema tiene <strong>las secciones que necesita para ser claro</strong> y siempre termina con su apartado de <strong>Repaso / Modo Examen</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Elige tu asignatura</h2>
+        <span class="text-xs font-medium text-slate-500">Se guarda tu progreso automáticamente</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <button onclick="navigateTo('calculo')" class="text-left bg-white rounded-3xl border-2 border-marista/20 hover:border-marista shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group flex flex-col">
+          <div class="h-44 w-full bg-gradient-to-br from-marista-dark via-marista to-marista-light relative flex items-center justify-center p-6 overflow-hidden">
+            <span class="absolute top-3 left-5 text-white/15 text-4xl font-bold select-none">∫</span>
+            <span class="absolute bottom-3 right-6 text-white/15 text-4xl font-bold select-none">π</span>
+            <span class="absolute top-6 right-10 text-white/15 text-2xl font-bold select-none">x²</span>
+            <span class="absolute bottom-5 left-10 text-white/15 text-2xl font-bold select-none">√</span>
+            <svg viewBox="0 0 180 120" class="w-40 h-28 drop-shadow-lg group-hover:scale-105 transition-transform duration-300">
+              <line x1="20" y1="95" x2="165" y2="95" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="35" y1="15" x2="35" y2="108" stroke="#93C5FD" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M45 85 Q90 5 145 85" stroke="#FBBF24" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <circle cx="95" cy="45" r="5" fill="#FFFFFF"/>
+              <circle cx="60" cy="65" r="4" fill="#34D399"/>
+              <circle cx="130" cy="65" r="4" fill="#34D399"/>
+              <text x="108" y="28" fill="#FFFFFF" font-size="13" font-weight="bold" font-family="monospace">f(x) = x²</text>
+            </svg>
+            <span class="absolute top-3 right-3 bg-emerald-400 text-slate-900 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow">Disponible</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-2xl font-extrabold text-marista-dark group-hover:text-marista transition">Cálculo</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                Matemáticas B · 4º ESO. Polinomios, identidades notables, Ruffini, fracciones algebraicas, radicales, racionalización, Gauss, intervalos e inecuaciones.
+              </p>
+            </div>
+            <div class="mt-5 flex items-center justify-between">
+              <span class="text-xs font-bold text-marista bg-sky-50 px-3 py-1.5 rounded-xl border border-sky-200">Temas 1, 2, 3 y 4 completos</span>
+              <span class="text-marista font-bold text-sm group-hover:translate-x-1 transition-transform">Entrar →</span>
+            </div>
+          </div>
+        </button>
+
+        <button onclick="navigateTo('fyq')" class="text-left bg-white rounded-3xl border-2 border-teal-400/40 hover:border-teal-600 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group flex flex-col">
+          <div class="h-44 w-full bg-gradient-to-br from-teal-900 via-teal-700 to-emerald-500 relative flex items-center justify-center p-6 overflow-hidden">
+            <span class="absolute top-3 left-5 text-white/15 text-3xl font-bold select-none">H₂O</span>
+            <span class="absolute bottom-3 right-6 text-white/15 text-3xl font-bold select-none">SO₄²⁻</span>
+            <span class="absolute top-6 right-10 text-white/15 text-xl font-bold select-none">F=ma</span>
+            <svg viewBox="0 0 180 120" class="w-36 h-28 drop-shadow-lg group-hover:scale-105 transition-transform duration-300">
+              <circle cx="90" cy="60" r="18" fill="#FFFFFF" fill-opacity="0.9"/>
+              <text x="90" y="65" text-anchor="middle" fill="#0F766E" font-size="14" font-weight="bold">C</text>
+              <line x1="90" y1="42" x2="90" y2="22" stroke="#FBBF24" stroke-width="4"/>
+              <line x1="74" y1="68" x2="54" y2="82" stroke="#FBBF24" stroke-width="4"/>
+              <line x1="106" y1="68" x2="126" y2="82" stroke="#FBBF24" stroke-width="4"/>
+              <circle cx="90" cy="18" r="11" fill="#38BDF8"/>
+              <circle cx="48" cy="88" r="11" fill="#38BDF8"/>
+              <circle cx="132" cy="88" r="11" fill="#38BDF8"/>
+              <text x="90" y="22" text-anchor="middle" fill="#002B54" font-size="10" font-weight="bold">H</text>
+              <text x="48" y="92" text-anchor="middle" fill="#002B54" font-size="10" font-weight="bold">H</text>
+              <text x="132" y="92" text-anchor="middle" fill="#002B54" font-size="10" font-weight="bold">H</text>
+            </svg>
+            <span class="absolute top-3 right-3 bg-emerald-400 text-slate-900 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow">Disponible</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-2xl font-extrabold text-teal-900 group-hover:text-teal-700 transition">Física y Química</h3>
+              <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                4º ESO · Maristas Cartagena. Formulación inorgánica (compuestos binarios, ternarios, iones y sales) con práctica y refuerzo interactivo.
+              </p>
+            </div>
+            <div class="mt-5 flex items-center justify-between">
+              <span class="text-xs font-bold text-teal-800 bg-teal-50 px-3 py-1.5 rounded-xl border border-teal-200">Tema 1 completo</span>
+              <span class="text-teal-700 font-bold text-sm group-hover:translate-x-1 transition-transform">Entrar →</span>
+            </div>
+          </div>
+        </button>
+
+        <div class="bg-slate-100/80 rounded-3xl border-2 border-dashed border-slate-300 p-6 flex flex-col items-center justify-center text-center min-h-[280px]">
+          <div class="w-16 h-16 rounded-2xl bg-slate-200 flex items-center justify-center text-3xl mb-3">➕</div>
+          <h3 class="text-lg font-bold text-slate-500">Próxima asignatura</h3>
+          <p class="text-slate-400 text-sm mt-1 max-w-xs">Cuando quieras añadir otra materia, la pondremos aquí paso a paso.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: PANEL DE CÁLCULO -->
+    <section id="view-calculo" class="view-section">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-bold text-marista hover:text-marista-dark bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm transition">
+          ← Volver a Super Guia J
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Asignatura:</span>
+          <span class="bg-marista text-white text-xs font-bold px-3 py-1 rounded-full">Cálculo · 4º ESO</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-marista-dark">Panel de Temas de Cálculo</h2>
+        <p class="text-slate-600 mt-1 text-sm sm:text-base">
+          El número de secciones de cada tema es flexible según su contenido; la <strong>última sección de cada tema</strong> es siempre la de <strong>Repaso / Modo Examen</strong>.
+        </p>
+        <div class="mt-5">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+            <span>Progreso en Cálculo</span>
+            <span id="calculo-progress-text">0%</span>
+          </div>
+          <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+            <div id="calculo-progress-bar" class="h-full bg-gradient-to-r from-marista to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAPA DE EJERCICIOS -->
+      <div class="bg-white/95 rounded-3xl p-6 sm:p-8 shadow-md border-2 border-marista/25 mb-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-marista-dark">🟩🟥 Mapa de Ejercicios de Cálculo</h3>
+            <p class="text-sm text-slate-600 mt-0.5">Cada cuadrado pequeño es un ejercicio autocorregible. Pincha en cualquiera para ir directo a él.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300">Verde = Bien (+1 pt)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 border border-rose-300">Rojo = Mal</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-300">Gris = Pendiente</span>
+          </div>
+        </div>
+        <div class="bg-sky-50/80 border-2 border-dashed border-marista/30 rounded-2xl p-5">
+          <div id="exercises-big-square" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3"></div>
+          <div class="mt-4 pt-3 border-t border-marista/15 flex flex-wrap items-center justify-between gap-2 text-sm">
+            <span class="font-bold text-marista-dark">Total puntos: <span id="big-square-points" class="text-emerald-700 font-extrabold">0</span> / <span id="big-square-total">52</span></span>
+            <span id="big-square-summary" class="text-xs font-semibold text-slate-600">0 bien · 0 mal · 52 pendientes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjetas de Temas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <button onclick="navigateTo('tema1')" class="text-left bg-white rounded-3xl border-2 border-emerald-400 shadow-md hover:shadow-xl transition-all p-5 flex flex-col justify-between group relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-20 h-20 bg-emerald-50 rounded-bl-full -z-0"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-2.5 py-1 rounded-full">TEMA 1 · COMPLETO</span>
+              <span class="text-xl">📐</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-marista-dark group-hover:text-marista transition">Polinomios, Identidades y Fracciones</h3>
+            <p class="text-slate-600 text-xs mt-2">Animaciones, Ruffini, m.c.m., ejercicios resueltos y repaso interactivo.</p>
+          </div>
+          <div class="relative z-10 mt-5 flex items-center justify-between pt-3 border-t border-slate-100">
+            <span class="text-[11px] text-slate-500 font-medium">📄 2 PDFs</span>
+            <span class="font-extrabold text-emerald-700 text-xs group-hover:translate-x-1 transition-transform">Abrir →</span>
+          </div>
+        </button>
+
+        <button onclick="navigateTo('tema2')" class="text-left bg-white rounded-3xl border-2 border-sky-400 shadow-md hover:shadow-xl transition-all p-5 flex flex-col justify-between group relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-20 h-20 bg-sky-50 rounded-bl-full -z-0"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-sky-100 text-sky-800 text-[11px] font-extrabold px-2.5 py-1 rounded-full">TEMA 2 · COMPLETO</span>
+              <span class="text-xl">√</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-marista-dark group-hover:text-marista transition">Radicales y Racionalización</h3>
+            <p class="text-slate-600 text-xs mt-2">Potencias fraccionarias, suma/resta, índice común y racionalización paso a paso.</p>
+          </div>
+          <div class="relative z-10 mt-5 flex items-center justify-between pt-3 border-t border-slate-100">
+            <span class="text-[11px] text-slate-500 font-medium">📄 3 PDFs</span>
+            <span class="font-extrabold text-marista text-xs group-hover:translate-x-1 transition-transform">Abrir →</span>
+          </div>
+        </button>
+
+        <button onclick="navigateTo('tema3')" class="text-left bg-white rounded-3xl border-2 border-indigo-400 shadow-md hover:shadow-xl transition-all p-5 flex flex-col justify-between group relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-20 h-20 bg-indigo-50 rounded-bl-full -z-0"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-indigo-100 text-indigo-800 text-[11px] font-extrabold px-2.5 py-1 rounded-full">TEMA 3 · COMPLETO</span>
+              <span class="text-xl">🧮</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-marista-dark group-hover:text-marista transition">Método de Gauss (Sistemas 3×3)</h3>
+            <p class="text-slate-600 text-xs mt-2">Triangularización paso a paso, forma matricial y problemas resueltos (2 al 10).</p>
+          </div>
+          <div class="relative z-10 mt-5 flex items-center justify-between pt-3 border-t border-slate-100">
+            <span class="text-[11px] text-slate-500 font-medium">📄 2 PDFs</span>
+            <span class="font-extrabold text-indigo-700 text-xs group-hover:translate-x-1 transition-transform">Abrir →</span>
+          </div>
+        </button>
+
+        <button onclick="navigateTo('tema4')" class="text-left bg-white rounded-3xl border-2 border-amber-400 shadow-md hover:shadow-xl transition-all p-5 flex flex-col justify-between group relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-20 h-20 bg-amber-50 rounded-bl-full -z-0"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2.5 py-1 rounded-full">TEMA 4 · COMPLETO</span>
+              <span class="text-xl">📏</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-marista-dark group-hover:text-marista transition">Intervalos e Inecuaciones</h3>
+            <p class="text-slate-600 text-xs mt-2">Unión e intersección, 1º grado, polinómicas, racionales, sistemas y semiplanos.</p>
+          </div>
+          <div class="relative z-10 mt-5 flex items-center justify-between pt-3 border-t border-slate-100">
+            <span class="text-[11px] text-slate-500 font-medium">📄 4 PDFs</span>
+            <span class="font-extrabold text-amber-700 text-xs group-hover:translate-x-1 transition-transform">Abrir →</span>
+          </div>
+        </button>
+
+        <button onclick="navigateTo('examenes-extra')" class="text-left bg-gradient-to-br from-rose-50 to-orange-50 rounded-3xl border-2 border-rose-400 shadow-md hover:shadow-xl transition-all p-5 flex flex-col justify-between group relative overflow-hidden md:col-span-2 lg:col-span-4">
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="bg-rose-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full">TEMA EXTRA · EXÁMENES REALES</span>
+                <span class="text-xl">📝</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-marista-dark group-hover:text-rose-700 transition">Banco Aleatorio de Exámenes Corregidos</h3>
+              <p class="text-slate-600 text-xs sm:text-sm mt-1">Ejercicios reales mezclados al azar de <strong>CORRECCIÓN ,EXÁMENES.pdf</strong> (103 págs.) con botón para ver la corrección o abrir la página exacta del PDF.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold text-rose-800 bg-white/80 px-3 py-1.5 rounded-xl border border-rose-200">📄 103 págs.</span>
+              <span class="font-extrabold text-rose-700 text-sm group-hover:translate-x-1 transition-transform">Entrar →</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TEMA 1: POLINOMIOS, IDENTIDADES Y FRACCIONES                     -->
+    <!-- ================================================================ -->
+    <section id="view-tema1" class="view-section">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <button onclick="navigateTo('calculo')" class="inline-flex items-center gap-2 text-sm font-bold text-marista hover:text-marista-dark bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm transition">← Panel de Temas</button>
+        <span class="bg-sky-100 text-marista font-bold px-3 py-1.5 rounded-full text-xs">Tema 1 · Polinomios</span>
+      </div>
+
+      <div id="t1-subtopic-back-bar" class="hidden mb-4">
+        <button onclick="backToTema1Grid()" class="inline-flex items-center gap-2 text-sm font-bold text-marista-dark bg-amber-100 hover:bg-amber-200 px-4 py-2 rounded-xl border border-amber-300 shadow-sm transition">← Volver a las secciones del Tema 1</button>
+      </div>
+
+      <div class="marista-header-bg text-white rounded-3xl p-6 sm:p-8 shadow-md mb-6">
+        <p class="text-sky-200 text-xs font-bold uppercase tracking-wider mb-1">Cálculo · 4º ESO · Tema 1</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">Repaso: Polinomios, Identidades Notables y Fracciones Algebraicas</h2>
+      </div>
+
+      <div id="tema1-grid-menu" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-6">
+        <button onclick="openSubtopic('identidades')" class="text-left bg-white/95 hover:bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between min-h-[160px] group">
+          <div class="flex items-center justify-between"><span class="text-3xl">🧩</span><span id="card-badge-identidades" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div>
+          <div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark group-hover:text-marista">1. Identidades Notables</h3><p class="text-xs text-slate-600 mt-1">Las 5 fórmulas, animación (a+b)², ejemplos y ejercicios.</p></div>
+        </button>
+        <button onclick="openSubtopic('factorizacion')" class="text-left bg-white/95 hover:bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between min-h-[160px] group">
+          <div class="flex items-center justify-between"><span class="text-3xl">🧮</span><span id="card-badge-factorizacion" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div>
+          <div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark group-hover:text-marista">2. Factorización y Ruffini</h3><p class="text-xs text-slate-600 mt-1">Teorema del factor, animación paso a paso de Ruffini y ejercicios.</p></div>
+        </button>
+        <button onclick="openSubtopic('fracciones')" class="text-left bg-white/95 hover:bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between min-h-[160px] group">
+          <div class="flex items-center justify-between"><span class="text-3xl">✂️</span><span id="card-badge-fracciones" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div>
+          <div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark group-hover:text-marista">3. Fracciones Algebraicas y m.c.m.</h3><p class="text-xs text-slate-600 mt-1">Animación de tachado, cálculo del m.c.m. y ejercicios.</p></div>
+        </button>
+        <button onclick="openSubtopic('problemas')" class="text-left bg-white/95 hover:bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between min-h-[160px] group">
+          <div class="flex items-center justify-between"><span class="text-3xl">🎭</span><span id="card-badge-problemas" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div>
+          <div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark group-hover:text-marista">4. Problemas del PDF</h3><p class="text-xs text-slate-600 mt-1">Teatro, juguetera y comprobación interactiva.</p></div>
+        </button>
+        <button onclick="openSubtopic('repaso')" class="text-left bg-amber-50 hover:bg-amber-100/80 rounded-3xl border-2 border-amber-300 hover:border-amber-500 p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between min-h-[160px] group">
+          <div class="flex items-center justify-between"><span class="text-3xl">🎯</span><span id="card-badge-repaso" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-200 text-amber-900">Pendiente</span></div>
+          <div class="mt-4"><h3 class="text-lg font-extrabold text-amber-900">5. Ejercicios para Repasar</h3><p class="text-xs text-amber-800 mt-1">Soluciones paso a paso en modo ordenado o desordenado.</p></div>
+        </button>
+        <button onclick="openSubtopic('examen')" class="text-left bg-indigo-50 hover:bg-indigo-100/80 rounded-3xl border-2 border-indigo-300 hover:border-indigo-500 p-6 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between min-h-[160px] group">
+          <div class="flex items-center justify-between"><span class="text-3xl">🎲</span><span id="card-badge-examen" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-indigo-200 text-indigo-900">Pendiente</span></div>
+          <div class="mt-4"><h3 class="text-lg font-extrabold text-indigo-900">Repaso / Modo Examen (Aleatorio)</h3><p class="text-xs text-indigo-800 mt-1">Última sección: mezcla ejercicios autocorregibles para el examen.</p></div>
+        </button>
+      </div>
+
+      <!-- SUBTEMA 1.1 -->
+      <div id="subtopic-identidades" class="subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-xl sm:text-2xl font-extrabold text-marista-dark">Las 5 Identidades Notables</h3>
+            <button onclick="toggleTontos('tontos-identidades')" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition">🤪 Explicación para tontos</button>
+          </div>
+          <div id="tontos-identidades" class="tontos-box bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-5 text-sm text-amber-950">
+            <p>Son <strong>atajos</strong> para multiplicar paréntesis. ¡No olvides el término del medio <strong>+ 2·a·b</strong>!</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4"><span class="text-xs font-extrabold text-sky-700 uppercase">Cuadrado suma</span><p class="font-mono font-extrabold text-marista-dark mt-1">(a + b)² = a² + 2ab + b²</p></div>
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4"><span class="text-xs font-extrabold text-sky-700 uppercase">Cuadrado resta</span><p class="font-mono font-extrabold text-marista-dark mt-1">(a − b)² = a² − 2ab + b²</p></div>
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4"><span class="text-xs font-extrabold text-sky-700 uppercase">Suma por diferencia</span><p class="font-mono font-extrabold text-marista-dark mt-1">(a + b)(a − b) = a² − b²</p></div>
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4"><span class="text-xs font-extrabold text-sky-700 uppercase">Cubo suma</span><p class="font-mono font-extrabold text-marista-dark mt-1">(a + b)³ = a³ + 3a²b + 3ab² + b³</p></div>
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 sm:col-span-2"><span class="text-xs font-extrabold text-sky-700 uppercase">Cubo resta</span><p class="font-mono font-extrabold text-marista-dark mt-1">(a − b)³ = a³ − 3a²b + 3ab² − b³</p></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h4 class="text-lg sm:text-xl font-extrabold text-slate-800">Animación visual de <span class="text-amber-600">(a + b)²</span></h4>
+            <button onclick="resetSquareDemo()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl transition">Reiniciar</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div class="space-y-4">
+              <div><label class="flex justify-between text-sm font-bold text-slate-700 mb-1"><span>Valor de a</span><span id="val-a" class="font-mono text-marista">6</span></label><input id="slider-a" type="range" min="2" max="8" value="6" oninput="updateSquareDemo()" class="w-full accent-marista"></div>
+              <div><label class="flex justify-between text-sm font-bold text-slate-700 mb-1"><span>Valor de b</span><span id="val-b" class="font-mono text-emerald-600">3</span></label><input id="slider-b" type="range" min="1" max="6" value="3" oninput="updateSquareDemo()" class="w-full accent-emerald-600"></div>
+              <div id="square-math-breakdown" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm space-y-1.5 font-mono"></div>
+            </div>
+            <div class="flex justify-center"><div id="square-svg-container" class="w-full max-w-[280px] aspect-square bg-slate-50 rounded-2xl p-3 border border-slate-200 flex items-center justify-center"></div></div>
+          </div>
+        </div>
+        <div id="section-exercises-identidades" class="space-y-4"></div>
+      </div>
+
+      <!-- SUBTEMA 1.2 -->
+      <div id="subtopic-factorizacion" class="subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h4 class="text-lg sm:text-xl font-extrabold text-slate-800">Ruffini en vivo: <span class="font-mono text-marista">x³ + x² − 4x − 4</span> con <span class="text-amber-600 font-mono">x = 2</span></h4>
+            <div class="flex gap-2">
+              <button onclick="ruffiniPrev()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">← Anterior</button>
+              <button onclick="ruffiniNext()" class="px-4 py-1.5 rounded-xl bg-marista hover:bg-marista-light text-white font-bold text-xs shadow transition">Siguiente paso →</button>
+              <button onclick="ruffiniReset()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs transition">↺</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto pb-2">
+            <div class="inline-block min-w-[340px] bg-slate-50 p-5 rounded-2xl border border-slate-200">
+              <div class="grid grid-cols-5 gap-2 items-center border-b-2 border-slate-300 pb-2">
+                <div class="ruffini-cell bg-white border border-slate-200 text-slate-400">—</div>
+                <div id="rf-c0" class="ruffini-cell bg-white border border-slate-200">1</div>
+                <div id="rf-c1" class="ruffini-cell bg-white border border-slate-200">1</div>
+                <div id="rf-c2" class="ruffini-cell bg-white border border-slate-200">-4</div>
+                <div id="rf-c3" class="ruffini-cell bg-white border border-slate-200">-4</div>
+              </div>
+              <div class="grid grid-cols-5 gap-2 items-center py-2 border-b-2 border-slate-800">
+                <div id="rf-root" class="ruffini-cell bg-sky-100 text-marista border border-sky-300">2</div>
+                <div class="ruffini-cell text-slate-300">·</div>
+                <div id="rf-m1" class="ruffini-cell bg-white border border-dashed border-slate-300 text-slate-300">?</div>
+                <div id="rf-m2" class="ruffini-cell bg-white border border-dashed border-slate-300 text-slate-300">?</div>
+                <div id="rf-m3" class="ruffini-cell bg-white border border-dashed border-slate-300 text-slate-300">?</div>
+              </div>
+              <div class="grid grid-cols-5 gap-2 items-center pt-2">
+                <div class="ruffini-cell text-slate-400 text-xs">Suma →</div>
+                <div id="rf-r0" class="ruffini-cell bg-white border border-dashed border-slate-300 text-slate-300">?</div>
+                <div id="rf-r1" class="ruffini-cell bg-white border border-dashed border-slate-300 text-slate-300">?</div>
+                <div id="rf-r2" class="ruffini-cell bg-white border border-dashed border-slate-300 text-slate-300">?</div>
+                <div id="rf-r3" class="ruffini-cell bg-white border border-dashed border-slate-300 text-slate-300">?</div>
+              </div>
+            </div>
+          </div>
+          <div id="ruffini-explanation" class="mt-4 bg-sky-50 border border-sky-200 rounded-2xl p-4 text-sm text-marista-dark font-medium"></div>
+        </div>
+        <div id="section-exercises-factorizacion" class="space-y-4"></div>
+      </div>
+
+      <!-- SUBTEMA 1.3 -->
+      <div id="subtopic-fracciones" class="subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6 text-center">
+          <h3 class="text-xl font-extrabold text-marista-dark mb-3">Simplificar Fracciones Algebraicas</h3>
+          <div class="text-lg sm:text-2xl font-mono font-bold text-slate-800 my-4 flex items-center justify-center gap-3 flex-wrap">
+            <div class="math-frac">
+              <div class="num flex gap-1"><span id="f-num-1" class="strike-anim">(x−5)</span><span id="f-num-2" class="strike-anim">(x+1)</span><span>(x+1)</span></div>
+              <div class="den flex gap-1"><span id="f-den-1" class="strike-anim">(x−5)</span><span id="f-den-2" class="strike-anim">(x+1)</span><span>(x−2)</span></div>
+            </div>
+            <span id="f-equals" class="text-marista hidden">=</span>
+            <div id="f-result" class="math-frac text-emerald-700 hidden"><div class="num">x+1</div><div class="den">x−2</div></div>
+          </div>
+          <button onclick="toggleCancelDemo()" id="btn-cancel-demo" class="bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm px-5 py-2 rounded-xl shadow transition">✂️ Tachando factores repetidos</button>
+        </div>
+        <div id="section-exercises-fracciones" class="space-y-4"></div>
+      </div>
+
+      <!-- SUBTEMA 1.4 -->
+      <div id="subtopic-problemas" class="subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border-l-8 border-emerald-500 shadow-sm p-6 space-y-4 text-sm">
+          <h3 class="text-xl font-extrabold text-emerald-900">Problemas de Clase Resueltos</h3>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><strong>Ej. 68 · Teatro:</strong> <code>P(3) = −40·9 + 250·3 + 540 = <strong>930 asistentes</strong></code>.</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><strong>Ej. 70 · Juguetera:</strong> <code>B(x) = −x³ + 243x − 225</code> ⇒ <code>B(0) = <strong>−225 €</strong></code>.</div>
+        </div>
+        <div id="section-exercises-problemas" class="space-y-4"></div>
+      </div>
+
+      <!-- SUBTEMA 1.5 -->
+      <div id="subtopic-repaso" class="subtopic-panel hidden space-y-6">
+        <div class="bg-amber-50 border border-amber-300 text-amber-950 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-xl font-extrabold text-amber-900">🎯 Ejercicios de Repaso del Tema 1</h3>
+          <div class="flex gap-2">
+            <button onclick="setReviewOrder('sorted')" class="bg-marista text-white text-xs font-bold px-4 py-2 rounded-xl shadow transition">📋 Ordenados</button>
+            <button onclick="setReviewOrder('random')" class="bg-white text-marista border-2 border-marista text-xs font-bold px-4 py-2 rounded-xl transition">🔀 Desordenados</button>
+          </div>
+        </div>
+        <div id="review-exercises-container" class="space-y-4"></div>
+      </div>
+
+      <!-- SUBTEMA 1.6 (ÚLTIMA SECCIÓN) -->
+      <div id="subtopic-examen" class="subtopic-panel hidden space-y-6">
+        <div class="bg-indigo-50 border-2 border-indigo-300 text-indigo-950 rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-xl font-extrabold text-indigo-900">🎲 Repaso / Modo Examen — Tema 1</h3>
+            <div class="flex items-center gap-2">
+              <select id="exam-count-select" onchange="generateExamSet(currentExamMode)" class="bg-white border-2 border-indigo-300 text-indigo-900 text-xs font-bold px-3 py-2 rounded-xl">
+                <option value="5">5 ejercicios</option><option value="10" selected>10 ejercicios</option><option value="all">Todos (22)</option>
+              </select>
+              <button onclick="generateExamSet('sorted')" class="bg-white text-marista border-2 border-marista text-xs font-bold px-4 py-2 rounded-xl">📋 Ordenados</button>
+              <button onclick="generateExamSet('random')" class="bg-marista text-white text-xs font-bold px-4 py-2 rounded-xl">🔀 Mezclar</button>
+            </div>
+          </div>
+          <div class="mt-3 text-xs font-bold text-indigo-900">Progreso: <span id="exam-score-text">0 / 0 aciertos</span></div>
+        </div>
+        <div id="exam-exercises-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TEMA 2: RADICALES Y RACIONALIZACIÓN                              -->
+    <!-- ================================================================ -->
+    <section id="view-tema2" class="view-section">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <button onclick="navigateTo('calculo')" class="inline-flex items-center gap-2 text-sm font-bold text-marista bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">← Panel de Temas</button>
+        <span class="bg-sky-100 text-marista font-bold px-3 py-1.5 rounded-full text-xs">Tema 2 · Radicales</span>
+      </div>
+      <div id="t2-subtopic-back-bar" class="hidden mb-4">
+        <button onclick="backToTema2Grid()" class="inline-flex items-center gap-2 text-sm font-bold text-marista-dark bg-amber-100 hover:bg-amber-200 px-4 py-2 rounded-xl border border-amber-300 shadow-sm">← Volver a las secciones del Tema 2</button>
+      </div>
+      <div class="marista-header-bg text-white rounded-3xl p-6 sm:p-8 shadow-md mb-6">
+        <p class="text-sky-200 text-xs font-bold uppercase tracking-wider mb-1">Cálculo · 4º ESO · Tema 2</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">Radicales y Racionalización</h2>
+      </div>
+      <div id="tema2-grid-menu" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-6">
+        <button onclick="openTema2Subtopic('t2_propiedades')" class="text-left bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">📐</span><span id="card-badge-t2_propiedades" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark">1. Propiedades y Potencias</h3><p class="text-xs text-slate-600 mt-1">Las 5 reglas básicas y extracción de factores.</p></div></button>
+        <button onclick="openTema2Subtopic('t2_sumaresta')" class="text-left bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">➕</span><span id="card-badge-t2_sumaresta" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark">2. Suma y Resta</h3><p class="text-xs text-slate-600 mt-1">Factorizar y agrupar radicales semejantes.</p></div></button>
+        <button onclick="openTema2Subtopic('t2_producto')" class="text-left bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">✖️</span><span id="card-badge-t2_producto" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark">3. Producto, División e Índice</h3><p class="text-xs text-slate-600 mt-1">Reducir a índice común con m.c.m.</p></div></button>
+        <button onclick="openTema2Subtopic('t2_racionalizacion')" class="text-left bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">✨</span><span id="card-badge-t2_racionalizacion" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark">4. Racionalización</h3><p class="text-xs text-slate-600 mt-1">Un solo radical y binomio (conjugado).</p></div></button>
+        <button onclick="openTema2Subtopic('t2_repaso')" class="text-left bg-amber-50 rounded-3xl border-2 border-amber-300 hover:border-amber-500 p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">🎯</span><span id="card-badge-t2_repaso" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-200 text-amber-900">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-amber-900">5. Ejercicios para Repasar</h3><p class="text-xs text-amber-800 mt-1">Soluciones paso a paso de los PDFs.</p></div></button>
+        <button onclick="openTema2Subtopic('t2_examen')" class="text-left bg-indigo-50 rounded-3xl border-2 border-indigo-300 hover:border-indigo-500 p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">🎲</span><span id="card-badge-t2_examen" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-indigo-200 text-indigo-900">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-indigo-900">Repaso / Modo Examen (Aleatorio)</h3><p class="text-xs text-indigo-800 mt-1">Última sección: ejercicios autocorregibles mezclados.</p></div></button>
+      </div>
+
+      <div id="t2-subtopic-t2_propiedades" class="t2-subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6 text-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">ⁿ√(aᵐ) = a^(m/n)</div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">(ⁿ√a)ᵏ = ⁿ√(aᵏ)</div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">ⁿ√a · ⁿ√b = ⁿ√(a·b)</div>
+        </div>
+        <div id="section-exercises-t2_propiedades" class="space-y-4"></div>
+      </div>
+      <div id="t2-subtopic-t2_sumaresta" class="t2-subtopic-panel hidden space-y-6">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-sm"><strong>Ejemplo PDF:</strong> <code>4√12 − (2/3)√75 − (1/4)√48 + (3/2)√27 = (49/6)√3</code></div>
+        <div id="section-exercises-t2_sumaresta" class="space-y-4"></div>
+      </div>
+      <div id="t2-subtopic-t2_producto" class="t2-subtopic-panel hidden space-y-6">
+        <div class="bg-teal-50 border border-teal-200 rounded-2xl p-5 text-sm"><strong>Ejemplo PDF:</strong> <code>³√48 / ³√6 = ³√8 = 2</code></div>
+        <div id="section-exercises-t2_producto" class="space-y-4"></div>
+      </div>
+      <div id="t2-subtopic-t2_racionalizacion" class="t2-subtopic-panel hidden space-y-6">
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-5 text-sm"><strong>Caso 1:</strong> <code>3 / √5 = 3√5 / 5</code> · <strong>Caso 2 (conjugado):</strong> <code>2 / (√3 + 1) = √3 − 1</code></div>
+        <div id="section-exercises-t2_racionalizacion" class="space-y-4"></div>
+      </div>
+      <div id="t2-subtopic-t2_repaso" class="t2-subtopic-panel hidden space-y-6">
+        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-5 flex justify-between items-center"><h3 class="text-xl font-extrabold text-amber-900">🎯 Repaso Tema 2</h3><div class="flex gap-2"><button onclick="setTema2ReviewOrder('sorted')" class="bg-marista text-white text-xs font-bold px-4 py-2 rounded-xl">📋 Ordenados</button><button onclick="setTema2ReviewOrder('random')" class="bg-white text-marista border-2 border-marista text-xs font-bold px-4 py-2 rounded-xl">🔀 Desordenados</button></div></div>
+        <div id="t2-review-exercises-container" class="space-y-4"></div>
+      </div>
+      <div id="t2-subtopic-t2_examen" class="t2-subtopic-panel hidden space-y-6">
+        <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-5 flex justify-between items-center"><div><h3 class="text-xl font-extrabold text-indigo-900">🎲 Repaso / Modo Examen — Tema 2</h3><p class="text-xs font-bold text-indigo-900 mt-1">Progreso: <span id="t2-exam-score-text">0 / 0 aciertos</span></p></div><div class="flex gap-2"><button onclick="generateTema2ExamSet('sorted')" class="bg-white text-marista border-2 border-marista text-xs font-bold px-4 py-2 rounded-xl">📋 Ordenados</button><button onclick="generateTema2ExamSet('random')" class="bg-marista text-white text-xs font-bold px-4 py-2 rounded-xl">🔀 Mezclar</button></div></div>
+        <div id="t2-exam-exercises-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TEMA 3: MÉTODO DE GAUSS                                          -->
+    <!-- ================================================================ -->
+    <section id="view-tema3" class="view-section">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <button onclick="navigateTo('calculo')" class="inline-flex items-center gap-2 text-sm font-bold text-marista bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">← Panel de Temas</button>
+        <span class="bg-indigo-100 text-indigo-800 font-bold px-3 py-1.5 rounded-full text-xs">Tema 3 · Método de Gauss</span>
+      </div>
+      <div id="t3-subtopic-back-bar" class="hidden mb-4">
+        <button onclick="backToTema3Grid()" class="inline-flex items-center gap-2 text-sm font-bold text-marista-dark bg-amber-100 hover:bg-amber-200 px-4 py-2 rounded-xl border border-amber-300 shadow-sm">← Volver a las secciones del Tema 3</button>
+      </div>
+      <div class="marista-header-bg text-white rounded-3xl p-6 sm:p-8 shadow-md mb-6">
+        <p class="text-sky-200 text-xs font-bold uppercase tracking-wider mb-1">Cálculo · 4º ESO · Tema 3</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">Método de Gauss (Sistemas Lineales 3×3)</h2>
+      </div>
+      <div id="tema3-grid-menu" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-6">
+        <button onclick="openTema3Subtopic('t3_teoria')" class="text-left bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">🪜</span><span id="card-badge-t3_teoria" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark">1. Teoría y Animación</h3><p class="text-xs text-slate-600 mt-1">Triangularización interactiva paso a paso.</p></div></button>
+        <button onclick="openTema3Subtopic('t3_sistemas')" class="text-left bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">🔢</span><span id="card-badge-t3_sistemas" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark">2. Sistemas 3×3 y Matrices</h3><p class="text-xs text-slate-600 mt-1">Ejercicios 1a, 1b y 1c resueltos.</p></div></button>
+        <button onclick="openTema3Subtopic('t3_problemas1')" class="text-left bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">🛒</span><span id="card-badge-t3_problemas1" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark">3. Problemas 2 al 6</h3><p class="text-xs text-slate-600 mt-1">Lucía, restaurante, viajes, Alcaraz y edades.</p></div></button>
+        <button onclick="openTema3Subtopic('t3_problemas2')" class="text-left bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">🏙️</span><span id="card-badge-t3_problemas2" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark">4. Problemas 7 al 10</h3><p class="text-xs text-slate-600 mt-1">Cajero, Cartagena, Bruno y becas Murcia.</p></div></button>
+        <button onclick="openTema3Subtopic('t3_repaso')" class="text-left bg-amber-50 rounded-3xl border-2 border-amber-300 hover:border-amber-500 p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">🎯</span><span id="card-badge-t3_repaso" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-200 text-amber-900">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-amber-900">5. Ejercicios para Repasar</h3><p class="text-xs text-amber-800 mt-1">Soluciones paso a paso del PDF.</p></div></button>
+        <button onclick="openTema3Subtopic('t3_examen')" class="text-left bg-indigo-50 rounded-3xl border-2 border-indigo-300 hover:border-indigo-500 p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">🎲</span><span id="card-badge-t3_examen" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-indigo-200 text-indigo-900">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-indigo-900">Repaso / Modo Examen (Aleatorio)</h3><p class="text-xs text-indigo-800 mt-1">Última sección: ejercicios autocorregibles mezclados.</p></div></button>
+      </div>
+
+      <div id="t3-subtopic-t3_teoria" class="t3-subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+            <h4 class="text-lg font-extrabold text-slate-800">Triangularización en vivo (PDF Pág. 3–4)</h4>
+            <div class="flex gap-2">
+              <button onclick="gaussPrev()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">← Anterior</button>
+              <button onclick="gaussNext()" class="px-4 py-1.5 rounded-xl bg-marista text-white font-bold text-xs">Siguiente paso →</button>
+              <button onclick="gaussReset()" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs">↺</button>
+            </div>
+          </div>
+          <div class="inline-block min-w-[320px] bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <div class="grid grid-cols-4 gap-2 text-center text-[11px] font-bold text-slate-400 mb-2"><div>x</div><div>y</div><div>z</div><div>= T.I.</div></div>
+            <div id="gauss-matrix-grid" class="grid grid-cols-4 gap-2 text-center font-mono text-sm font-bold"></div>
+          </div>
+          <div id="gauss-explanation" class="mt-4 bg-sky-50 border border-sky-200 rounded-2xl p-4 text-sm text-marista-dark font-medium"></div>
+        </div>
+        <div id="section-exercises-t3_teoria" class="space-y-4"></div>
+      </div>
+      <div id="t3-subtopic-t3_sistemas" class="t3-subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border-l-8 border-emerald-500 shadow-sm p-6 text-sm space-y-2">
+          <p><strong>1a:</strong> <code>x = −2, y = 4, z = −1</code></p>
+          <p><strong>1b:</strong> <code>x = −3, y = −2, z = 4</code></p>
+          <p><strong>1c:</strong> <code>x = −1, y = 0, z = −3</code></p>
+        </div>
+        <div id="section-exercises-t3_sistemas" class="space-y-4"></div>
+      </div>
+      <div id="t3-subtopic-t3_problemas1" class="t3-subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border-l-8 border-teal-500 shadow-sm p-6 text-sm space-y-2">
+          <p><strong>Ej. 3 (Restaurante):</strong> 100 manteles, 70 sillas y 30 mesas.</p>
+          <p><strong>Ej. 4 (Viajes):</strong> 12 Londres, 40 París y 8 Roma.</p>
+          <p><strong>Ej. 5 (Alcaraz):</strong> 2 GS, 4 Masters 1000 y 4 ATP 500.</p>
+        </div>
+        <div id="section-exercises-t3_problemas1" class="space-y-4"></div>
+      </div>
+      <div id="t3-subtopic-t3_problemas2" class="t3-subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border-l-8 border-emerald-500 shadow-sm p-6 text-sm space-y-2">
+          <p><strong>Ej. 8 (Autoescuela Cartagena):</strong> A₁: 200, A₂: 102 y A₃: 50.</p>
+          <p><strong>Ej. 9 (Pizzería Bruno):</strong> Fina 5 €, Gruesa 14 €, Rellena 21 €.</p>
+          <p><strong>Ej. 10 (Becas Murcia):</strong> 400 BEX, 100 BM y 350 BAE.</p>
+        </div>
+        <div id="section-exercises-t3_problemas2" class="space-y-4"></div>
+      </div>
+      <div id="t3-subtopic-t3_repaso" class="t3-subtopic-panel hidden space-y-6">
+        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-5 flex justify-between items-center"><h3 class="text-xl font-extrabold text-amber-900">🎯 Repaso Tema 3</h3><div class="flex gap-2"><button onclick="setTema3ReviewOrder('sorted')" class="bg-marista text-white text-xs font-bold px-4 py-2 rounded-xl">📋 Ordenados</button><button onclick="setTema3ReviewOrder('random')" class="bg-white text-marista border-2 border-marista text-xs font-bold px-4 py-2 rounded-xl">🔀 Desordenados</button></div></div>
+        <div id="t3-review-exercises-container" class="space-y-4"></div>
+      </div>
+      <div id="t3-subtopic-t3_examen" class="t3-subtopic-panel hidden space-y-6">
+        <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-5 flex justify-between items-center"><div><h3 class="text-xl font-extrabold text-indigo-900">🎲 Repaso / Modo Examen — Tema 3</h3><p class="text-xs font-bold text-indigo-900 mt-1">Progreso: <span id="t3-exam-score-text">0 / 0 aciertos</span></p></div><div class="flex gap-2"><button onclick="generateTema3ExamSet('sorted')" class="bg-white text-marista border-2 border-marista text-xs font-bold px-4 py-2 rounded-xl">📋 Ordenados</button><button onclick="generateTema3ExamSet('random')" class="bg-marista text-white text-xs font-bold px-4 py-2 rounded-xl">🔀 Mezclar</button></div></div>
+        <div id="t3-exam-exercises-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TEMA 4: INTERVALOS E INECUACIONES                                -->
+    <!-- ================================================================ -->
+    <section id="view-tema4" class="view-section">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <button onclick="navigateTo('calculo')" class="inline-flex items-center gap-2 text-sm font-bold text-marista bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">← Panel de Temas</button>
+        <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1.5 rounded-full text-xs">Tema 4 · Intervalos e Inecuaciones</span>
+      </div>
+      <div id="t4-subtopic-back-bar" class="hidden mb-4">
+        <button onclick="backToTema4Grid()" class="inline-flex items-center gap-2 text-sm font-bold text-marista-dark bg-amber-100 hover:bg-amber-200 px-4 py-2 rounded-xl border border-amber-300 shadow-sm">← Volver a las secciones del Tema 4</button>
+      </div>
+      <div class="marista-header-bg text-white rounded-3xl p-6 sm:p-8 shadow-md mb-6">
+        <p class="text-sky-200 text-xs font-bold uppercase tracking-wider mb-1">Cálculo · 4º ESO · Tema 4</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">Intervalos e Inecuaciones</h2>
+      </div>
+      <div id="tema4-grid-menu" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-6">
+        <button onclick="openTema4Subtopic('t4_intervalos')" class="text-left bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">📏</span><span id="card-badge-t4_intervalos" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark">1. Intervalos, Unión e Intersección</h3><p class="text-xs text-slate-600 mt-1">Visualizador en la recta real, A ∩ B y A ∪ B.</p></div></button>
+        <button onclick="openTema4Subtopic('t4_grado1')" class="text-left bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">⚖️</span><span id="card-badge-t4_grado1" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark">2. 1º Grado y Sistemas</h3><p class="text-xs text-slate-600 mt-1">Cambio de signo al multiplicar por −1 y S₁ ∩ S₂.</p></div></button>
+        <button onclick="openTema4Subtopic('t4_grado2')" class="text-left bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">📊</span><span id="card-badge-t4_grado2" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark">3. Polinómicas y Racionales</h3><p class="text-xs text-slate-600 mt-1">Estudio de signos, ceros y polos abiertos.</p></div></button>
+        <button onclick="openTema4Subtopic('t4_dosincog')" class="text-left bg-white rounded-3xl border-2 border-marista/20 hover:border-marista p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">🗺️</span><span id="card-badge-t4_dosincog" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-marista-dark">4. Dos Incógnitas y Problemas</h3><p class="text-xs text-slate-600 mt-1">Semiplanos con P(0,0), temperatura y pádel.</p></div></button>
+        <button onclick="openTema4Subtopic('t4_repaso')" class="text-left bg-amber-50 rounded-3xl border-2 border-amber-300 hover:border-amber-500 p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">🎯</span><span id="card-badge-t4_repaso" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-200 text-amber-900">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-amber-900">5. Ejercicios para Repasar</h3><p class="text-xs text-amber-800 mt-1">Soluciones paso a paso de los PDFs.</p></div></button>
+        <button onclick="openTema4Subtopic('t4_examen')" class="text-left bg-indigo-50 rounded-3xl border-2 border-indigo-300 hover:border-indigo-500 p-6 shadow-sm flex flex-col justify-between min-h-[160px]"><div class="flex justify-between"><span class="text-3xl">🎲</span><span id="card-badge-t4_examen" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-indigo-200 text-indigo-900">Pendiente</span></div><div class="mt-4"><h3 class="text-lg font-extrabold text-indigo-900">Repaso / Modo Examen (Aleatorio)</h3><p class="text-xs text-indigo-800 mt-1">Última sección: ejercicios autocorregibles mezclados.</p></div></button>
+      </div>
+
+      <div id="t4-subtopic-t4_intervalos" class="t4-subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+            <h4 class="text-lg font-extrabold text-slate-800">Visualizador interactivo en la recta real</h4>
+            <div class="flex flex-wrap gap-2 text-xs font-bold">
+              <button onclick="setIntervalDemo('closed')" id="btn-int-closed" class="px-3 py-1.5 rounded-xl bg-marista text-white">[−2, 3]</button>
+              <button onclick="setIntervalDemo('open')" id="btn-int-open" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700">(−2, 3)</button>
+              <button onclick="setIntervalDemo('half')" id="btn-int-half" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700">[−2, 3)</button>
+              <button onclick="setIntervalDemo('ray')" id="btn-int-ray" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700">(−∞, 2]</button>
+            </div>
+          </div>
+          <div id="interval-svg-container" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col items-center"></div>
+        </div>
+        <div id="section-exercises-t4_intervalos" class="space-y-4"></div>
+      </div>
+
+      <div id="t4-subtopic-t4_grado1" class="t4-subtopic-panel hidden space-y-6">
+        <div class="bg-rose-50 border-l-8 border-rose-500 rounded-2xl p-4 text-sm text-rose-950">
+          <strong>🚨 ¡Regla de oro!</strong> Si multiplicas o divides por un número negativo, <strong>da la vuelta al signo</strong> de la desigualdad.
+        </div>
+        <div id="section-exercises-t4_grado1" class="space-y-4"></div>
+      </div>
+
+      <div id="t4-subtopic-t4_grado2" class="t4-subtopic-panel hidden space-y-6">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-sm space-y-1.5">
+          <p><strong>Polinómica:</strong> <code>x² − x − 6 &gt; 0</code> ⇒ <code>(−∞, −2) ∪ (3, +∞)</code></p>
+          <p><strong>Racional:</strong> <code>(x + 1)/(x − 2) ≥ 0</code> ⇒ <code>(−∞, −1] ∪ (2, +∞)</code> (polo 2 siempre abierto)</p>
+        </div>
+        <div id="section-exercises-t4_grado2" class="space-y-4"></div>
+      </div>
+
+      <div id="t4-subtopic-t4_dosincog" class="t4-subtopic-panel hidden space-y-6">
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-5 text-sm space-y-1.5">
+          <p><strong>Semiplano:</strong> dibuja la recta con <code>=</code> y prueba <code>P(0,0)</code>.</p>
+          <p><strong>Pista de pádel:</strong> <code>40 ≤ 20 + 2,5x ≤ 60</code> ⇒ <strong>entre 8 y 16 horas</strong>.</p>
+        </div>
+        <div id="section-exercises-t4_dosincog" class="space-y-4"></div>
+      </div>
+
+      <div id="t4-subtopic-t4_repaso" class="t4-subtopic-panel hidden space-y-6">
+        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-5 flex justify-between items-center"><h3 class="text-xl font-extrabold text-amber-900">🎯 Repaso Tema 4</h3><div class="flex gap-2"><button onclick="setTema4ReviewOrder('sorted')" class="bg-marista text-white text-xs font-bold px-4 py-2 rounded-xl">📋 Ordenados</button><button onclick="setTema4ReviewOrder('random')" class="bg-white text-marista border-2 border-marista text-xs font-bold px-4 py-2 rounded-xl">🔀 Desordenados</button></div></div>
+        <div id="t4-review-exercises-container" class="space-y-4"></div>
+      </div>
+
+      <div id="t4-subtopic-t4_examen" class="t4-subtopic-panel hidden space-y-6">
+        <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-5 flex justify-between items-center"><div><h3 class="text-xl font-extrabold text-indigo-900">🎲 Repaso / Modo Examen — Tema 4</h3><p class="text-xs font-bold text-indigo-900 mt-1">Progreso: <span id="t4-exam-score-text">0 / 0 aciertos</span></p></div><div class="flex gap-2"><button onclick="generateTema4ExamSet('sorted')" class="bg-white text-marista border-2 border-marista text-xs font-bold px-4 py-2 rounded-xl">📋 Ordenados</button><button onclick="generateTema4ExamSet('random')" class="bg-marista text-white text-xs font-bold px-4 py-2 rounded-xl">🔀 Mezclar</button></div></div>
+        <div id="t4-exam-exercises-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TEMA EXTRA: BANCO ALEATORIO DE EXÁMENES CORREGIDOS               -->
+    <!-- ================================================================ -->
+    <section id="view-examenes-extra" class="view-section">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <button onclick="navigateTo('calculo')" class="inline-flex items-center gap-2 text-sm font-bold text-marista bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">← Panel de Temas</button>
+        <span class="bg-rose-100 text-rose-800 font-bold px-3 py-1.5 rounded-full text-xs">Tema Extra · Exámenes Reales</span>
+      </div>
+
+      <div class="bg-gradient-to-r from-rose-700 via-rose-600 to-amber-500 text-white rounded-3xl p-6 sm:p-8 shadow-md mb-6">
+        <p class="text-rose-100 text-xs font-bold uppercase tracking-wider mb-1">Cálculo · 4º ESO · Extra</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">Banco Aleatorio de Exámenes Reales</h2>
+        <p class="text-rose-50 text-sm mt-2">Pulsa <strong>Ver corrección</strong> para desplegar la solución paso a paso o <strong>Abrir PDF</strong> para saltar a la página exacta de <code>CORRECCIÓN ,EXÁMENES.pdf</code> (guárdalo en la misma carpeta que este HTML).</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="real-exam-topic" onchange="generateRealExamSet()" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl">
+            <option value="all">Todos los bloques</option>
+            <option value="Álgebra y Logaritmos">Álgebra y Logaritmos</option>
+            <option value="Radicales y Exponenciales">Radicales y Exponenciales</option>
+            <option value="Inecuaciones y Gauss">Inecuaciones y Gauss</option>
+            <option value="Geometría y Semejanza">Geometría y Semejanza</option>
+            <option value="Trigonometría">Trigonometría</option>
+            <option value="Rectas y Funciones">Rectas y Funciones</option>
+          </select>
+          <select id="real-exam-count" onchange="generateRealExamSet()" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl">
+            <option value="5">5 aleatorios</option>
+            <option value="10" selected>10 aleatorios</option>
+            <option value="all">Todos</option>
+          </select>
+        </div>
+        <button onclick="generateRealExamSet()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow transition">🔀 Mezclar exámenes</button>
+      </div>
+
+      <div id="real-exams-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- VISTA: PANEL DE FÍSICA Y QUÍMICA                                 -->
+    <!-- ================================================================ -->
+    <section id="view-fyq" class="view-section">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-bold text-teal-800 hover:text-teal-950 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm transition">
+          ← Volver a Super Guia J
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Asignatura:</span>
+          <span class="bg-teal-700 text-white text-xs font-bold px-3 py-1 rounded-full">Física y Química · 4º ESO</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-teal-950">Panel de Temas de Física y Química</h2>
+        <p class="text-slate-600 mt-1 text-sm sm:text-base">
+          El número de secciones de cada tema es flexible según su contenido; la <strong>última sección de cada tema</strong> es siempre la de <strong>Repaso / Modo Examen (Aleatorio)</strong>.
+        </p>
+        <div class="mt-5">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+            <span>Progreso en Física y Química</span>
+            <span id="fyq-progress-text">0%</span>
+          </div>
+          <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+            <div id="fyq-progress-bar" class="h-full bg-gradient-to-r from-teal-700 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white/95 rounded-3xl p-6 sm:p-8 shadow-md border-2 border-teal-600/25 mb-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-teal-950">🟩🟥 Mapa de Ejercicios de Física y Química</h3>
+            <p class="text-sm text-slate-600 mt-0.5">Cada cuadrado pequeño es un ejercicio autocorregible. Pincha en cualquiera para ir directo a él.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300">Verde = Bien (+1 pt)</span>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 border border-rose-300">Rojo = Mal</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-300">Gris = Pendiente</span>
+          </div>
+        </div>
+        <div class="bg-teal-50/70 border-2 border-dashed border-teal-600/30 rounded-2xl p-5">
+          <div id="fyq-big-square" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3"></div>
+          <div class="mt-4 pt-3 border-t border-teal-700/15 flex flex-wrap items-center justify-between gap-2 text-sm">
+            <span class="font-bold text-teal-950">Total puntos FyQ: <span id="fyq-big-square-points" class="text-emerald-700 font-extrabold">0</span> / <span id="fyq-big-square-total">0</span></span>
+            <span id="fyq-big-square-summary" class="text-xs font-semibold text-slate-600">0 bien · 0 mal · 0 pendientes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <button onclick="navigateTo('fyq-tema1')" class="text-left bg-white rounded-3xl border-2 border-teal-400 shadow-md hover:shadow-xl transition-all p-5 flex flex-col justify-between group relative overflow-hidden">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="bg-teal-100 text-teal-800 text-[11px] font-extrabold px-2.5 py-1 rounded-full">TEMA 1 · COMPLETO</span>
+              <span class="text-xl">🧪</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-teal-950 group-hover:text-teal-700 transition">Formulación Inorgánica</h3>
+            <p class="text-slate-600 text-xs mt-2">Hidruros, óxidos, peróxidos, sales binarias, hidróxidos, oxoácidos, iones, oxisales y sales básicas.</p>
+          </div>
+          <div class="relative z-10 mt-5 flex items-center justify-between pt-3 border-t border-slate-100">
+            <span class="text-[11px] text-slate-500 font-medium">📄 3 PDFs</span>
+            <span class="font-extrabold text-teal-700 text-xs group-hover:translate-x-1 transition-transform">Abrir →</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- FÍSICA Y QUÍMICA - TEMA 1: FORMULACIÓN INORGÁNICA                -->
+    <!-- ================================================================ -->
+    <section id="view-fyq-tema1" class="view-section">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <button onclick="navigateTo('fyq')" class="inline-flex items-center gap-2 text-sm font-bold text-teal-800 bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">← Panel de FyQ</button>
+        <span class="bg-teal-100 text-teal-800 font-bold px-3 py-1.5 rounded-full text-xs">FyQ · Tema 1 · Formulación Inorgánica</span>
+      </div>
+      <div id="fyq1-subtopic-back-bar" class="hidden mb-4">
+        <button onclick="backToFyq1Grid()" class="inline-flex items-center gap-2 text-sm font-bold text-teal-950 bg-amber-100 hover:bg-amber-200 px-4 py-2 rounded-xl border border-amber-300 shadow-sm">← Volver a las secciones del Tema 1</button>
+      </div>
+
+      <div class="bg-gradient-to-r from-teal-900 via-teal-700 to-emerald-500 text-white rounded-3xl p-6 sm:p-8 shadow-md mb-6">
+        <p class="text-teal-100 text-xs font-bold uppercase tracking-wider mb-1">Física y Química · 4º ESO · Tema 1</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">Química Inorgánica: Nomenclatura y Formulación</h2>
+      </div>
+
+      <div id="fyq1-grid-menu" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-6">
+        <button onclick="openFyq1Subtopic('fq1_hidruros')" class="text-left bg-white rounded-3xl border-2 border-teal-600/20 hover:border-teal-600 p-6 shadow-sm flex flex-col justify-between min-h-[160px]">
+          <div class="flex justify-between"><span class="text-3xl">💧</span><span id="card-badge-fq1_hidruros" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div>
+          <div class="mt-4"><h3 class="text-lg font-extrabold text-teal-950">1. Conceptos Previos e Hidruros</h3><p class="text-xs text-slate-600 mt-1">Valencia, nº de oxidación, metálicos, hidrácidos y volátiles.</p></div>
+        </button>
+        <button onclick="openFyq1Subtopic('fq1_oxidos')" class="text-left bg-white rounded-3xl border-2 border-teal-600/20 hover:border-teal-600 p-6 shadow-sm flex flex-col justify-between min-h-[160px]">
+          <div class="flex justify-between"><span class="text-3xl">🔥</span><span id="card-badge-fq1_oxidos" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div>
+          <div class="mt-4"><h3 class="text-lg font-extrabold text-teal-950">2. Óxidos y Peróxidos</h3><p class="text-xs text-slate-600 mt-1">Óxidos básicos, ácidos (O²⁻) y peróxidos (O₂²⁻).</p></div>
+        </button>
+        <button onclick="openFyq1Subtopic('fq1_salesbin')" class="text-left bg-white rounded-3xl border-2 border-teal-600/20 hover:border-teal-600 p-6 shadow-sm flex flex-col justify-between min-h-[160px]">
+          <div class="flex justify-between"><span class="text-3xl">🧂</span><span id="card-badge-fq1_salesbin" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div>
+          <div class="mt-4"><h3 class="text-lg font-extrabold text-teal-950">3. Sales Binarias y Combinaciones</h3><p class="text-xs text-slate-600 mt-1">Metal + no metal y no metal + no metal.</p></div>
+        </button>
+        <button onclick="openFyq1Subtopic('fq1_ternarios')" class="text-left bg-white rounded-3xl border-2 border-teal-600/20 hover:border-teal-600 p-6 shadow-sm flex flex-col justify-between min-h-[160px]">
+          <div class="flex justify-between"><span class="text-3xl">⚗️</span><span id="card-badge-fq1_ternarios" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div>
+          <div class="mt-4"><h3 class="text-lg font-extrabold text-teal-950">4. Hidróxidos y Oxoácidos</h3><p class="text-xs text-slate-600 mt-1">Bases, oxoácidos normales, meta/orto e isopoliácidos.</p></div>
+        </button>
+        <button onclick="openFyq1Subtopic('fq1_iones')" class="text-left bg-white rounded-3xl border-2 border-teal-600/20 hover:border-teal-600 p-6 shadow-sm flex flex-col justify-between min-h-[160px]">
+          <div class="flex justify-between"><span class="text-3xl">⚡</span><span id="card-badge-fq1_iones" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Pendiente</span></div>
+          <div class="mt-4"><h3 class="text-lg font-extrabold text-teal-950">5. Iones, Oxisales y Sales Básicas</h3><p class="text-xs text-slate-600 mt-1">Cationes, aniones (-ito/-ato), oxisales y sales con OH⁻.</p></div>
+        </button>
+        <button onclick="openFyq1Subtopic('fq1_repaso')" class="text-left bg-amber-50 rounded-3xl border-2 border-amber-300 hover:border-amber-500 p-6 shadow-sm flex flex-col justify-between min-h-[160px]">
+          <div class="flex justify-between"><span class="text-3xl">🎯</span><span id="card-badge-fq1_repaso" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-200 text-amber-900">Pendiente</span></div>
+          <div class="mt-4"><h3 class="text-lg font-extrabold text-amber-900">6. Ejercicios para Repasar</h3><p class="text-xs text-amber-800 mt-1">Ordenados o desordenados con solución paso a paso.</p></div>
+        </button>
+        <button onclick="openFyq1Subtopic('fq1_examen')" class="text-left bg-indigo-50 rounded-3xl border-2 border-indigo-300 hover:border-indigo-500 p-6 shadow-sm flex flex-col justify-between min-h-[160px] sm:col-span-2 lg:col-span-3">
+          <div class="flex justify-between"><span class="text-3xl">🎲</span><span id="card-badge-fq1_examen" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-indigo-200 text-indigo-900">Pendiente</span></div>
+          <div class="mt-4"><h3 class="text-lg font-extrabold text-indigo-900">7. Repaso / Modo Examen (Aleatorio)</h3><p class="text-xs text-indigo-800 mt-1">Última sección: mezcla ejercicios autocorregibles (5, 10 o todos) sincronizados con tu puntuación.</p></div>
+        </button>
+      </div>
+
+      <div id="fq1-subtopic-fq1_hidruros" class="fq1-subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border-l-8 border-teal-600 shadow-sm p-6 text-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xl font-extrabold text-teal-950">Conceptos Previos e Hidruros (PDF págs. 4–6)</h3>
+            <button onclick="toggleTontos('tontos-fq1-h')" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs px-3 py-1.5 rounded-xl">🤪 Explicación para tontos</button>
+          </div>
+          <div id="tontos-fq1-h" class="tontos-box bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-amber-950">
+            El <strong>más electronegativo va a la derecha</strong> y recibe el signo negativo. Con metales, el hidrógeno manda como <strong>H⁻¹</strong> (hidruro de...). Con grupos 16 y 17, el hidrógeno va a la izquierda como <strong>H⁺¹</strong> (ácido ...hídrico).
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4"><strong>Metálicos (MHₙ):</strong><br><code>NaH</code>, <code>CaH₂</code>, <code>AlH₃</code>, <code>CuH</code></div>
+            <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4"><strong>Hidrácidos (HₙN):</strong><br><code>HCl</code> (clorhídrico), <code>H₂S</code> (sulfhídrico), <code>HI</code></div>
+            <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4"><strong>Otros hidruros:</strong><br><code>NH₃</code> (amoniaco), <code>PH₃</code> (fosfano), <code>CH₄</code> (metano), <code>SiH₄</code></div>
+          </div>
+        </div>
+        <div id="section-exercises-fq1_hidruros" class="space-y-4"></div>
+      </div>
+
+      <div id="fq1-subtopic-fq1_oxidos" class="fq1-subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border-l-8 border-teal-600 shadow-sm p-6 text-sm space-y-3">
+          <h3 class="text-xl font-extrabold text-teal-950">Óxidos (O²⁻) y Peróxidos (O₂²⁻) (PDF págs. 6–8)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4"><strong>Óxidos (X₂Oₙ, simplificar):</strong><br><code>Fe₂O₃</code> óxido de hierro(III) · <code>SO₃</code> óxido de azufre(VI) · <code>OCl₂</code> dicloruro de oxígeno.</div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4"><strong>Peróxidos (no simplificar el O₂):</strong><br><code>H₂O₂</code> peróxido de hidrógeno · <code>Li₂O₂</code> peróxido de litio · <code>BaO₂</code> peróxido de bario.</div>
+          </div>
+        </div>
+        <div id="section-exercises-fq1_oxidos" class="space-y-4"></div>
+      </div>
+
+      <div id="fq1-subtopic-fq1_salesbin" class="fq1-subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border-l-8 border-teal-600 shadow-sm p-6 text-sm space-y-2">
+          <h3 class="text-xl font-extrabold text-teal-950">Sales Binarias y Otras Combinaciones (PDF págs. 8–9)</h3>
+          <p><strong>Metal + no metal:</strong> <code>CaF₂</code> fluoruro de calcio · <code>FeCl₃</code> cloruro de hierro(III) · <code>Cu₂S</code> sulfuro de cobre(I).</p>
+          <p><strong>No metal + no metal:</strong> <code>BrF₃</code> trifluoruro de bromo · <code>CCl₄</code> tetracloruro de carbono · <code>CS₂</code> disulfuro de carbono.</p>
+        </div>
+        <div id="section-exercises-fq1_salesbin" class="space-y-4"></div>
+      </div>
+
+      <div id="fq1-subtopic-fq1_ternarios" class="fq1-subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border-l-8 border-teal-600 shadow-sm p-6 text-sm space-y-3">
+          <h3 class="text-xl font-extrabold text-teal-950">Hidróxidos y Oxoácidos (PDF págs. 9–14)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4"><strong>Hidróxidos M(OH)ₙ:</strong><br><code>Fe(OH)₂</code> hidróxido de hierro(II) · <code>Al(OH)₃</code> hidróxido de aluminio.</div>
+            <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4"><strong>Oxoácidos HₙXOᵧ:</strong><br>Impares (1 H): <code>HClO</code>, <code>HNO₃</code>.<br>Pares (2 H): <code>H₂SO₄</code>, <code>H₂CO₃</code>, <code>H₂CrO₄</code>.<br>Especiales: <code>H₃PO₄</code>, <code>H₂S₂O₇</code> (disulfúrico), <code>H₂Cr₂O₇</code> (dicrómico), <code>H₂S₂O₃</code> (tiosulfúrico).</div>
+          </div>
+        </div>
+        <div id="section-exercises-fq1_ternarios" class="space-y-4"></div>
+      </div>
+
+      <div id="fq1-subtopic-fq1_iones" class="fq1-subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border-l-8 border-teal-600 shadow-sm p-6 text-sm space-y-2">
+          <h3 class="text-xl font-extrabold text-teal-950">Iones, Oxisales y Sales Básicas (PDF págs. 14–16)</h3>
+          <p><strong>Regla de oro del cambio de sufijo:</strong> <em>-oso → -ito</em> · <em>-ico → -ato</em>.</p>
+          <p><strong>Oxisales:</strong> <code>NaNO₃</code> nitrato de sodio · <code>Fe₂(SO₄)₃</code> sulfato de hierro(III) · <code>CaCO₃</code> carbonato de calcio · <code>KMnO₄</code> permanganato de potasio.</p>
+          <p><strong>Sales básicas (con OH⁻):</strong> <code>Na₂ClO(OH)</code> hipoclorito básico de sodio · <code>CdBr(OH)</code> bromuro básico de cadmio.</p>
+        </div>
+        <div id="section-exercises-fq1_iones" class="space-y-4"></div>
+      </div>
+
+      <div id="fq1-subtopic-fq1_repaso" class="fq1-subtopic-panel hidden space-y-6">
+        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-5 flex flex-wrap justify-between items-center gap-3">
+          <h3 class="text-xl font-extrabold text-amber-900">🎯 Repaso FyQ Tema 1</h3>
+          <div class="flex gap-2">
+            <button onclick="setFyq1ReviewOrder('sorted')" class="bg-teal-700 text-white text-xs font-bold px-4 py-2 rounded-xl">📋 Ordenados</button>
+            <button onclick="setFyq1ReviewOrder('random')" class="bg-white text-teal-800 border-2 border-teal-700 text-xs font-bold px-4 py-2 rounded-xl">🔀 Desordenados</button>
+          </div>
+        </div>
+        <div id="fq1-review-exercises-container" class="space-y-4"></div>
+      </div>
+
+      <div id="fq1-subtopic-fq1_examen" class="fq1-subtopic-panel hidden space-y-6">
+        <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-5 flex flex-wrap justify-between items-center gap-3">
+          <div>
+            <h3 class="text-xl font-extrabold text-indigo-900">🎲 Repaso / Modo Examen — FyQ Tema 1</h3>
+            <p class="text-xs font-bold text-indigo-900 mt-1">Progreso: <span id="fq1-exam-score-text">0 / 0 aciertos</span></p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <select id="fq1-exam-count-select" onchange="generateFyq1ExamSet('random')" class="bg-white border-2 border-indigo-300 text-indigo-900 text-xs font-bold px-3 py-2 rounded-xl">
+              <option value="5">5 ejercicios</option>
+              <option value="10" selected>10 ejercicios</option>
+              <option value="all">Todos</option>
+            </select>
+            <button onclick="generateFyq1ExamSet('sorted')" class="bg-white text-teal-800 border-2 border-teal-700 text-xs font-bold px-4 py-2 rounded-xl">📋 Ordenados</button>
+            <button onclick="generateFyq1ExamSet('random')" class="bg-teal-700 text-white text-xs font-bold px-4 py-2 rounded-xl">🔀 Mezclar</button>
+          </div>
+        </div>
+        <div id="fq1-exam-exercises-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 px-6 mt-10">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span><strong>Super Guia J</strong> · Guía de estudio offline para 4º ESO (Estilo Maristas Cartagena)</span>
+      <span>Secciones flexibles por tema · La última siempre es Repaso / Modo Examen</span>
+    </div>
+  </footer>
+
+  <!-- MODAL DE PROGRESO -->
+  <div id="progress-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-extrabold text-marista-dark">📊 Tu Progreso Local</h3>
+        <button onclick="closeProgressModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      </div>
+      <div class="grid grid-cols-3 gap-3 mb-5 text-center">
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3"><div id="modal-days" class="text-2xl font-extrabold text-amber-600">0</div><div class="text-[11px] font-bold text-amber-900">Días activos</div></div>
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3"><div id="modal-interactions" class="text-2xl font-extrabold text-marista">0</div><div class="text-[11px] font-bold text-marista-dark">Interacciones</div></div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3"><div id="modal-topics-count" class="text-2xl font-extrabold text-emerald-600">0/32</div><div class="text-[11px] font-bold text-emerald-900">Secciones</div></div>
+      </div>
+      <ul id="modal-topics-list" class="space-y-1.5 text-sm max-h-60 overflow-y-auto pr-1 mb-5"></ul>
+      <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+        <button onclick="confirmResetProgress()" class="text-xs font-bold text-rose-600 hover:underline">Reiniciar progreso</button>
+        <button onclick="closeProgressModal()" class="bg-marista text-white text-sm font-bold px-5 py-2 rounded-xl hover:bg-marista-light transition">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 bg-marista-dark text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold hidden z-50 animate-fade-in"></div>
+
+  <!-- AVISO MOTIVADOR FLOTANTE CON SONIDO -->
+  <div id="focus-alert-banner" class="fixed top-20 right-5 max-w-sm w-[calc(100%-2.5rem)] bg-slate-900 text-white border-2 border-amber-400 rounded-3xl shadow-2xl p-4 hidden z-50 animate-fade-in">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center text-xl font-extrabold shrink-0">⚡</div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Aviso de enfoque</span>
+          <button onclick="dismissFocusAlert()" class="text-slate-400 hover:text-white text-xs font-bold">✕</button>
+        </div>
+        <p id="focus-alert-phrase" class="text-base font-extrabold mt-0.5 leading-snug">¡No te distraigas!</p>
+        <p id="focus-alert-sub" class="text-xs text-slate-300 mt-1">Sigue trabajando y supera tus límites.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIGURACIÓN DE AVISOS -->
+  <div id="focus-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-extrabold text-marista-dark">🔔 Avisos Motivadores</h3>
+        <button onclick="closeFocusModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      </div>
+      <p class="text-sm text-slate-600 mb-4">Activa un aviso con sonido cada cierto tiempo mientras estudias en <strong>Super Guia J</strong>.</p>
+      <div class="space-y-4 mb-5">
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Intervalo</label>
+          <select id="focus-interval-select" onchange="updateFocusSettings()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-sm text-slate-800">
+            <option value="1">Cada 1 minuto (prueba rápida)</option>
+            <option value="5">Cada 5 minutos</option>
+            <option value="10">Cada 10 minutos</option>
+            <option value="15" selected>Cada 15 minutos</option>
+            <option value="25">Cada 25 minutos (Pomodoro)</option>
+          </select>
+        </div>
+        <label class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-2xl p-3.5 cursor-pointer">
+          <span class="text-sm font-bold text-slate-800">Sonido de notificación</span>
+          <input id="focus-sound-toggle" type="checkbox" checked onchange="updateFocusSettings()" class="w-5 h-5 accent-marista">
+        </label>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+        <button onclick="triggerFocusAlert(true)" class="bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold px-3.5 py-2.5 rounded-xl transition">🔊 Probar ahora</button>
+        <div class="flex gap-2">
+          <button onclick="toggleFocusTimer(false)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold px-3.5 py-2.5 rounded-xl transition">Apagar</button>
+          <button onclick="toggleFocusTimer(true)" class="bg-marista hover:bg-marista-light text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow transition">Activar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'superGuiaJ_progress_v1';
+    const ALL_SUBTOPICS = [
+      { id: 'identidades', label: 'T1 · 1. Identidades Notables' },
+      { id: 'factorizacion', label: 'T1 · 2. Factorización y Ruffini' },
+      { id: 'fracciones', label: 'T1 · 3. Fracciones Algebraicas y m.c.m.' },
+      { id: 'problemas', label: 'T1 · 4. Problemas del PDF' },
+      { id: 'repaso', label: 'T1 · 5. Ejercicios para Repasar' },
+      { id: 'examen', label: 'T1 · Repaso / Modo Examen (Aleatorio)' },
+      { id: 't2_propiedades', label: 'T2 · 1. Propiedades y Potencias' },
+      { id: 't2_sumaresta', label: 'T2 · 2. Suma y Resta' },
+      { id: 't2_producto', label: 'T2 · 3. Producto, División e Índice' },
+      { id: 't2_racionalizacion', label: 'T2 · 4. Racionalización' },
+      { id: 't2_repaso', label: 'T2 · 5. Ejercicios para Repasar' },
+      { id: 't2_examen', label: 'T2 · Repaso / Modo Examen (Aleatorio)' },
+      { id: 't3_teoria', label: 'T3 · 1. Teoría y Animación (Gauss)' },
+      { id: 't3_sistemas', label: 'T3 · 2. Sistemas 3×3 y Matrices' },
+      { id: 't3_problemas1', label: 'T3 · 3. Problemas 2 al 6' },
+      { id: 't3_problemas2', label: 'T3 · 4. Problemas 7 al 10' },
+      { id: 't3_repaso', label: 'T3 · 5. Ejercicios para Repasar' },
+      { id: 't3_examen', label: 'T3 · Repaso / Modo Examen (Aleatorio)' },
+      { id: 't4_intervalos', label: 'T4 · 1. Intervalos, Unión e Intersección' },
+      { id: 't4_grado1', label: 'T4 · 2. Inecuaciones 1º Grado y Sistemas' },
+      { id: 't4_grado2', label: 'T4 · 3. Polinómicas y Racionales' },
+      { id: 't4_dosincog', label: 'T4 · 4. Dos Incógnitas y Problemas' },
+      { id: 't4_repaso', label: 'T4 · 5. Ejercicios para Repasar' },
+      { id: 't4_examen', label: 'T4 · Repaso / Modo Examen (Aleatorio)' },
+      { id: 'extra_examenes', label: 'Extra · Banco de Exámenes Reales' },
+      { id: 'fq1_hidruros', label: 'FyQ T1 · 1. Conceptos Previos e Hidruros' },
+      { id: 'fq1_oxidos', label: 'FyQ T1 · 2. Óxidos y Peróxidos' },
+      { id: 'fq1_salesbin', label: 'FyQ T1 · 3. Sales Binarias' },
+      { id: 'fq1_ternarios', label: 'FyQ T1 · 4. Hidróxidos y Oxoácidos' },
+      { id: 'fq1_iones', label: 'FyQ T1 · 5. Iones, Oxisales y Sales Básicas' },
+      { id: 'fq1_repaso', label: 'FyQ T1 · 6. Ejercicios para Repasar' },
+      { id: 'fq1_examen', label: 'FyQ T1 · 7. Repaso / Modo Examen (Aleatorio)' }
+    ];
+
+    function getTodayString() { return new Date().toISOString().split('T')[0]; }
+    function loadProgress() {
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return JSON.parse(raw); } catch (e) {}
+      return { activeDays: [], viewedSubtopics: [], interactions: 0, completedReviews: [], exerciseStatus: {} };
+    }
+    let progress = loadProgress();
+    if (!progress.exerciseStatus) progress.exerciseStatus = {};
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+      updateProgressUI();
+    }
+
+    function recordInteraction(subtopicId) {
+      const today = getTodayString();
+      if (!progress.activeDays.includes(today)) progress.activeDays.push(today);
+      progress.interactions = (progress.interactions || 0) + 1;
+      if (subtopicId && !progress.viewedSubtopics.includes(subtopicId)) {
+        progress.viewedSubtopics.push(subtopicId);
+      }
+      saveProgress();
+    }
+
+    function toggleTontos(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    const sectionExercises = [
+      // TEMA 1
+      { id: 'ex-id-1', subtopic: 'identidades', shortLabel: 'ID 1', ref: 'REPASO. POLINOMIOS...pdf — Pág. 3', title: 'Desarrolla: (a − 4b)²', placeholder: 'Ej: a^2-8ab+16b^2', hint: 'Cuadrado de una resta.', answers: ['a^2-8ab+16b^2', 'a²-8ab+16b²'], pdfResult: 'a² − 8ab + 16b²' },
+      { id: 'ex-id-2', subtopic: 'identidades', shortLabel: 'ID 2', ref: 'REPASO. POLINOMIOS...pdf — Pág. 4', title: 'Convierte en potencia: 9x² + 24x + 16', placeholder: 'Ej: (3x+4)^2', hint: 'Usa paréntesis y ^2.', answers: ['(3x+4)^2', '(3x+4)²'], pdfResult: '(3x + 4)²' },
+      { id: 'ex-id-3', subtopic: 'identidades', shortLabel: 'ID 3', ref: 'REPASO. POLINOMIOS...pdf — Pág. 3', title: 'Desarrolla: (3x + 2)²', placeholder: 'Ej: 9x^2+12x+4', hint: 'Primero² + 2ab + segundo².', answers: ['9x^2+12x+4', '9x²+12x+4'], pdfResult: '9x² + 12x + 4' },
+      { id: 'ex-id-4', subtopic: 'identidades', shortLabel: 'ID 4', ref: 'REPASO. POLINOMIOS...pdf — Pág. 3', title: 'Desarrolla: (a³ + 7b)(a³ − 7b)', placeholder: 'Ej: a^6-49b^2', hint: 'Suma por diferencia.', answers: ['a^6-49b^2', 'a^6-49b²'], pdfResult: 'a⁶ − 49b²' },
+      { id: 'ex-id-5', subtopic: 'identidades', shortLabel: 'ID 5', ref: 'REPASO. POLINOMIOS...pdf — Pág. 4', title: 'Convierte en potencia: a² − 4a + 4', placeholder: 'Ej: (a-2)^2', hint: 'Signo menos en medio.', answers: ['(a-2)^2', '(a-2)²'], pdfResult: '(a − 2)²' },
+      { id: 'ex-id-6', subtopic: 'identidades', shortLabel: 'ID 6', ref: 'REPASO. POLINOMIOS...pdf — Pág. 4', title: 'Convierte en potencia: x² + 10xy + 25y²', placeholder: 'Ej: (x+5y)^2', hint: 'Raíz del primero y último.', answers: ['(x+5y)^2', '(x+5y)²'], pdfResult: '(x + 5y)²' },
+      { id: 'ex-id-7', subtopic: 'identidades', shortLabel: 'ID 7', ref: 'REPASO. POLINOMIOS...pdf — Pág. 4', title: 'Convierte en producto: 25x⁶ − y²', placeholder: 'Ej: (5x^3+y)(5x^3-y)', hint: 'Diferencia de cuadrados.', answers: ['(5x^3+y)(5x^3-y)', '(5x^3-y)(5x^3+y)'], pdfResult: '(5x³ + y)(5x³ − y)' },
+      { id: 'ex-fac-1', subtopic: 'factorizacion', shortLabel: 'FA 1', ref: 'REPASO. POLINOMIOS...pdf — Pág. 6', title: 'Factoriza: Q(x) = x⁶ − 12x⁴ + 16x³', placeholder: 'Ej: x^3(x-2)^2(x+4)', hint: 'Factor común x³ primero.', answers: ['x^3(x-2)^2(x+4)', 'x³(x-2)²(x+4)'], pdfResult: 'x³(x − 2)²(x + 4)' },
+      { id: 'ex-fac-2', subtopic: 'factorizacion', shortLabel: 'FA 2', ref: 'NOTA_ Factorización...pdf — Pág. 2', title: 'Factoriza: 3x² + 7x + 2', placeholder: 'Ej: 3(x+2)(x+1/3)', hint: 'No olvides el 3 delante.', answers: ['3(x+2)(x+1/3)', '3(x+1/3)(x+2)'], pdfResult: '3(x + 2)(x + 1/3)' },
+      { id: 'ex-fac-3', subtopic: 'factorizacion', shortLabel: 'FA 3', ref: 'REPASO. POLINOMIOS...pdf — Pág. 5', title: 'Factoriza: P(x) = x⁵ + x⁴ − 4x³ − 4x²', placeholder: 'Ej: x^2(x-2)(x+2)(x+1)', hint: 'Factor común x² y Ruffini.', answers: ['x^2(x-2)(x+2)(x+1)', 'x^2(x-2)(x+1)(x+2)'], pdfResult: 'x²(x − 2)(x + 2)(x + 1)' },
+      { id: 'ex-fac-4', subtopic: 'factorizacion', shortLabel: 'FA 4', ref: 'REPASO. POLINOMIOS...pdf — Pág. 7', title: 'Factoriza: R(x) = 3x³ − 7x² − 3x + 7', placeholder: 'Ej: 3(x-7/3)(x+1)(x-1)', hint: 'Empieza por 3.', answers: ['3(x-7/3)(x+1)(x-1)', '3(x-1)(x+1)(x-7/3)'], pdfResult: '3(x − 7/3)(x + 1)(x − 1)' },
+      { id: 'ex-fac-5', subtopic: 'factorizacion', shortLabel: 'FA 5', ref: 'NOTA_ Factorización...pdf — Pág. 3', title: 'Factoriza: x³ − 4x² + x + 6', placeholder: 'Ej: (x+1)(x-2)(x-3)', hint: 'Divisores de 6.', answers: ['(x+1)(x-2)(x-3)', '(x-2)(x-3)(x+1)'], pdfResult: '(x + 1)(x − 2)(x − 3)' },
+      { id: 'ex-fra-1', subtopic: 'fracciones', shortLabel: 'FR 1', ref: 'REPASO. POLINOMIOS...pdf — Pág. 9', title: 'Simplifica: (x+2)³(x−5)(x+3)³(x−2)/[(x−2)(x+2)²(x−5)(x+3)⁴]', placeholder: 'Ej: (x+2)/(x+3)', hint: 'Tacha repetidos.', answers: ['(x+2)/(x+3)', 'x+2/x+3'], pdfResult: '(x + 2)/(x + 3)' },
+      { id: 'ex-fra-2', subtopic: 'fracciones', shortLabel: 'FR 2', ref: 'REPASO. POLINOMIOS...pdf — Pág. 11', title: 'm.c.m. de x(x−1)² y x³(x−1)', placeholder: 'Ej: x^3(x-1)^2', hint: 'Mayor exponente.', answers: ['x^3(x-1)^2', 'x³(x-1)²'], pdfResult: 'x³(x − 1)²' },
+      { id: 'ex-fra-3', subtopic: 'fracciones', shortLabel: 'FR 3', ref: 'REPASO. POLINOMIOS...pdf — Pág. 10', title: 'Simplifica: (x+1)/(x²−1)', placeholder: 'Ej: 1/(x-1)', hint: 'x²−1 = (x+1)(x−1).', answers: ['1/(x-1)', '1/x-1'], pdfResult: '1/(x − 1)' },
+      { id: 'ex-fra-4', subtopic: 'fracciones', shortLabel: 'FR 4', ref: 'REPASO. POLINOMIOS...pdf — Pág. 10', title: 'Simplifica: (x²+6x+9)/(x²+4x+3)', placeholder: 'Ej: (x+3)/(x+1)', hint: 'Factoriza numerador y denominador.', answers: ['(x+3)/(x+1)', 'x+3/x+1'], pdfResult: '(x + 3)/(x + 1)' },
+      { id: 'ex-fra-5', subtopic: 'fracciones', shortLabel: 'FR 5', ref: 'REPASO. POLINOMIOS...pdf — Pág. 11', title: 'm.c.m. de (x+3)(x+1) y (x+5)(x+3)', placeholder: 'Ej: (x+3)(x+1)(x+5)', hint: 'Comunes y no comunes.', answers: ['(x+3)(x+1)(x+5)', '(x+1)(x+3)(x+5)'], pdfResult: '(x + 3)(x + 1)(x + 5)' },
+      { id: 'ex-pro-1', subtopic: 'problemas', shortLabel: 'PR 1', ref: 'REPASO. POLINOMIOS...pdf — Pág. 12', title: 'Teatro en semana 3: P(x) = −40x² + 250x + 540', placeholder: 'Número', hint: 'Sustituye x = 3.', answers: ['930'], pdfResult: '930' },
+      { id: 'ex-pro-2', subtopic: 'problemas', shortLabel: 'PR 2', ref: 'REPASO. POLINOMIOS...pdf — Pág. 13', title: 'Pérdida en € si x=0: B(x) = −x³ + 243x − 225', placeholder: 'Ej: -225', hint: 'Sustituye x = 0.', answers: ['-225', '225'], pdfResult: '−225 €' },
+      { id: 'ex-pro-3', subtopic: 'problemas', shortLabel: 'PR 3', ref: 'REPASO. POLINOMIOS...pdf — Pág. 15', title: 'Diferencia 10 y cociente 5/3.', placeholder: 'Ej: 25 y 15', hint: 'x−y=10, x/y=5/3.', answers: ['25y15', '25,15'], pdfResult: '25 y 15' },
+      { id: 'ex-pro-4', subtopic: 'problemas', shortLabel: 'PR 4', ref: 'REPASO. POLINOMIOS...pdf — Pág. 16', title: 'Kg de naranjas de 20 cént/kg en la mezcla.', placeholder: 'Número', hint: '20x + 40(150−x) = 4800.', answers: ['60'], pdfResult: '60 kg' },
+      { id: 'ex-pro-5', subtopic: 'problemas', shortLabel: 'PR 5', ref: 'REPASO. POLINOMIOS...pdf — Pág. 20', title: 'Tres enteros consecutivos cuyo producto es 60.', placeholder: 'Ej: 3,4,5', hint: '(x−1)x(x+1)=60.', answers: ['3,4,5', '3y4y5'], pdfResult: '3, 4 y 5' },
+      // TEMA 2
+      { id: 'ex-t2-pr1', subtopic: 't2_propiedades', tema: 2, shortLabel: 'T2-P1', ref: 'Radicales...pdf — Pág. 2', title: 'Expresa como potencia: ⁴√(a³)', placeholder: 'Ej: a^(3/4)', hint: 'Exponente arriba, índice abajo.', answers: ['a^(3/4)', 'a^3/4'], pdfResult: 'a^(3/4)' },
+      { id: 'ex-t2-pr2', subtopic: 't2_propiedades', tema: 2, shortLabel: 'T2-P2', ref: 'Radicales...pdf — Pág. 2', title: 'Extrae factores de √(a⁷)', placeholder: 'Ej: a^3√a', hint: '7 ÷ 2 = 3, resto 1.', answers: ['a^3√a', 'a³√a'], pdfResult: 'a³√a' },
+      { id: 'ex-t2-sr1', subtopic: 't2_sumaresta', tema: 2, shortLabel: 'T2-S1', ref: 'Radicales...pdf — Pág. 3', title: 'Opera: 3√7 + 2√7 − 12√7', placeholder: 'Ej: -7√7', hint: '3 + 2 − 12.', answers: ['-7√7'], pdfResult: '−7√7' },
+      { id: 'ex-t2-sr2', subtopic: 't2_sumaresta', tema: 2, shortLabel: 'T2-S2', ref: 'Radicales...pdf — Pág. 3', title: 'Opera: 4√12 − (2/3)√75 − (1/4)√48 + (3/2)√27', placeholder: 'Ej: (49/6)√3', hint: 'm.c.m. 6.', answers: ['(49/6)√3', '49/6√3'], pdfResult: '(49/6)√3' },
+      { id: 'ex-t2-mu1', subtopic: 't2_producto', tema: 2, shortLabel: 'T2-M1', ref: 'Radicales...pdf — Pág. 6', title: 'Calcula: ³√48 / ³√6', placeholder: 'Número', hint: '³√8.', answers: ['2'], pdfResult: '2' },
+      { id: 'ex-t2-mu2', subtopic: 't2_producto', tema: 2, shortLabel: 'T2-M2', ref: 'Radicales...pdf — Pág. 12', title: 'Índice común de √, ³√ y √', placeholder: 'Número', hint: 'm.c.m.(2,3,2).', answers: ['6'], pdfResult: '6' },
+      { id: 'ex-t2-ra1', subtopic: 't2_racionalizacion', tema: 2, shortLabel: 'T2-R1', ref: 'Apuntes_Racionalizacion...pdf — Pág. 4', title: 'Racionaliza: 6/(5√7)', placeholder: 'Ej: 6√7/35', hint: 'Multiplica por √7.', answers: ['6√7/35'], pdfResult: '6√7/35' },
+      { id: 'ex-t2-ra2', subtopic: 't2_racionalizacion', tema: 2, shortLabel: 'T2-R2', ref: 'Apuntes_Racionalizacion...pdf — Pág. 4', title: 'Racionaliza: 7/(2√3)', placeholder: 'Ej: 7√3/6', hint: 'Multiplica por √3.', answers: ['7√3/6'], pdfResult: '7√3/6' },
+      { id: 'ex-t2-ra3', subtopic: 't2_racionalizacion', tema: 2, shortLabel: 'T2-R3', ref: 'Apuntes_Racionalizacion...pdf — Pág. 4', title: 'Racionaliza: 6/(√7+1)', placeholder: 'Ej: √7-1', hint: 'Conjugado √7−1.', answers: ['√7-1', '-1+√7'], pdfResult: '√7 − 1' },
+      { id: 'ex-t2-ra4', subtopic: 't2_racionalizacion', tema: 2, shortLabel: 'T2-R4', ref: 'Apuntes_Racionalizacion...pdf — Pág. 4', title: 'Racionaliza: 3/(2−√5)', placeholder: 'Ej: -3√5-6', hint: 'Abajo queda −1.', answers: ['-3√5-6', '-6-3√5'], pdfResult: '−3√5 − 6' },
+      // TEMA 3
+      { id: 'ex-t3-e1', subtopic: 't3_teoria', tema: 3, shortLabel: 'T3-E1', ref: 'Gauss2_2.pdf — Pág. 3–4', title: 'En el ejemplo animado, ¿cuál es el valor de z?', placeholder: 'Número', hint: '4z = 12.', answers: ['3', 'z=3'], pdfResult: 'z = 3' },
+      { id: 'ex-t3-s1', subtopic: 't3_sistemas', tema: 3, shortLabel: 'T3-S1', ref: 'Gauss — Ej. 1a', title: 'Solución (x, y, z) del sistema 1a', placeholder: 'Ej: -2,4,-1', hint: 'z = −1.', answers: ['-2,4,-1'], pdfResult: 'x=−2, y=4, z=−1' },
+      { id: 'ex-t3-s2', subtopic: 't3_sistemas', tema: 3, shortLabel: 'T3-S2', ref: 'Gauss — Ej. 1b', title: 'Solución (x, y, z) del sistema 1b', placeholder: 'Ej: -3,-2,4', hint: 'z = 4.', answers: ['-3,-2,4'], pdfResult: 'x=−3, y=−2, z=4' },
+      { id: 'ex-t3-s3', subtopic: 't3_sistemas', tema: 3, shortLabel: 'T3-S3', ref: 'Gauss — Ej. 1c', title: 'Solución (x, y, z) del sistema 1c', placeholder: 'Ej: -1,0,-3', hint: 'z = −3.', answers: ['-1,0,-3'], pdfResult: 'x=−1, y=0, z=−3' },
+      { id: 'ex-t3-p1', subtopic: 't3_problemas1', tema: 3, shortLabel: 'T3-P1', ref: 'Gauss — Ej. 3', title: '¿Cuántos manteles compró el restaurante?', placeholder: 'Número', hint: 'Manteles = sillas + mesas.', answers: ['100'], pdfResult: '100' },
+      { id: 'ex-t3-p2', subtopic: 't3_problemas1', tema: 3, shortLabel: 'T3-P2', ref: 'Gauss — Ej. 4', title: '¿Cuántos billetes a París se vendieron?', placeholder: 'Número', hint: 'Total 60.', answers: ['40'], pdfResult: '40' },
+      { id: 'ex-t3-p3', subtopic: 't3_problemas1', tema: 3, shortLabel: 'T3-P3', ref: 'Gauss — Ej. 5', title: '¿Cuántos Grand Slam ganó Alcaraz?', placeholder: 'Número', hint: '2 GS, 4 M1000, 4 ATP500.', answers: ['2'], pdfResult: '2' },
+      { id: 'ex-t3-p4', subtopic: 't3_problemas2', tema: 3, shortLabel: 'T3-P4', ref: 'Gauss — Ej. 8', title: 'Alumnos en la 1ª sucursal de Cartagena (x).', placeholder: 'Número', hint: 'x = 4z.', answers: ['200'], pdfResult: '200' },
+      { id: 'ex-t3-p5', subtopic: 't3_problemas2', tema: 3, shortLabel: 'T3-P5', ref: 'Gauss — Ej. 9', title: 'Precio de la pizza de base rellena (z).', placeholder: 'Número', hint: '10z = 210.', answers: ['21'], pdfResult: '21 €' },
+      { id: 'ex-t3-p6', subtopic: 't3_problemas2', tema: 3, shortLabel: 'T3-P6', ref: 'Gauss — Ej. 10', title: '¿Cuántas Becas de Excelencia otorga Murcia?', placeholder: 'Número', hint: 'z = 350, y = 100.', answers: ['400'], pdfResult: '400' },
+      // TEMA 4
+      { id: 'ex-t4-i1', subtopic: 't4_intervalos', tema: 4, shortLabel: 'T4-I1', ref: 'Apuntes_Intervalos — Ej. 7', title: 'Calcula: [−2, 5] ∩ (1, 7)', placeholder: 'Ej: (1,5]', hint: '1 abierto, 5 cerrado.', answers: ['(1,5]'], pdfResult: '(1, 5]' },
+      { id: 'ex-t4-i2', subtopic: 't4_intervalos', tema: 4, shortLabel: 'T4-I2', ref: 'Apuntes_Intervalos — Ej. 8', title: 'Calcula: (−4, 1) ∪ [−1, 4]', placeholder: 'Ej: (-4,4]', hint: 'Desde −4 abierto a 4 cerrado.', answers: ['(-4,4]'], pdfResult: '(−4, 4]' },
+      { id: 'ex-t4-i3', subtopic: 't4_intervalos', tema: 4, shortLabel: 'T4-I3', ref: 'Apuntes_Intervalos — Ej. 13', title: 'Calcula: [−4, 0] ∩ [0, 6)', placeholder: 'Ej: {0}', hint: 'Solo comparten el 0.', answers: ['{0}', '0'], pdfResult: '{0}' },
+      { id: 'ex-t4-g1', subtopic: 't4_grado1', tema: 4, shortLabel: 'T4-G1', ref: 'Hoja 3 — Ej. 1a', title: 'Resuelve: 3x − 18 > x + 2', placeholder: 'Ej: (10,+∞)', hint: 'x > 10.', answers: ['(10,+∞)', '(10,∞)', 'x>10'], pdfResult: '(10, +∞)' },
+      { id: 'ex-t4-g2', subtopic: 't4_grado1', tema: 4, shortLabel: 'T4-G2', ref: 'Hoja 3 — Ej. 1b', title: 'Resuelve: −3x + 5 > x − 3', placeholder: 'Ej: (-∞,2)', hint: 'Gira el signo al cambiar de signo.', answers: ['(-∞,2)', 'x<2'], pdfResult: '(−∞, 2)' },
+      { id: 'ex-t4-s1', subtopic: 't4_grado1', tema: 4, shortLabel: 'T4-S1', ref: 'Hoja 3 — Ej. 6a', title: 'Sistema: 3x−4>x+6 y 2x+3<x+17', placeholder: 'Ej: (5,14)', hint: 'x>5 y x<14.', answers: ['(5,14)'], pdfResult: '(5, 14)' },
+      { id: 'ex-t4-s2', subtopic: 't4_grado1', tema: 4, shortLabel: 'T4-S2', ref: 'Hoja 3 — Ej. 6b', title: 'Sistema: 5x+1>2x+10 y x−5≤15−3x', placeholder: 'Ej: (3,5]', hint: 'x>3 y x≤5.', answers: ['(3,5]'], pdfResult: '(3, 5]' },
+      { id: 'ex-t4-p1', subtopic: 't4_grado2', tema: 4, shortLabel: 'T4-P1', ref: 'Hoja 3 — Ej. 3b', title: 'Resuelve: 2x² − 7x + 3 ≤ 0', placeholder: 'Ej: [1/2,3]', hint: 'Raíces 1/2 y 3.', answers: ['[1/2,3]', '[0.5,3]'], pdfResult: '[1/2, 3]' },
+      { id: 'ex-t4-p2', subtopic: 't4_grado2', tema: 4, shortLabel: 'T4-P2', ref: 'INECUACIONES _.pdf — Pág. 28', title: 'Resuelve: x² − 5x + 6 < 0', placeholder: 'Ej: (2,3)', hint: 'Raíces 2 y 3.', answers: ['(2,3)'], pdfResult: '(2, 3)' },
+      { id: 'ex-t4-d1', subtopic: 't4_dosincog', tema: 4, shortLabel: 'T4-D1', ref: 'INECUACIONES _.pdf — Pág. 46', title: 'Pista de pádel (20+2,5x € ≤ 60 €). ¿Máximo de horas?', placeholder: 'Número', hint: '2,5x ≤ 40.', answers: ['16'], pdfResult: '16' },
+      // FÍSICA Y QUÍMICA - TEMA 1
+      { id: 'ex-fq1-h1', subtopic: 'fq1_hidruros', subject: 'fyq', shortLabel: 'FQ-H1', ref: 'Practica_Formulacion...pdf — Bloque 3', title: 'Formula: hidruro de aluminio', placeholder: 'Ej: AlH3', hint: 'Al (+3) y H (-1).', answers: ['AlH3'], pdfResult: 'AlH₃' },
+      { id: 'ex-fq1-h2', subtopic: 'fq1_hidruros', subject: 'fyq', shortLabel: 'FQ-H2', ref: 'Refuerzo_Formulacion...pdf — Hoja 1', title: 'Formula: ácido sulfhídrico', placeholder: 'Ej: H2S', hint: 'H (+1) y S (-2).', answers: ['H2S'], pdfResult: 'H₂S' },
+      { id: 'ex-fq1-h3', subtopic: 'fq1_hidruros', subject: 'fyq', shortLabel: 'FQ-H3', ref: 'Formulación Inorgánica (2).pdf — Pág. 6', title: 'Formula: amoniaco', placeholder: 'Ej: NH3', hint: 'Hidruro volátil del nitrógeno.', answers: ['NH3'], pdfResult: 'NH₃' },
+      { id: 'ex-fq1-o1', subtopic: 'fq1_oxidos', subject: 'fyq', shortLabel: 'FQ-O1', ref: 'Practica_Formulacion...pdf — Bloque 1', title: 'Formula: óxido de hierro(II)', placeholder: 'Ej: FeO', hint: 'Se simplifica Fe₂O₂.', answers: ['FeO'], pdfResult: 'FeO' },
+      { id: 'ex-fq1-o2', subtopic: 'fq1_oxidos', subject: 'fyq', shortLabel: 'FQ-O2', ref: 'Practica_Formulacion...pdf — Bloque 1', title: 'Formula: óxido de manganeso(VII)', placeholder: 'Ej: Mn2O7', hint: 'Intercambia 7 y 2.', answers: ['Mn2O7'], pdfResult: 'Mn₂O₇' },
+      { id: 'ex-fq1-o3', subtopic: 'fq1_oxidos', subject: 'fyq', shortLabel: 'FQ-O3', ref: 'Practica_Formulacion...pdf — Bloque 2', title: 'Formula: peróxido de potasio', placeholder: 'Ej: K2O2', hint: 'No se simplifica el grupo O₂.', answers: ['K2O2'], pdfResult: 'K₂O₂' },
+      { id: 'ex-fq1-o4', subtopic: 'fq1_oxidos', subject: 'fyq', shortLabel: 'FQ-O4', ref: 'Practica_Formulacion...pdf — Bloque 2', title: 'Formula: peróxido de hidrógeno', placeholder: 'Ej: H2O2', hint: 'Agua oxigenada.', answers: ['H2O2'], pdfResult: 'H₂O₂' },
+      { id: 'ex-fq1-s1', subtopic: 'fq1_salesbin', subject: 'fyq', shortLabel: 'FQ-S1', ref: 'Practica_Formulacion...pdf — Bloque 4', title: 'Formula: cloruro de hierro(III)', placeholder: 'Ej: FeCl3', hint: 'Fe (+3) y Cl (-1).', answers: ['FeCl3'], pdfResult: 'FeCl₃' },
+      { id: 'ex-fq1-s2', subtopic: 'fq1_salesbin', subject: 'fyq', shortLabel: 'FQ-S2', ref: 'Practica_Formulacion...pdf — Bloque 4', title: 'Formula: nitruro de litio', placeholder: 'Ej: Li3N', hint: 'Li (+1) y N (-3).', answers: ['Li3N'], pdfResult: 'Li₃N' },
+      { id: 'ex-fq1-s3', subtopic: 'fq1_salesbin', subject: 'fyq', shortLabel: 'FQ-S3', ref: 'Formulación Inorgánica (2).pdf — Pág. 9', title: 'Formula: tetracloruro de carbono', placeholder: 'Ej: CCl4', hint: 'C a la izquierda, 4 Cl a la derecha.', answers: ['CCl4'], pdfResult: 'CCl₄' },
+      { id: 'ex-fq1-t1', subtopic: 'fq1_ternarios', subject: 'fyq', shortLabel: 'FQ-T1', ref: 'Practica_Formulacion...pdf — Bloque 5', title: 'Formula: hidróxido de estaño(IV)', placeholder: 'Ej: Sn(OH)4', hint: 'Usa paréntesis con OH.', answers: ['Sn(OH)4'], pdfResult: 'Sn(OH)₄' },
+      { id: 'ex-fq1-t2', subtopic: 'fq1_ternarios', subject: 'fyq', shortLabel: 'FQ-T2', ref: 'Practica_Formulacion...pdf — Bloque 6', title: 'Formula: ácido sulfúrico', placeholder: 'Ej: H2SO4', hint: 'S (+6) grupo par.', answers: ['H2SO4'], pdfResult: 'H₂SO₄' },
+      { id: 'ex-fq1-t3', subtopic: 'fq1_ternarios', subject: 'fyq', shortLabel: 'FQ-T3', ref: 'Practica_Formulacion...pdf — Bloque 6', title: 'Formula: ácido permangánico', placeholder: 'Ej: HMnO4', hint: 'Mn (+7).', answers: ['HMnO4'], pdfResult: 'HMnO₄' },
+      { id: 'ex-fq1-t4', subtopic: 'fq1_ternarios', subject: 'fyq', shortLabel: 'FQ-T4', ref: 'Practica_Formulacion...pdf — Bloque 7', title: 'Formula: ácido dicrómico', placeholder: 'Ej: H2Cr2O7', hint: '2 H₂CrO₄ − H₂O.', answers: ['H2Cr2O7'], pdfResult: 'H₂Cr₂O₇' },
+      { id: 'ex-fq1-i1', subtopic: 'fq1_iones', subject: 'fyq', shortLabel: 'FQ-I1', ref: 'Practica_Formulacion...pdf — Bloque 8', title: 'Formula: sulfato de hierro(III)', placeholder: 'Ej: Fe2(SO4)3', hint: 'Fe³⁺ y SO₄²⁻.', answers: ['Fe2(SO4)3'], pdfResult: 'Fe₂(SO₄)₃' },
+      { id: 'ex-fq1-i2', subtopic: 'fq1_iones', subject: 'fyq', shortLabel: 'FQ-I2', ref: 'Practica_Formulacion...pdf — Bloque 8', title: 'Formula: nitrato de cobre(II)', placeholder: 'Ej: Cu(NO3)2', hint: 'Cu²⁺ y NO₃⁻.', answers: ['Cu(NO3)2'], pdfResult: 'Cu(NO₃)₂' },
+      { id: 'ex-fq1-i3', subtopic: 'fq1_iones', subject: 'fyq', shortLabel: 'FQ-I3', ref: 'Practica_Formulacion...pdf — Bloque 8', title: 'Formula: fosfato de calcio', placeholder: 'Ej: Ca3(PO4)2', hint: 'Ca²⁺ y PO₄³⁻.', answers: ['Ca3(PO4)2'], pdfResult: 'Ca₃(PO₄)₂' },
+      { id: 'ex-fq1-i4', subtopic: 'fq1_iones', subject: 'fyq', shortLabel: 'FQ-I4', ref: 'Practica_Formulacion...pdf — Bloque 8', title: 'Formula: hipoclorito de calcio', placeholder: 'Ej: Ca(ClO)2', hint: 'Ca²⁺ y ClO⁻.', answers: ['Ca(ClO)2'], pdfResult: 'Ca(ClO)₂' }
+    ];
+
+    function normalizeMathInput(s) {
+      return (s || '').toLowerCase().replace(/\s+/g, '').replace(/−/g, '-').replace(/·|\*/g, '').replace(/²/g, '^2').replace(/³/g, '^3');
+    }
+    function getPointsCount() { return sectionExercises.filter(ex => progress.exerciseStatus[ex.id] === 'correct').length; }
+
+    function updateProgressUI() {
+      const seenCount = progress.viewedSubtopics.length;
+      const total = ALL_SUBTOPICS.length;
+      const pct = Math.round((seenCount / total) * 100);
+      document.getElementById('stat-days').textContent = progress.activeDays.length;
+      document.getElementById('stat-topics').textContent = `${seenCount}/${total}`;
+      document.getElementById('stat-points').textContent = getPointsCount();
+      const bar = document.getElementById('calculo-progress-bar');
+      const txt = document.getElementById('calculo-progress-text');
+      if (bar && txt) { bar.style.width = `${pct}%`; txt.textContent = `${pct}% (${seenCount}/${total} secciones)`; }
+      const fqTopics = ALL_SUBTOPICS.filter(st => st.id.startsWith('fq1_'));
+      const fqSeen = fqTopics.filter(st => progress.viewedSubtopics.includes(st.id)).length;
+      const fqPct = fqTopics.length ? Math.round((fqSeen / fqTopics.length) * 100) : 0;
+      const fBar = document.getElementById('fyq-progress-bar');
+      const fTxt = document.getElementById('fyq-progress-text');
+      if (fBar && fTxt) { fBar.style.width = `${fqPct}%`; fTxt.textContent = `${fqPct}% (${fqSeen}/${fqTopics.length} secciones)`; }
+      ALL_SUBTOPICS.forEach(st => {
+        const badge = document.getElementById(`card-badge-${st.id}`);
+        if (badge) {
+          badge.textContent = progress.viewedSubtopics.includes(st.id) ? '✅ Visto' : 'Pendiente';
+          badge.className = progress.viewedSubtopics.includes(st.id)
+            ? 'text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800'
+            : 'text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500';
+        }
+      });
+      renderBigSquare();
+      updateExamScoreText();
+    }
+
+    function renderBigSquare() {
+      const grid = document.getElementById('exercises-big-square');
+      const calcList = sectionExercises.filter(ex => !ex.subject);
+      if (grid) {
+        let ok = 0, ko = 0, pend = 0;
+        grid.innerHTML = calcList.map(ex => {
+          const st = progress.exerciseStatus[ex.id];
+          let cls = 'bg-slate-200 text-slate-700 border-slate-300', icon = '•';
+          if (st === 'correct') { ok++; cls = 'bg-emerald-500 text-white border-emerald-600 shadow-sm'; icon = '✓'; }
+          else if (st === 'wrong') { ko++; cls = 'bg-rose-500 text-white border-rose-600 shadow-sm'; icon = '✕'; }
+          else pend++;
+          return `<button onclick="jumpToExercise('${ex.subtopic}','${ex.id}')" title="${ex.title}" class="aspect-square rounded-2xl border-2 font-extrabold flex flex-col items-center justify-center transition hover:scale-105 ${cls}"><span class="text-lg leading-none">${icon}</span><span class="text-[11px] mt-1">${ex.shortLabel}</span></button>`;
+        }).join('');
+        document.getElementById('big-square-points').textContent = ok;
+        document.getElementById('big-square-total').textContent = calcList.length;
+        document.getElementById('big-square-summary').textContent = `${ok} bien · ${ko} mal · ${pend} pendientes`;
+      }
+      const fGrid = document.getElementById('fyq-big-square');
+      const fyqList = sectionExercises.filter(ex => ex.subject === 'fyq');
+      if (fGrid) {
+        let fok = 0, fko = 0, fpend = 0;
+        fGrid.innerHTML = fyqList.map(ex => {
+          const st = progress.exerciseStatus[ex.id];
+          let cls = 'bg-slate-200 text-slate-700 border-slate-300', icon = '•';
+          if (st === 'correct') { fok++; cls = 'bg-emerald-500 text-white border-emerald-600 shadow-sm'; icon = '✓'; }
+          else if (st === 'wrong') { fko++; cls = 'bg-rose-500 text-white border-rose-600 shadow-sm'; icon = '✕'; }
+          else fpend++;
+          return `<button onclick="jumpToExercise('${ex.subtopic}','${ex.id}')" title="${ex.title}" class="aspect-square rounded-2xl border-2 font-extrabold flex flex-col items-center justify-center transition hover:scale-105 ${cls}"><span class="text-lg leading-none">${icon}</span><span class="text-[11px] mt-1">${ex.shortLabel}</span></button>`;
+        }).join('');
+        document.getElementById('fyq-big-square-points').textContent = fok;
+        document.getElementById('fyq-big-square-total').textContent = fyqList.length;
+        document.getElementById('fyq-big-square-summary').textContent = `${fok} bien · ${fko} mal · ${fpend} pendientes`;
+      }
+    }
+
+    function jumpToExercise(subtopic, exId) {
+      if (subtopic.startsWith('fq1_')) { navigateTo('fyq-tema1'); openFyq1Subtopic(subtopic); }
+      else if (subtopic.startsWith('t4_')) { navigateTo('tema4'); openTema4Subtopic(subtopic); }
+      else if (subtopic.startsWith('t3_')) { navigateTo('tema3'); openTema3Subtopic(subtopic); }
+      else if (subtopic.startsWith('t2_')) { navigateTo('tema2'); openTema2Subtopic(subtopic); }
+      else { navigateTo('tema1'); openSubtopic(subtopic); }
+      setTimeout(() => {
+        const card = document.getElementById(`card-${exId}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('ring-4', 'ring-amber-400');
+          setTimeout(() => card.classList.remove('ring-4', 'ring-amber-400'), 1800);
+        }
+      }, 150);
+    }
+
+    function openProgressModal() {
+      document.getElementById('modal-days').textContent = progress.activeDays.length;
+      document.getElementById('modal-interactions').textContent = progress.interactions;
+      document.getElementById('modal-topics-count').textContent = `${progress.viewedSubtopics.length}/${ALL_SUBTOPICS.length}`;
+      document.getElementById('modal-topics-list').innerHTML = ALL_SUBTOPICS.map(st => {
+        const seen = progress.viewedSubtopics.includes(st.id);
+        return `<li class="flex justify-between px-3 py-2 rounded-xl ${seen ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-slate-50 text-slate-500 border border-slate-200'}"><span>${st.label}</span><span class="text-xs font-extrabold">${seen ? '✅ Visto' : 'Pendiente'}</span></li>`;
+      }).join('');
+      const modal = document.getElementById('progress-modal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+    function closeProgressModal() { const m = document.getElementById('progress-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function confirmResetProgress() {
+      progress = { activeDays: [], viewedSubtopics: [], interactions: 0, completedReviews: [], exerciseStatus: {} };
+      saveProgress(); renderSectionExercises(); renderExamExercises(); renderTema2ExamExercises(); renderTema3ExamExercises(); renderTema4ExamExercises(); renderFyq1ExamExercises(); openProgressModal();
+      showToast('Progreso reiniciado');
+    }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 2600); }
+
+    // ===================== AVISOS MOTIVADORES CON SONIDO =====================
+    const FOCUS_STORAGE_KEY = 'superGuiaJ_focus_v1';
+    const FOCUS_PHRASES = [
+      { title: 'No te distraigas', sub: 'Cierra pestañas y vuelve al ejercicio.' },
+      { title: 'Sigue trabajando', sub: 'Cada paso cuenta aunque parezca pequeño.' },
+      { title: 'Supera tus límites', sub: 'Hoy estás construyendo la nota del examen.' },
+      { title: 'Un ejercicio más', sub: 'La constancia gana al cansancio.' },
+      { title: 'Mantén el foco', sub: 'Lee el enunciado despacio y comprueba el signo.' }
+    ];
+
+    let focusSettings = { enabled: false, intervalMinutes: 15, sound: true };
+    let focusTimerId = null;
+    let focusAlertHideId = null;
+    let lastPhraseIndex = -1;
+
+    function loadFocusSettings() {
+      try {
+        const raw = localStorage.getItem(FOCUS_STORAGE_KEY);
+        if (raw) focusSettings = { ...focusSettings, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveFocusSettings() {
+      try { localStorage.setItem(FOCUS_STORAGE_KEY, JSON.stringify(focusSettings)); } catch (e) {}
+      updateFocusUI();
+    }
+
+    function updateFocusUI() {
+      const label = document.getElementById('focus-status-label');
+      const btn = document.getElementById('focus-header-btn');
+      if (label) label.textContent = focusSettings.enabled ? `Avisos ${focusSettings.intervalMinutes}m` : 'Avisos OFF';
+      if (btn) {
+        btn.className = focusSettings.enabled
+          ? 'bg-emerald-400 text-slate-900 font-extrabold px-3 py-1.5 rounded-xl shadow transition flex items-center gap-1.5'
+          : 'bg-white/15 hover:bg-white/25 text-white font-bold px-3 py-1.5 rounded-xl border border-white/25 transition flex items-center gap-1.5';
+      }
+      const sel = document.getElementById('focus-interval-select');
+      const snd = document.getElementById('focus-sound-toggle');
+      if (sel) sel.value = String(focusSettings.intervalMinutes);
+      if (snd) snd.checked = Boolean(focusSettings.sound);
+    }
+
+    function playFocusChime() {
+      if (!focusSettings.sound) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const notes = [587.33, 880]; // Re5 -> La5
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + i * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.38);
+        });
+        setTimeout(() => ctx.close().catch(() => {}), 900);
+      } catch (e) {}
+    }
+
+    function triggerFocusAlert(isManualTest = false) {
+      let idx = Math.floor(Math.random() * FOCUS_PHRASES.length);
+      if (FOCUS_PHRASES.length > 1 && idx === lastPhraseIndex) idx = (idx + 1) % FOCUS_PHRASES.length;
+      lastPhraseIndex = idx;
+      const item = FOCUS_PHRASES[idx];
+
+      document.getElementById('focus-alert-phrase').textContent = `${item.title}.`;
+      document.getElementById('focus-alert-sub').textContent = isManualTest ? `Prueba de sonido · ${item.sub}` : item.sub;
+
+      const banner = document.getElementById('focus-alert-banner');
+      banner.classList.remove('hidden');
+      playFocusChime();
+
+      if (focusAlertHideId) clearTimeout(focusAlertHideId);
+      focusAlertHideId = setTimeout(dismissFocusAlert, 7000);
+    }
+
+    function dismissFocusAlert() {
+      document.getElementById('focus-alert-banner')?.classList.add('hidden');
+    }
+
+    function restartFocusTimer() {
+      if (focusTimerId) { clearInterval(focusTimerId); focusTimerId = null; }
+      if (!focusSettings.enabled) return;
+      const ms = Math.max(1, Number(focusSettings.intervalMinutes) || 15) * 60 * 1000;
+      focusTimerId = setInterval(() => triggerFocusAlert(false), ms);
+    }
+
+    function updateFocusSettings() {
+      const sel = document.getElementById('focus-interval-select');
+      const snd = document.getElementById('focus-sound-toggle');
+      focusSettings.intervalMinutes = parseInt(sel?.value || '15', 10);
+      focusSettings.sound = Boolean(snd?.checked);
+      saveFocusSettings();
+      restartFocusTimer();
+    }
+
+    function toggleFocusTimer(enable) {
+      updateFocusSettings();
+      focusSettings.enabled = Boolean(enable);
+      saveFocusSettings();
+      restartFocusTimer();
+      closeFocusModal();
+      showToast(enable ? `Avisos activados cada ${focusSettings.intervalMinutes} min` : 'Avisos desactivados');
+    }
+
+    function openFocusModal() {
+      updateFocusUI();
+      const m = document.getElementById('focus-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeFocusModal() {
+      const m = document.getElementById('focus-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function navigateTo(viewId) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.getElementById(`view-${viewId}`)?.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (viewId === 'tema1') backToTema1Grid();
+      else if (viewId === 'tema2') backToTema2Grid();
+      else if (viewId === 'tema3') backToTema3Grid();
+      else if (viewId === 'tema4') backToTema4Grid();
+      else if (viewId === 'fyq-tema1') backToFyq1Grid();
+      else if (viewId === 'examenes-extra') { recordInteraction('extra_examenes'); generateRealExamSet(); return; }
+      recordInteraction();
+    }
+
+    function backToTema1Grid() { document.querySelectorAll('.subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema1-grid-menu')?.classList.remove('hidden'); document.getElementById('t1-subtopic-back-bar')?.classList.add('hidden'); }
+    function openSubtopic(id) { document.getElementById('tema1-grid-menu')?.classList.add('hidden'); document.getElementById('t1-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
+
+    function backToTema2Grid() { document.querySelectorAll('.t2-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema2-grid-menu')?.classList.remove('hidden'); document.getElementById('t2-subtopic-back-bar')?.classList.add('hidden'); }
+    function openTema2Subtopic(id) { document.getElementById('tema2-grid-menu')?.classList.add('hidden'); document.getElementById('t2-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.t2-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t2-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
+
+    function backToTema3Grid() { document.querySelectorAll('.t3-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema3-grid-menu')?.classList.remove('hidden'); document.getElementById('t3-subtopic-back-bar')?.classList.add('hidden'); }
+    function openTema3Subtopic(id) { document.getElementById('tema3-grid-menu')?.classList.add('hidden'); document.getElementById('t3-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.t3-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t3-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
+
+    function backToTema4Grid() { document.querySelectorAll('.t4-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema4-grid-menu')?.classList.remove('hidden'); document.getElementById('t4-subtopic-back-bar')?.classList.add('hidden'); }
+    function openTema4Subtopic(id) { document.getElementById('tema4-grid-menu')?.classList.add('hidden'); document.getElementById('t4-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.t4-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t4-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
+
+    function backToFyq1Grid() { document.querySelectorAll('.fq1-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('fyq1-grid-menu')?.classList.remove('hidden'); document.getElementById('fyq1-subtopic-back-bar')?.classList.add('hidden'); }
+    function openFyq1Subtopic(id) { document.getElementById('fyq1-grid-menu')?.classList.add('hidden'); document.getElementById('fyq1-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.fq1-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`fq1-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
+
+    // ANIMACIONES
+    function updateSquareDemo() {
+      const a = parseInt(document.getElementById('slider-a').value, 10);
+      const b = parseInt(document.getElementById('slider-b').value, 10);
+      const total = a + b, size = 220, aPx = (a / total) * size, bPx = (b / total) * size;
+      document.getElementById('val-a').textContent = a;
+      document.getElementById('val-b').textContent = b;
+      document.getElementById('square-svg-container').innerHTML = `<svg viewBox="0 0 ${size} ${size}" class="w-full h-full rounded-xl overflow-hidden"><rect x="0" y="0" width="${aPx}" height="${aPx}" fill="#004A8F" stroke="#fff" stroke-width="2"/><text x="${aPx/2}" y="${aPx/2}" fill="#fff" font-size="16" font-weight="bold" text-anchor="middle" dominant-baseline="middle">a²=${a*a}</text><rect x="${aPx}" y="0" width="${bPx}" height="${aPx}" fill="#F59E0B" stroke="#fff" stroke-width="2"/><rect x="0" y="${aPx}" width="${aPx}" height="${bPx}" fill="#F59E0B" stroke="#fff" stroke-width="2"/><rect x="${aPx}" y="${aPx}" width="${bPx}" height="${bPx}" fill="#10B981" stroke="#fff" stroke-width="2"/><text x="${aPx+bPx/2}" y="${aPx+bPx/2}" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle" dominant-baseline="middle">b²=${b*b}</text></svg>`;
+      document.getElementById('square-math-breakdown').innerHTML = `<div><strong>(${a}+${b})²</strong> = ${total*total}</div><div class="text-marista">a² = ${a*a}</div><div class="text-amber-700">2ab = ${2*a*b}</div><div class="text-emerald-700">b² = ${b*b}</div>`;
+    }
+    function resetSquareDemo() { document.getElementById('slider-a').value = 6; document.getElementById('slider-b').value = 3; updateSquareDemo(); }
+
+    let ruffiniStep = 0;
+    const ruffiniStepsData = [
+      { msg: 'Pulsa "Siguiente paso →".', updates: [], highlights: [] },
+      { msg: 'Baja el 1.', updates: [['rf-r0','1']], highlights: ['rf-c0','rf-r0'] },
+      { msg: '2 · 1 = 2.', updates: [['rf-m1','2']], highlights: ['rf-root','rf-r0','rf-m1'] },
+      { msg: '1 + 2 = 3.', updates: [['rf-r1','3']], highlights: ['rf-c1','rf-m1','rf-r1'] },
+      { msg: '2 · 3 = 6.', updates: [['rf-m2','6']], highlights: ['rf-root','rf-r1','rf-m2'] },
+      { msg: '−4 + 6 = 2.', updates: [['rf-r2','2']], highlights: ['rf-c2','rf-m2','rf-r2'] },
+      { msg: '2 · 2 = 4.', updates: [['rf-m3','4']], highlights: ['rf-root','rf-r2','rf-m3'] },
+      { msg: '−4 + 4 = 0. ¡Resto 0!', updates: [['rf-r3','0']], highlights: ['rf-c3','rf-m3','rf-r3'] }
+    ];
+    function renderRuffini() {
+      document.querySelectorAll('.ruffini-cell').forEach(el => el.classList.remove('ruffini-highlight'));
+      ['rf-m1','rf-m2','rf-m3','rf-r0','rf-r1','rf-r2','rf-r3'].forEach(id => { const el = document.getElementById(id); el.textContent = '?'; el.className = 'ruffini-cell bg-white border border-dashed border-slate-300 text-slate-300'; });
+      for (let i = 1; i <= ruffiniStep; i++) ruffiniStepsData[i].updates.forEach(([id, val]) => { const el = document.getElementById(id); el.textContent = val; el.className = (id === 'rf-r3' && val === '0') ? 'ruffini-cell bg-emerald-100 text-emerald-800 border-2 border-emerald-500' : 'ruffini-cell bg-white border border-slate-300 text-slate-800'; });
+      ruffiniStepsData[ruffiniStep].highlights.forEach(id => document.getElementById(id)?.classList.add('ruffini-highlight'));
+      document.getElementById('ruffini-explanation').textContent = ruffiniStepsData[ruffiniStep].msg;
+    }
+    function ruffiniNext() { if (ruffiniStep < ruffiniStepsData.length - 1) { ruffiniStep++; renderRuffini(); } }
+    function ruffiniPrev() { if (ruffiniStep > 0) { ruffiniStep--; renderRuffini(); } }
+    function ruffiniReset() { ruffiniStep = 0; renderRuffini(); }
+
+    let gaussStep = 0;
+    const gaussStepsData = [
+      { matrix: [['1','2','1','8'],['2','-1','-1','-3'],['4','1','-1','3']], zeros: [], msg: 'Sistema inicial.' },
+      { matrix: [['1','2','1','8'],['0','5','3','19'],['4','1','-1','3']], zeros: ['1-0'], msg: 'F₂ − 2F₁ → cero en x de fila 2.' },
+      { matrix: [['1','2','1','8'],['0','5','3','19'],['0','7','5','29']], zeros: ['1-0','2-0'], msg: 'F₃ − 4F₁ → cero en x de fila 3.' },
+      { matrix: [['1','2','1','8'],['0','5','3','19'],['0','0','4','12']], zeros: ['1-0','2-0','2-1'], msg: '5F₃ − 7F₂ → 4z = 12 ⇒ z = 3, y = 2, x = 1.' }
+    ];
+    function renderGauss() {
+      const grid = document.getElementById('gauss-matrix-grid'); if (!grid) return;
+      const d = gaussStepsData[gaussStep];
+      grid.innerHTML = d.matrix.map((row, r) => row.map((v, c) => `<div class="px-3 py-2 rounded-xl border border-slate-300 ${c===3?'border-l-4 border-l-marista bg-sky-50':'bg-white'} ${d.zeros.includes(`${r}-${c}`)?'gauss-zero':''}">${v}</div>`).join('')).join('');
+      document.getElementById('gauss-explanation').textContent = d.msg;
+    }
+    function gaussNext() { if (gaussStep < gaussStepsData.length - 1) { gaussStep++; renderGauss(); } }
+    function gaussPrev() { if (gaussStep > 0) { gaussStep--; renderGauss(); } }
+    function gaussReset() { gaussStep = 0; renderGauss(); }
+
+    function setIntervalDemo(mode) {
+      const container = document.getElementById('interval-svg-container'); if (!container) return;
+      ['closed','open','half','ray'].forEach(m => { const b = document.getElementById(`btn-int-${m}`); if (b) b.className = m===mode ? 'px-3 py-1.5 rounded-xl bg-marista text-white' : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700'; });
+      const cf = {
+        closed: { x1:120, x2:320, lf:'#004A8F', rf:'#004A8F', label:'[−2, 3]', set:'{x ∈ ℝ / −2 ≤ x ≤ 3}' },
+        open:   { x1:120, x2:320, lf:'#FFF',    rf:'#FFF',    label:'(−2, 3)', set:'{x ∈ ℝ / −2 < x < 3}' },
+        half:   { x1:120, x2:320, lf:'#004A8F', rf:'#FFF',    label:'[−2, 3)', set:'{x ∈ ℝ / −2 ≤ x < 3}' },
+        ray:    { x1:20,  x2:280, lf:'none',    rf:'#004A8F', label:'(−∞, 2]', set:'{x ∈ ℝ / x ≤ 2}' }
+      }[mode];
+      const left = mode==='ray' ? `<polygon points="15,45 30,37 30,53" fill="#004A8F"/>` : `<circle cx="${cf.x1}" cy="45" r="7" fill="${cf.lf}" stroke="#004A8F" stroke-width="3"/>`;
+      container.innerHTML = `<svg viewBox="0 0 440 90" class="w-full max-w-lg"><line x1="15" y1="45" x2="425" y2="45" stroke="#94A3B8" stroke-width="3"/><line x1="${cf.x1}" y1="45" x2="${cf.x2}" y2="45" stroke="#004A8F" stroke-width="7"/>${left}<circle cx="${cf.x2}" cy="45" r="7" fill="${cf.rf}" stroke="#004A8F" stroke-width="3"/><text x="120" y="75" font-size="13" font-weight="bold" text-anchor="middle">−2</text><text x="200" y="75" font-size="13" font-weight="bold" text-anchor="middle">0</text><text x="280" y="75" font-size="13" font-weight="bold" text-anchor="middle">2</text><text x="320" y="75" font-size="13" font-weight="bold" text-anchor="middle">3</text></svg><div class="mt-2 text-sm"><span class="formula-pill font-extrabold">${cf.label}</span> ⟺ <span class="formula-pill">${cf.set}</span></div>`;
+    }
+
+    let isCancelled = false;
+    function toggleCancelDemo() {
+      isCancelled = !isCancelled;
+      ['f-num-1','f-num-2','f-den-1','f-den-2'].forEach(id => document.getElementById(id).classList.toggle('cancelled', isCancelled));
+      document.getElementById('f-equals').classList.toggle('hidden', !isCancelled);
+      document.getElementById('f-result').classList.toggle('hidden', !isCancelled);
+      document.getElementById('btn-cancel-demo').textContent = isCancelled ? '↺ Restaurar fracción' : '✂️ Tachando factores repetidos';
+    }
+
+    // EJERCICIOS POR SECCIÓN Y EXÁMENES
+    function renderSectionExercises() {
+      const groups = ['identidades','factorizacion','fracciones','problemas','t2_propiedades','t2_sumaresta','t2_producto','t2_racionalizacion','t3_teoria','t3_sistemas','t3_problemas1','t3_problemas2','t4_intervalos','t4_grado1','t4_grado2','t4_dosincog','fq1_hidruros','fq1_oxidos','fq1_salesbin','fq1_ternarios','fq1_iones'];
+      groups.forEach(group => {
+        const container = document.getElementById(`section-exercises-${group}`); if (!container) return;
+        const list = sectionExercises.filter(ex => ex.subtopic === group);
+        container.innerHTML = `<div class="bg-white rounded-3xl border-l-8 border-amber-400 shadow-sm p-6"><h3 class="text-lg font-extrabold text-marista-dark mb-4">📝 Ejercicios de esta sección (autocorregibles)</h3><div class="space-y-4">${list.map(ex => {
+          const st = progress.exerciseStatus[ex.id];
+          const badge = st==='correct' ? '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">✅ ¡Bien!</span>' : st==='wrong' ? '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">❌ Revisa</span>' : '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Pendiente</span>';
+          return `<div id="card-${ex.id}" class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4"><div class="flex justify-between mb-2"><span class="text-xs font-bold bg-indigo-50 text-indigo-800 px-2.5 py-1 rounded-full">📄 ${ex.ref}</span><span id="status-${ex.id}">${badge}</span></div><p class="font-bold text-slate-800 text-sm mb-2">${ex.title}</p><div class="flex gap-2"><input id="input-${ex.id}" type="text" placeholder="${ex.placeholder}" class="flex-1 px-4 py-2 rounded-xl border border-slate-300 bg-white font-mono text-sm"><button onclick="checkSectionExercise('${ex.id}')" class="bg-marista text-white font-bold text-sm px-4 py-2 rounded-xl">Comprobar</button></div><div id="feedback-${ex.id}" class="mt-2 text-xs font-semibold hidden"></div></div>`;
+        }).join('')}</div></div>`;
+      });
+    }
+
+    function checkSectionExercise(exId) {
+      const ex = sectionExercises.find(e => e.id === exId);
+      const val = normalizeMathInput(document.getElementById(`input-${exId}`).value);
+      const fb = document.getElementById(`feedback-${exId}`);
+      const ok = val && ex.answers.some(a => normalizeMathInput(a) === val);
+      progress.exerciseStatus[exId] = ok ? 'correct' : 'wrong';
+      document.getElementById(`status-${exId}`).innerHTML = ok ? '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">✅ ¡Bien!</span>' : '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">❌ Revisa</span>';
+      fb.innerHTML = ok ? `¡Correcto! Resultado: <b>${ex.pdfResult}</b>` : `Pista: ${ex.hint}`;
+      fb.className = `mt-2 text-xs font-bold ${ok ? 'text-emerald-700' : 'text-rose-700'}`;
+      fb.classList.remove('hidden');
+      recordInteraction();
+    }
+
+    let currentExamMode = 'random', currentExamList = [], currentT2ExamList = [], currentT3ExamList = [], currentT4ExamList = [], currentFq1ExamList = [];
+    function updateExamScoreText() {
+      [['exam-score-text',currentExamList],['t2-exam-score-text',currentT2ExamList],['t3-exam-score-text',currentT3ExamList],['t4-exam-score-text',currentT4ExamList],['fq1-exam-score-text',currentFq1ExamList]].forEach(([id,list]) => {
+        const el = document.getElementById(id); if (el && list.length) el.textContent = `${list.filter(ex=>progress.exerciseStatus[ex.id]==='correct').length} / ${list.length} aciertos`;
+      });
+    }
+    function renderExamList(cid, list) {
+      const c = document.getElementById(cid); if (!c) return;
+      c.innerHTML = list.map((ex,i) => {
+        const st = progress.exerciseStatus[ex.id];
+        const badge = st==='correct' ? '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">✅ ¡Bien!</span>' : st==='wrong' ? '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">❌ Revisa</span>' : '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Pendiente</span>';
+        return `<div class="bg-white border border-indigo-200 rounded-3xl p-5 shadow-sm"><div class="flex justify-between mb-2"><span class="text-xs font-extrabold bg-indigo-600 text-white px-2.5 py-1 rounded-full">Pregunta ${i+1}</span><span id="exam-status-${ex.id}">${badge}</span></div><p class="font-bold text-slate-800 text-sm mb-2">${ex.title}</p><div class="flex gap-2"><input id="exam-input-${ex.id}" type="text" placeholder="${ex.placeholder}" class="flex-1 px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 font-mono text-sm"><button onclick="checkExamExercise('${ex.id}')" class="bg-indigo-600 text-white font-bold text-sm px-4 py-2 rounded-xl">Comprobar</button></div><div id="exam-feedback-${ex.id}" class="mt-2 text-xs font-semibold hidden"></div></div>`;
+      }).join('');
+      updateExamScoreText();
+    }
+    function checkExamExercise(exId) {
+      const ex = sectionExercises.find(e => e.id === exId);
+      const val = normalizeMathInput(document.getElementById(`exam-input-${exId}`).value);
+      const fb = document.getElementById(`exam-feedback-${exId}`);
+      const ok = val && ex.answers.some(a => normalizeMathInput(a) === val);
+      progress.exerciseStatus[exId] = ok ? 'correct' : 'wrong';
+      document.getElementById(`exam-status-${exId}`).innerHTML = ok ? '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">✅ ¡Bien!</span>' : '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">❌ Revisa</span>';
+      fb.innerHTML = ok ? `¡Correcto! Resultado: <b>${ex.pdfResult}</b>` : `Pista: ${ex.hint}`;
+      fb.className = `mt-2 text-xs font-bold ${ok ? 'text-emerald-700' : 'text-rose-700'}`;
+      fb.classList.remove('hidden');
+      renderSectionExercises(); recordInteraction();
+    }
+
+    function generateExamSet(mode='random') { currentExamMode=mode; const cnt=document.getElementById('exam-count-select')?.value||'10'; let p=sectionExercises.filter(e=>!e.tema && !e.subject); if(mode==='random') p.sort(()=>Math.random()-0.5); currentExamList = cnt==='all'?p:p.slice(0,parseInt(cnt,10)); renderExamExercises(); }
+    function renderExamExercises() { renderExamList('exam-exercises-container', currentExamList); }
+    function generateTema2ExamSet(mode='random') { let p=sectionExercises.filter(e=>e.tema===2); if(mode==='random') p.sort(()=>Math.random()-0.5); currentT2ExamList=p; renderTema2ExamExercises(); }
+    function renderTema2ExamExercises() { renderExamList('t2-exam-exercises-container', currentT2ExamList); }
+    function generateTema3ExamSet(mode='random') { let p=sectionExercises.filter(e=>e.tema===3); if(mode==='random') p.sort(()=>Math.random()-0.5); currentT3ExamList=p; renderTema3ExamExercises(); }
+    function renderTema3ExamExercises() { renderExamList('t3-exam-exercises-container', currentT3ExamList); }
+    function generateTema4ExamSet(mode='random') { let p=sectionExercises.filter(e=>e.tema===4); if(mode==='random') p.sort(()=>Math.random()-0.5); currentT4ExamList=p; renderTema4ExamExercises(); }
+    function renderTema4ExamExercises() { renderExamList('t4-exam-exercises-container', currentT4ExamList); }
+    function generateFyq1ExamSet(mode='random') { const cnt=document.getElementById('fq1-exam-count-select')?.value||'10'; let p=sectionExercises.filter(e=>e.subject==='fyq'); if(mode==='random') p.sort(()=>Math.random()-0.5); currentFq1ExamList=cnt==='all'?p:p.slice(0,parseInt(cnt,10)); renderFyq1ExamExercises(); }
+    function renderFyq1ExamExercises() { renderExamList('fq1-exam-exercises-container', currentFq1ExamList); }
+
+    const reviewData = {
+      t1: [
+        { id:'rev-1', ref:'REPASO. POLINOMIOS — Pág. 3', title:'Desarrolla: (a − 4b)²', pdfResult:'a² − 8ab + 16b²', steps:['A = a, B = 4b.', 'A² − 2AB + B² = a² − 8ab + 16b².'] },
+        { id:'rev-2', ref:'REPASO. POLINOMIOS — Pág. 6', title:'Factoriza: Q(x) = x⁶ − 12x⁴ + 16x³', pdfResult:'x³(x − 2)²(x + 4)', steps:['Factor común x³.', 'Ruffini con 2 (doble) y −4.'] }
+      ],
+      t2: [
+        { id:'t2rev-1', ref:'Apuntes_Racionalizacion — Ej. 1', title:'Racionaliza: 6/(5√7)', pdfResult:'6√7 / 35', steps:['Multiplica arriba y abajo por √7.'] },
+        { id:'t2rev-2', ref:'Apuntes_Racionalizacion — Ej. 7', title:'Racionaliza: 6/(√7+1)', pdfResult:'√7 − 1', steps:['Multiplica por el conjugado √7 − 1.'] }
+      ],
+      t3: [
+        { id:'t3rev-1', ref:'Gauss — Ej. 1a', title:'Sistema 1a', pdfResult:'x=−2, y=4, z=−1', steps:['F₂−2F₁ y F₃−5F₁.', '48z=−48 → z=−1.'] },
+        { id:'t3rev-2', ref:'Gauss — Ej. 10', title:'Becas Región de Murcia', pdfResult:'400 BEX, 100 BM, 350 BAE', steps:['−47z=−16450 → z=350.'] }
+      ],
+      t4: [
+        { id:'t4rev-1', ref:'Apuntes_Intervalos — Ej. 7', title:'Calcula: [−2, 5] ∩ (1, 7)', pdfResult:'(1, 5]', steps:['El 1 abierto y el 5 cerrado.'] },
+        { id:'t4rev-2', ref:'INECUACIONES _.pdf — Pág. 46', title:'Pista de pádel (40 a 60 €)', pdfResult:'Entre 8 y 16 horas', steps:['40 ≤ 20 + 2,5x ≤ 60 → 8 ≤ x ≤ 16.'] }
+      ],
+      fq1: [
+        { id:'fq1rev-1', ref:'Practica_Formulacion...pdf — Bloque 1', title:'Nombra: Fe₂O₃ y SO₃', pdfResult:'Óxido de hierro(III) y óxido de azufre(VI)', steps:['En Fe₂O₃ el Fe actúa con +3.', 'En SO₃ el S actúa con +6.'] },
+        { id:'fq1rev-2', ref:'Practica_Formulacion...pdf — Bloque 2', title:'Nombra: BaO₂ y H₂O₂', pdfResult:'Peróxido de bario y peróxido de hidrógeno', steps:['Grupo peróxido O₂²⁻ (el oxígeno actúa con −1).'] },
+        { id:'fq1rev-3', ref:'Practica_Formulacion...pdf — Bloque 7', title:'Formula: ácido disulfúrico (pirosulfúrico)', pdfResult:'H₂S₂O₇', steps:['2·H₂SO₄ − H₂O = H₂S₂O₇.'] },
+        { id:'fq1rev-4', ref:'Refuerzo_Formulacion...pdf — Hoja 2', title:'Nombra: Mg(HCO₃)₂ y (NH₄)₂SO₄', pdfResult:'Hidrogenocarbonato de magnesio y sulfato de amonio', steps:['Sal ácida del ácido carbónico.', 'Catión amonio NH₄⁺ + anión sulfato SO₄²⁻.'] }
+      ]
+    };
+
+    function renderReviewList(cid, list) {
+      const c = document.getElementById(cid); if (!c) return;
+      c.innerHTML = list.map(ex => `<div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm"><span class="text-xs font-bold bg-indigo-50 text-indigo-800 px-2.5 py-1 rounded-full">📄 ${ex.ref}</span><p class="font-extrabold text-slate-800 my-2">${ex.title}</p><button onclick="document.getElementById('sol-${ex.id}').classList.toggle('hidden')" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl">👁️ Ver solución</button><div id="sol-${ex.id}" class="hidden mt-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-sm"><ol class="list-decimal list-inside mb-2">${ex.steps.map(s=>`<li>${s}</li>`).join('')}</ol><b>Resultado: ${ex.pdfResult}</b></div></div>`).join('');
+    }
+    function setReviewOrder(m) { let l=[...reviewData.t1]; if(m==='random') l.sort(()=>Math.random()-0.5); renderReviewList('review-exercises-container', l); }
+    function setTema2ReviewOrder(m) { let l=[...reviewData.t2]; if(m==='random') l.sort(()=>Math.random()-0.5); renderReviewList('t2-review-exercises-container', l); }
+    function setTema3ReviewOrder(m) { let l=[...reviewData.t3]; if(m==='random') l.sort(()=>Math.random()-0.5); renderReviewList('t3-review-exercises-container', l); }
+    function setTema4ReviewOrder(m) { let l=[...reviewData.t4]; if(m==='random') l.sort(()=>Math.random()-0.5); renderReviewList('t4-review-exercises-container', l); }
+    function setFyq1ReviewOrder(m) { let l=[...reviewData.fq1]; if(m==='random') l.sort(()=>Math.random()-0.5); renderReviewList('fq1-review-exercises-container', l); }
+
+    const realExamsBank = [
+      { id: 'rx-1', page: 2, block: 'Inecuaciones y Gauss', exam: 'Ex. Evaluación (9-XII-26)', title: 'Resuelve el sistema: 2(x−4) ≤ 1−(3−5x) y 1−(x+2) > 3x+2', steps: ['1ª: 2x−8 ≤ −2+5x ⇒ −3x ≤ 6 ⇒ x ≥ −2.', '2ª: −x−1 > 3x+2 ⇒ −4x > 3 ⇒ x < −1 (según corrección en pág. 2).'], result: 'S = [−2, −1)' },
+      { id: 'rx-2', page: 2, block: 'Inecuaciones y Gauss', exam: 'Ex. Evaluación (9-XII-26)', title: 'Resuelve: 2x³ + 5x² − x − 6 ≥ 0', steps: ['Ruffini: raíces x = 1, x = −2 y x = −3/2.', 'Factoriza: 2(x−1)(x+2)(x+3/2) ≥ 0 y estudia el signo en cada tramo.'], result: 'S = [−2, −3/2] ∪ [1, +∞)' },
+      { id: 'rx-3', page: 3, block: 'Álgebra y Logaritmos', exam: 'Ex. Evaluación (9-XII-26)', title: 'Resuelve: √(x−3) + √(1+2x) = 4', steps: ['Aísla √(x−3) = 4 − √(1+2x) y eleva al cuadrado.', 'Simplifica a 8√(1+2x) = x + 20 y vuelve a elevar: x² − 88x + 336 = 0.', 'Comprueba: x = 84 no vale; x = 4 sí vale.'], result: 'x = 4' },
+      { id: 'rx-4', page: 4, block: 'Geometría y Semejanza', exam: 'Ex. Evaluación (9-XII-26)', title: 'Triángulo isósceles de perímetro 36 cm y altura 12 cm. Halla sus lados.', steps: ['Sistema: 2x + 2y = 36 y x² + 12² = y².', 'y = 18 − x ⇒ x² + 144 = 324 − 36x + x² ⇒ x = 5.'], result: 'Base = 10 cm, lados iguales = 13 cm' },
+      { id: 'rx-5', page: 5, block: 'Álgebra y Logaritmos', exam: 'Ex. Evaluación (9-XII-26)', title: 'Resuelve: 1 − log 5 = log √(3x+1) − (1/2) log(2x−1)', steps: ['Agrupa: log(10/5) = log √((3x+1)/(2x−1)).', 'Eleva al cuadrado: 4 = (3x+1)/(2x−1) ⇒ 8x − 4 = 3x + 1.'], result: 'x = 1' },
+      { id: 'rx-6', page: 6, block: 'Álgebra y Logaritmos', exam: 'Ex. Evaluación (9-XII-26)', title: 'Regalo de 140 €: si se apuntan 7 alumnos más, cada uno paga 1 € menos.', steps: ['Sistema: x·y = 140 y (x+7)(y−1) = 140.', 'x² + 7x − 980 = 0 ⇒ x = 28 (se descarta −35).'], result: '28 alumnos, 5 € por persona' },
+      { id: 'rx-7', page: 7, block: 'Radicales y Exponenciales', exam: 'Ex. P2 4ºA/C (26-XI-26)', title: 'Racionaliza: (2√3 − 3√2) / (2√3 + 3√2)', steps: ['Multiplica por el conjugado (2√3 − 3√2).', 'Arriba: 12 − 12√6 + 18 = 30 − 12√6; abajo: 12 − 18 = −6.'], result: '−5 + 2√6' },
+      { id: 'rx-8', page: 8, block: 'Radicales y Exponenciales', exam: 'Ex. P2 4ºA/C (26-XI-26)', title: 'Sistema exponencial: 3·2^(x−1) + 2·3^y = 21 y 2^(x+4) − 5·3^(y−1) = −11', steps: ['Cambio a = 2^x, b = 3^y ⇒ 3a + 4b = 42 y 16a − 5b = −33.', 'Se obtiene b = 9 (y = 2) y a = 2 (x = 1).'], result: 'x = 1, y = 2' },
+      { id: 'rx-9', page: 10, block: 'Inecuaciones y Gauss', exam: 'Ex. P2 4ºA/C (26-XI-26)', title: 'Pendrives de 32GB (5€), 64GB (15€) y 128GB (20€): 15 uds, 160€ y z = (1/4)(x+y).', steps: ['Sistema por Gauss: x+y−4z = 0, x+y+z = 15, x+3y+4z = 32.', 'Triangulariza: 5z = 15 ⇒ z = 3, 2y+24 = 32 ⇒ y = 4, x = 8.'], result: '8 de 32GB, 4 de 64GB, 3 de 128GB' },
+      { id: 'rx-10', page: 14, block: 'Inecuaciones y Gauss', exam: 'Ex. P2 4ºB (26-XI-26)', title: 'Hotel (200 personas, 4620 €): niños 15 €, adultos 30 €, >65 años 21 € (25% de niños).', steps: ['Sistema: x+y+z = 200, 5x+10y+7z = 1540, x−4z = 0.', 'Por Gauss: −23z = −460 ⇒ z = 20, y = 100, x = 80.'], result: '80 niños, 100 adultos, 20 mayores' },
+      { id: 'rx-11', page: 15, block: 'Álgebra y Logaritmos', exam: 'Ex. P1 (1ª parte)', title: 'Calcula X = log₂(1/64) + (1/4)log₄(√16) + 3log₅(125) − log(0,001)', steps: ['−6 + (1/4)·1 + 3·3 − (−3).', 'Suma: 6 + 1/4 = 25/4.'], result: '25/4' },
+      { id: 'rx-12', page: 19, block: 'Álgebra y Logaritmos', exam: 'Ex. P1 (2ª parte)', title: 'Fundación Marcelino Champagnat: 5 alim. + 6 hig. = 76 € y 10 alim. + 9 hig. = 134 €.', steps: ['Elimina x: −3y = −18 ⇒ y = 6 €, x = 8 €.', 'Nuevo pedido (30 alim., 20 hig.): 30·8 + 20·6 = 360 €.'], result: '8 € y 6 €; pedido 360 € (sí alcanza 380 €)' },
+      { id: 'rx-13', page: 20, block: 'Álgebra y Logaritmos', exam: 'Ex. P1 (2ª parte)', title: 'Viaje a Masella (3600 €): se dan de baja 6 alumnos y pagan 30 € más.', steps: ['x·y = 3600 y (x−6)(y+30) = 3600.', 'x² − 6x − 720 = 0 ⇒ x = 30.'], result: '30 estudiantes, 120 € inicial' },
+      { id: 'rx-14', page: 31, block: 'Álgebra y Logaritmos', exam: 'Ex. Polinomios', title: 'Halla m y n en P(x)=2x³+mx²+2x+n si x=3 es raíz y P(x):(x+1) da resto −8.', steps: ['P(3)=0 ⇒ 9m+n = −60; P(−1)=−8 ⇒ m+n = −4.', 'Restando: 8m = −56 ⇒ m = −7, n = 3.'], result: 'm = −7, n = 3' },
+      { id: 'rx-15', page: 44, block: 'Inecuaciones y Gauss', exam: 'Ex. P1 Inecuaciones', title: 'Resuelve: −2x³ + 4x² + 10x − 12 ≤ 0', steps: ['Factoriza: −2(x−1)(x+2)(x−3) ≤ 0.', 'Estudia signos en (−∞,−2), (−2,1), (1,3) y (3,+∞).'], result: 'S = [−2, 1] ∪ [3, +∞)' },
+      { id: 'rx-16', page: 49, block: 'Geometría y Semejanza', exam: 'Ex. Geometría', title: 'Piscifactoría de 11m × 16m con 6 depósitos circulares de radio 2 m. Área de paso y vallas.', steps: ['A_paso = 176 − 6·4π ≈ 100,6 m².', 'Longitud vallas = 6·2π·2 = 24π ≈ 75,40 m ⇒ 75,40·6,75 ≈ 509 €.'], result: '100,6 m²; 75,40 m (≈ 509 €)' },
+      { id: 'rx-17', page: 55, block: 'Geometría y Semejanza', exam: 'Ex. Geometría', title: 'Torre anclada con dos cables de 7 m y 24 m en ángulo recto. Distancia A–B, proyecciones y altura.', steps: ['Pitágoras: a = √(7²+24²) = 25 m.', 'Teorema del cateto: m = 24²/25 = 23,04 m; n = 7²/25 = 1,96 m.', 'Teorema de la altura: h = √(23,04·1,96) = 6,72 m.'], result: 'a = 25 m, m = 23,04 m, n = 1,96 m, h = 6,72 m' },
+      { id: 'rx-18', page: 58, block: 'Trigonometría', exam: 'Ex. 2ª Ev.', title: 'María ve una montaña con 60°; se aleja 510 m y la ve con 30°. Altura.', steps: ['h = √3·x y h = (√3/3)(510+x).', '3x = 510 + x ⇒ x = 255 m ⇒ h = 255√3.'], result: 'h ≈ 441,67 m' },
+      { id: 'rx-19', page: 68, block: 'Trigonometría', exam: 'Prep. Trigonometría', title: 'Área de un pentágono regular inscrito en una circunferencia de radio 8 cm.', steps: ['Ángulo central 72° ⇒ mitad 36°.', 'l = 16·sen 36° ≈ 9,40 cm; ap = 8·cos 36° ≈ 6,47 cm.', 'A = (P·ap)/2 = (47·6,47)/2.'], result: 'A ≈ 152,045 cm²' },
+      { id: 'rx-20', page: 74, block: 'Trigonometría', exam: 'Ex. P1 Trig. 4ºD', title: 'Si tan α = −12/5 y 90° ≤ α ≤ 180°, halla las restantes razones trigonométricas.', steps: ['cot α = −5/12; 1+tan²α = sec²α ⇒ sec α = −13/5 ⇒ cos α = −5/13.', 'sen α = tan α · cos α = 12/13 ⇒ cosec α = 13/12.'], result: 'sen=12/13, cos=−5/13, sec=−13/5, cosec=13/12, cot=−5/12' },
+      { id: 'rx-21', page: 89, block: 'Rectas y Funciones', exam: 'Ex. P3 Geom. y Func.', title: 'Posición relativa y corte de r: (x−1)/2 = (y+2)/(−3) y s: x=3−2λ, y=−1−λ.', steps: ['Vectores u=(2,−3) y v=(−2,−1) no proporcionales ⇒ secantes.', 'Pasa a implícitas y resuelve el sistema: y = −2, x = 1.'], result: 'Secantes en P(1, −2)' },
+      { id: 'rx-22', page: 92, block: 'Rectas y Funciones', exam: 'Ex. P3 Geom. y Func.', title: 'Estudio de la parábola f(x) = 2x² − 4x − 6.', steps: ['Vértice: x = 4/4 = 1, y = −8 (mínimo absoluto).', 'Cortes eje X: (−1,0) y (3,0); eje Y: (0,−6).'], result: 'Dom ℝ, Rec [−8, +∞), convexa' },
+      { id: 'rx-23', page: 100, block: 'Trigonometría', exam: 'Ex. Final', title: 'Desde un río se ve un árbol con 60°; al alejarse 315 m se ve con 30°. Ancho y altura.', steps: ['h = √3·x y h = (√3/3)(315+x) ⇒ 2x = 315 ⇒ x = 157,5 m.', 'h = √3·157,5 ≈ 272,7 m.'], result: 'Ancho = 157,5 m; altura ≈ 272,7 m' },
+      { id: 'rx-24', page: 102, block: 'Rectas y Funciones', exam: 'Ex. Final', title: 'Triángulo A(−2,0), B(2,−2), C(0,2): |AB|, recta AB, altura desde C y área.', steps: ['AB=(4,−2) ⇒ |AB|=2√5; recta AB: x+2y+2=0.', 'h = d(C,r) = 6/√5; área = (1/2)·2√5·(6/√5) = 6 u².'], result: '|AB|=2√5, x+2y+2=0, h=6/√5, A=6 u²' }
+    ];
+
+    function generateRealExamSet() {
+      const topic = document.getElementById('real-exam-topic')?.value || 'all';
+      const count = document.getElementById('real-exam-count')?.value || '10';
+      let pool = topic === 'all' ? [...realExamsBank] : realExamsBank.filter(x => x.block === topic);
+      pool.sort(() => Math.random() - 0.5);
+      const selected = count === 'all' ? pool : pool.slice(0, parseInt(count, 10));
+      const c = document.getElementById('real-exams-container');
+      if (!c) return;
+      c.innerHTML = selected.map((ex, i) => `
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-extrabold bg-rose-600 text-white px-2.5 py-1 rounded-full">#${i + 1}</span>
+              <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">${ex.block}</span>
+              <span class="text-xs font-semibold text-slate-500">${ex.exam} · pág. ${ex.page}</span>
+            </div>
+            <a href="CORRECCIÓN ,EXÁMENES.pdf#page=${ex.page}" target="_blank" rel="noopener" class="text-xs font-bold text-marista bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1 rounded-full transition">📄 Abrir PDF (pág. ${ex.page})</a>
+          </div>
+          <p class="font-extrabold text-slate-800 text-sm sm:text-base my-2">${ex.title}</p>
+          <button onclick="document.getElementById('rx-sol-${ex.id}').classList.toggle('hidden')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">👁️ Ver corrección</button>
+          <div id="rx-sol-${ex.id}" class="hidden mt-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-sm text-emerald-950">
+            <ol class="list-decimal list-inside space-y-1 mb-2">${ex.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+            <p class="font-extrabold text-emerald-900">Resultado: ${ex.result}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadFocusSettings();
+      updateFocusUI();
+      restartFocusTimer();
+      updateSquareDemo(); renderRuffini(); renderGauss(); setIntervalDemo('closed');
+      renderSectionExercises();
+      setReviewOrder('sorted'); setTema2ReviewOrder('sorted'); setTema3ReviewOrder('sorted'); setTema4ReviewOrder('sorted'); setFyq1ReviewOrder('sorted');
+      generateExamSet('random'); generateTema2ExamSet('random'); generateTema3ExamSet('random'); generateTema4ExamSet('random'); generateFyq1ExamSet('random');
+      generateRealExamSet();
+      updateProgressUI();
+    });
+  </script>
+</body>
+</html>
