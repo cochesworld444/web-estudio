@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Super Guia J — 4º ESO Maristas Cartagena</title>
+  <title>Super Guia J — 4º ESO</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,6 +107,42 @@
       line-height: 1.15;
     }
 
+    .math-root {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 0.15rem;
+      font-weight: 600;
+    }
+    .math-root .root-index {
+      font-size: 0.65em;
+      line-height: 1;
+      align-self: flex-start;
+      margin-right: -0.15rem;
+      margin-top: -0.1rem;
+    }
+    .math-root .root-sign {
+      font-size: 1.15em;
+      line-height: 1;
+      padding-right: 0.05rem;
+    }
+    .math-root .root-radicand {
+      border-top: 2px solid currentColor;
+      padding: 0.08rem 0.25rem 0;
+      line-height: 1.15;
+    }
+
+    @media (max-width: 640px) {
+      button, input, select {
+        min-height: 44px;
+      }
+      .ruffini-cell {
+        min-width: 2.1rem;
+        padding: 0.35rem 0.25rem;
+        font-size: 0.85rem;
+      }
+    }
+
     .formula-pill {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       background: #FFFFFF;
@@ -177,7 +213,7 @@
         </div>
         <div>
           <span class="block text-lg sm:text-xl font-extrabold tracking-tight leading-none">Super Guia J</span>
-          <span class="block text-[11px] sm:text-xs text-sky-200 font-medium mt-0.5">4º ESO · Estilo Maristas Cartagena</span>
+          <span class="block text-[11px] sm:text-xs text-sky-200 font-medium mt-0.5">4º ESO · Guía de Estudio</span>
         </div>
       </button>
 
@@ -294,7 +330,7 @@
             <div>
               <h3 class="text-2xl font-extrabold text-teal-900 group-hover:text-teal-700 transition">Física y Química</h3>
               <p class="text-slate-600 text-sm mt-2 leading-relaxed">
-                4º ESO · Maristas Cartagena. Formulación inorgánica (compuestos binarios, ternarios, iones y sales) con práctica y refuerzo interactivo.
+                4º ESO · Química. Formulación inorgánica (compuestos binarios, ternarios, iones y sales) con práctica y refuerzo interactivo.
               </p>
             </div>
             <div class="mt-5 flex items-center justify-between">
@@ -530,6 +566,32 @@
 
       <!-- SUBTEMA 1.2 -->
       <div id="subtopic-factorizacion" class="subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6 space-y-4 text-sm">
+          <h3 class="text-lg font-extrabold text-marista-dark">Factorización y Regla de Ruffini (Desde 0, sin saltarse nada)</h3>
+          <p class="text-slate-700"><strong>¿Qué es factorizar?</strong> Es descomponer un polinomio en una multiplicación de trozos más pequeños, igual que descomponemos el número <code>12 = 2 · 2 · 3</code>.</p>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-2">
+            <p class="font-extrabold text-marista-dark">📋 Receta paso a paso (hazlos SIEMPRE en este orden):</p>
+            <ol class="list-decimal list-inside space-y-1.5 text-slate-700">
+              <li><strong>Paso 0 (Factor común):</strong> Mira si todos los términos tienen <code>x</code> (o un número en común). Si es así, sácala fuera primero. Ej: <code>x³ + 2x² = x²(x + 2)</code>.</li>
+              <li><strong>Prepara la tabla de Ruffini:</strong> Copia solo los números (coeficientes) ordenados de mayor a menor grado. <strong>¡OJO!</strong> Si falta algún grado (ej. en <code>x³ − 4x + 1</code> falta <code>x²</code>), pon un <strong><code>0</code></strong> en su sitio.</li>
+              <li><strong>¿Qué número pruebo a la izquierda?</strong> Prueba con los <strong>divisores del último número</strong> (el término independiente), tanto en positivo como en negativo (ej. para <code>−4</code> pruebas <code>±1, ±2, ±4</code>).</li>
+              <li><strong>Haz la mecánica de Ruffini:</strong>
+                <ul class="list-disc list-inside ml-5 mt-1 text-xs space-y-0.5 text-slate-600">
+                  <li><strong>Baja</strong> el primer número de arriba directamente abajo (sin hacerle nada).</li>
+                  <li><strong>Multiplica</strong> ese número de abajo por el número que estás probando a la izquierda, y escribe el resultado debajo del siguiente número.</li>
+                  <li><strong>Suma</strong> en vertical esos dos números y pon el resultado abajo.</li>
+                  <li>Repite (multiplicar en diagonal → sumar en vertical) hasta el final.</li>
+                </ul>
+              </li>
+              <li><strong>¿Cuándo sirve?</strong> Si el último número de abajo (el resto) da <strong><code>0</code></strong>, ¡ese número es una raíz! Si no da 0, borra y prueba otro divisor.</li>
+              <li><strong>Escribe el factor:</strong> Si ha funcionado con <code>x = 2</code>, el factor es <code>(x − 2)</code> (<strong>siempre cambiado de signo</strong>). Si funcionó con <code>−1</code>, el factor es <code>(x + 1)</code>.</li>
+              <li><strong>Lo que queda abajo:</strong> Los números de abajo (sin contar el 0 final) forman un polinomio de <strong>un grado menos</strong>. Ej: si empezaste en <code>x³</code> y abajo queda <code>1, 3, 2</code>, eso es <code>1x² + 3x + 2</code>.</li>
+            </ol>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-amber-950">
+            <strong>⚠️ ¡Cuidado si el primer número NO es 1!</strong> Si factorizas <code>3x² + 7x + 2</code> y encuentras las raíces <code>−2</code> y <code>−1/3</code>, debes poner el <strong>3 delante</strong>: <code>3(x + 2)(x + 1/3)</code>.
+          </div>
+        </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h4 class="text-lg sm:text-xl font-extrabold text-slate-800">Ruffini en vivo: <span class="font-mono text-marista">x³ + x² − 4x − 4</span> con <span class="text-amber-600 font-mono">x = 2</span></h4>
@@ -571,17 +633,24 @@
 
       <!-- SUBTEMA 1.3 -->
       <div id="subtopic-fracciones" class="subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6 text-center">
-          <h3 class="text-xl font-extrabold text-marista-dark mb-3">Simplificar Fracciones Algebraicas</h3>
-          <div class="text-lg sm:text-2xl font-mono font-bold text-slate-800 my-4 flex items-center justify-center gap-3 flex-wrap">
-            <div class="math-frac">
-              <div class="num flex gap-1"><span id="f-num-1" class="strike-anim">(x−5)</span><span id="f-num-2" class="strike-anim">(x+1)</span><span>(x+1)</span></div>
-              <div class="den flex gap-1"><span id="f-den-1" class="strike-anim">(x−5)</span><span id="f-den-2" class="strike-anim">(x+1)</span><span>(x−2)</span></div>
-            </div>
-            <span id="f-equals" class="text-marista hidden">=</span>
-            <div id="f-result" class="math-frac text-emerald-700 hidden"><div class="num">x+1</div><div class="den">x−2</div></div>
+        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6 space-y-4 text-sm">
+          <h3 class="text-xl font-extrabold text-marista-dark">Fracciones Algebraicas (Desde 0)</h3>
+          <p class="text-slate-700"><strong>¿Qué es una fracción algebraica?</strong> Es una división entre dos polinomios (con <code>x</code> en el denominador). Se comportan igual que las fracciones de números: para simplificarlas, hay que <strong>factorizar</strong> arriba y abajo primero.</p>
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-rose-950 text-xs">
+            <strong>🚫 ¡Error típico!</strong> NUNCA taches cosas que están sumando o restando. Solo se pueden tachar factores que están <strong>multiplicando</strong> a todo el numerador y a todo el denominador.
           </div>
-          <button onclick="toggleCancelDemo()" id="btn-cancel-demo" class="bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm px-5 py-2 rounded-xl shadow transition">✂️ Tachando factores repetidos</button>
+          <div class="text-center pt-2">
+            <p class="font-bold text-slate-700 mb-2">Ejemplo visual interactivo (pulsa el botón para simplificar):</p>
+            <div class="text-lg sm:text-2xl font-mono font-bold text-slate-800 my-4 flex items-center justify-center gap-3 flex-wrap">
+              <div class="math-frac">
+                <div class="num flex gap-1"><span id="f-num-1" class="strike-anim">(x−5)</span><span id="f-num-2" class="strike-anim">(x+1)</span><span>(x+1)</span></div>
+                <div class="den flex gap-1"><span id="f-den-1" class="strike-anim">(x−5)</span><span id="f-den-2" class="strike-anim">(x+1)</span><span>(x−2)</span></div>
+              </div>
+              <span id="f-equals" class="text-marista hidden">=</span>
+              <div id="f-result" class="math-frac text-emerald-700 hidden"><div class="num">x+1</div><div class="den">x−2</div></div>
+            </div>
+            <button onclick="toggleCancelDemo()" id="btn-cancel-demo" class="bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm px-5 py-2 rounded-xl shadow transition">✂️ Tachando factores repetidos</button>
+          </div>
         </div>
         <div id="section-exercises-fracciones" class="space-y-4"></div>
       </div>
@@ -589,9 +658,10 @@
       <!-- SUBTEMA 1.4 -->
       <div id="subtopic-problemas" class="subtopic-panel hidden space-y-6">
         <div class="bg-white rounded-3xl border-l-8 border-emerald-500 shadow-sm p-6 space-y-4 text-sm">
-          <h3 class="text-xl font-extrabold text-emerald-900">Problemas de Clase Resueltos</h3>
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><strong>Ej. 68 · Teatro:</strong> <code>P(3) = −40·9 + 250·3 + 540 = <strong>930 asistentes</strong></code>.</div>
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><strong>Ej. 70 · Juguetera:</strong> <code>B(x) = −x³ + 243x − 225</code> ⇒ <code>B(0) = <strong>−225 €</strong></code>.</div>
+          <h3 class="text-xl font-extrabold text-emerald-900">Problemas con Polinomios y Ecuaciones (Desde 0)</h3>
+          <p class="text-slate-700"><strong>¿Cómo se plantea un problema?</strong> Sigue siempre estos 4 pasos: <strong>1)</strong> Lee y decide qué es <code>x</code> (lo que te preguntan). <strong>2)</strong> Traduce cada frase a una expresión con <code>x</code>. <strong>3)</strong> Resuelve la ecuación o sustituye el valor. <strong>4)</strong> Comprueba que el resultado tiene sentido (ej. no puede haber −5 personas).</p>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><strong>Ej. 68 · Teatro:</strong> Si <code>x = 3</code> semanas, sustituimos en <code>P(x) = −40x² + 250x + 540</code> → <code>P(3) = −40·9 + 250·3 + 540 = <strong>930 asistentes</strong></code>.</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><strong>Ej. 70 · Juguetera:</strong> Beneficio inicial significa <code>x = 0</code> → <code>B(0) = −0³ + 243·0 − 225 = <strong>−225 €</strong></code> (pérdida de 225 €).</div>
         </div>
         <div id="section-exercises-problemas" class="space-y-4"></div>
       </div>
@@ -652,23 +722,78 @@
       </div>
 
       <div id="t2-subtopic-t2_propiedades" class="t2-subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6 text-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">ⁿ√(aᵐ) = a^(m/n)</div>
-          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">(ⁿ√a)ᵏ = ⁿ√(aᵏ)</div>
-          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">ⁿ√a · ⁿ√b = ⁿ√(a·b)</div>
+        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6 space-y-4 text-sm">
+          <h3 class="text-lg font-extrabold text-marista-dark">1. ¿Qué es un radical y cómo se pasa a potencia? (Desde 0)</h3>
+          <p class="text-slate-700">Una raíz <code>ⁿ√(aᵐ)</code> es otra forma de escribir una potencia con exponente en fracción: el exponente de dentro (<code>m</code>) va arriba y el índice de la raíz (<code>n</code>) va abajo. Si no hay índice escrito, es un <strong>2</strong> (raíz cuadrada).</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">ⁿ√(aᵐ) = a^(m/n)</div>
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">(ⁿ√a)ᵏ = ⁿ√(aᵏ)</div>
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">ⁿ√a · ⁿ√b = ⁿ√(a·b)</div>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-3">
+            <p class="font-bold text-marista-dark">🧪 Simulador interactivo: Pasar a potencia y extraer factores de ⁿ√(aᵐ)</p>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="text-xs font-bold">Índice (n): <input id="rad-n" type="number" min="2" max="9" value="2" oninput="calcRadicalDemo()" class="w-14 px-2 py-1 rounded-lg border border-slate-300 bg-white font-mono text-center"></label>
+              <label class="text-xs font-bold">Exponente (m): <input id="rad-m" type="number" min="1" max="20" value="7" oninput="calcRadicalDemo()" class="w-14 px-2 py-1 rounded-lg border border-slate-300 bg-white font-mono text-center"></label>
+              <div id="rad-demo-out" class="font-mono font-bold text-sm text-emerald-800 bg-white px-3 py-1.5 rounded-xl border border-emerald-200">√(a⁷) = a^(7/2) = a³ · √a</div>
+            </div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-amber-950">
+            <strong>💡 Truco para extraer factores de una raíz:</strong> Divide el exponente entre el índice. El <strong>cociente</strong> sale fuera como exponente y el <strong>resto</strong> se queda dentro.<br>
+            <em>Ejemplo:</em> <code>√(a⁷)</code> → <code>7 ÷ 2 = 3</code> y sobra <code>1</code> → sale <code>a³</code> y queda <code>a¹</code> dentro: <strong><code>a³√a</code></strong>.
+          </div>
         </div>
         <div id="section-exercises-t2_propiedades" class="space-y-4"></div>
       </div>
       <div id="t2-subtopic-t2_sumaresta" class="t2-subtopic-panel hidden space-y-6">
-        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-sm"><strong>Ejemplo PDF:</strong> <code>4√12 − (2/3)√75 − (1/4)√48 + (3/2)√27 = (49/6)√3</code></div>
+        <div class="bg-white rounded-3xl border-l-8 border-emerald-500 shadow-sm p-6 space-y-3 text-sm">
+          <h3 class="text-lg font-extrabold text-emerald-900">2. Suma y resta de radicales (Desde 0)</h3>
+          <p class="text-slate-700"><strong>Regla de oro:</strong> Solo puedes sumar o restar radicales si son <strong>semejantes</strong> (tienen exactamente el mismo índice y el mismo radicando, como si fueran "manzanas").</p>
+          <ol class="list-decimal list-inside space-y-1 text-slate-700">
+            <li>Si los números de dentro son distintos, <strong>factorízalos en primos</strong> y extrae factores fuera de la raíz.</li>
+            <li>Cuando todas las raíces sean iguales (ej. todas <code>√3</code>), suma o resta solo los números de delante.</li>
+          </ol>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-1.5">
+            <p><strong>Ejemplo paso a paso:</strong> <code>4√12 − (2/3)√75 − (1/4)√48 + (3/2)√27</code></p>
+            <p class="text-xs text-slate-700">1) Factoriza cada raíz: <code>√12 = 2√3</code>, <code>√75 = 5√3</code>, <code>√48 = 4√3</code>, <code>√27 = 3√3</code>.</p>
+            <p class="text-xs text-slate-700">2) Multiplica por los números de delante: <code>8√3 − (10/3)√3 − 1√3 + (9/2)√3</code>.</p>
+            <p class="text-xs text-slate-700">3) Haz m.c.m. = 6 en los coeficientes: <code>(48 − 20 − 6 + 27)/6 · √3 = <strong>(49/6)√3</strong></code>.</p>
+          </div>
+        </div>
         <div id="section-exercises-t2_sumaresta" class="space-y-4"></div>
       </div>
       <div id="t2-subtopic-t2_producto" class="t2-subtopic-panel hidden space-y-6">
-        <div class="bg-teal-50 border border-teal-200 rounded-2xl p-5 text-sm"><strong>Ejemplo PDF:</strong> <code>³√48 / ³√6 = ³√8 = 2</code></div>
+        <div class="bg-white rounded-3xl border-l-8 border-teal-500 shadow-sm p-6 space-y-3 text-sm">
+          <h3 class="text-lg font-extrabold text-teal-900">3. Producto y cociente de radicales (Desde 0)</h3>
+          <p class="text-slate-700">Para multiplicar o dividir raíces, tienen que tener el <strong>mismo índice</strong>:</p>
+          <ul class="list-disc list-inside space-y-1 text-slate-700">
+            <li><strong>Mismo índice:</strong> Junta todo dentro de una sola raíz: <code>³√48 / ³√6 = ³√(48/6) = ³√8 = 2</code>.</li>
+            <li><strong>Distinto índice:</strong> Haz el <strong>m.c.m.</strong> de los índices. Divide el nuevo índice entre el antiguo y multiplica el exponente de dentro por ese resultado.</li>
+          </ul>
+          <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 text-xs text-slate-700 space-y-1">
+            <p><strong>Ejemplo de distinto índice:</strong> <code>√2 · ³√3</code></p>
+            <p>El m.c.m.(2, 3) = <strong>6</strong>. Entonces: <code>√2 = ⁶√(2³) = ⁶√8</code> y <code>³√3 = ⁶√(3²) = ⁶√9</code> → <code>⁶√(8·9) = <strong>⁶√72</strong></code>.</p>
+          </div>
+        </div>
         <div id="section-exercises-t2_producto" class="space-y-4"></div>
       </div>
       <div id="t2-subtopic-t2_racionalizacion" class="t2-subtopic-panel hidden space-y-6">
-        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-5 text-sm"><strong>Caso 1:</strong> <code>3 / √5 = 3√5 / 5</code> · <strong>Caso 2 (conjugado):</strong> <code>2 / (√3 + 1) = √3 − 1</code></div>
+        <div class="bg-white rounded-3xl border-l-8 border-sky-500 shadow-sm p-6 space-y-3 text-sm">
+          <h3 class="text-lg font-extrabold text-marista-dark">4. Racionalización: quitar raíces del denominador (Desde 0)</h3>
+          <p class="text-slate-700">Racionalizar es multiplicar arriba y abajo por lo mismo para que desaparezca la raíz de abajo:</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
+              <p class="font-bold text-marista-dark mb-1">Caso 1: Un solo radical abajo</p>
+              <p class="text-xs text-slate-600 mb-1">Multiplica arriba y abajo por la raíz que falta para completar el índice.</p>
+              <code>3 / √5 = (3·√5) / (√5·√5) = 3√5 / 5</code>
+            </div>
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
+              <p class="font-bold text-marista-dark mb-1">Caso 2: Suma o resta con raíz abajo</p>
+              <p class="text-xs text-slate-600 mb-1">Multiplica por el <strong>conjugado</strong> (cambia el signo de en medio) para usar <code>(a+b)(a−b) = a²−b²</code>.</p>
+              <code>2 / (√3 + 1) = 2(√3 − 1) / (3 − 1) = √3 − 1</code>
+            </div>
+          </div>
+        </div>
         <div id="section-exercises-t2_racionalizacion" class="space-y-4"></div>
       </div>
       <div id="t2-subtopic-t2_repaso" class="t2-subtopic-panel hidden space-y-6">
@@ -724,18 +849,29 @@
         <div id="section-exercises-t3_teoria" class="space-y-4"></div>
       </div>
       <div id="t3-subtopic-t3_sistemas" class="t3-subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-emerald-500 shadow-sm p-6 text-sm space-y-2">
-          <p><strong>1a:</strong> <code>x = −2, y = 4, z = −1</code></p>
-          <p><strong>1b:</strong> <code>x = −3, y = −2, z = 4</code></p>
-          <p><strong>1c:</strong> <code>x = −1, y = 0, z = −3</code></p>
+        <div class="bg-white rounded-3xl border-l-8 border-emerald-500 shadow-sm p-6 text-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-emerald-900">Cómo resolver un sistema 3×3 por Gauss (Desde 0)</h3>
+          <ol class="list-decimal list-inside space-y-1 text-slate-700">
+            <li>Escribe solo los números (coeficientes) en una tabla de 4 columnas: <code>x | y | z | T.I.</code></li>
+            <li><strong>Haz ceros debajo de la <code>x</code></strong> en las filas 2 y 3 combinándolas con la fila 1.</li>
+            <li><strong>Haz un cero debajo de la <code>y</code></strong> en la fila 3 combinándola con la fila 2 (¡nunca uses la fila 1 aquí o perderás el cero de la <code>x</code>!).</li>
+            <li>Despeja <code>z</code> en la fila 3, sustituye arriba para sacar <code>y</code>, y luego arriba del todo para sacar <code>x</code>.</li>
+          </ol>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-1">
+            <p><strong>1a:</strong> <code>x = −2, y = 4, z = −1</code> · <strong>1b:</strong> <code>x = −3, y = −2, z = 4</code> · <strong>1c:</strong> <code>x = −1, y = 0, z = −3</code></p>
+          </div>
         </div>
         <div id="section-exercises-t3_sistemas" class="space-y-4"></div>
       </div>
       <div id="t3-subtopic-t3_problemas1" class="t3-subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-teal-500 shadow-sm p-6 text-sm space-y-2">
-          <p><strong>Ej. 3 (Restaurante):</strong> 100 manteles, 70 sillas y 30 mesas.</p>
-          <p><strong>Ej. 4 (Viajes):</strong> 12 Londres, 40 París y 8 Roma.</p>
-          <p><strong>Ej. 5 (Alcaraz):</strong> 2 GS, 4 Masters 1000 y 4 ATP 500.</p>
+        <div class="bg-white rounded-3xl border-l-8 border-teal-500 shadow-sm p-6 text-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-teal-900">Cómo plantear problemas de 3 incógnitas (Desde 0)</h3>
+          <p class="text-slate-700"><strong>1)</strong> Define claramente <code>x</code>, <code>y</code>, <code>z</code> (las 3 cosas que te piden). <strong>2)</strong> Busca 3 frases en el enunciado: cada frase te da una ecuación. <strong>3)</strong> Ordénalas en forma <code>ax + by + cz = d</code> y aplica Gauss.</p>
+          <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3 space-y-1">
+            <p><strong>Ej. 3 (Restaurante):</strong> 100 manteles, 70 sillas y 30 mesas.</p>
+            <p><strong>Ej. 4 (Viajes):</strong> 12 Londres, 40 París y 8 Roma.</p>
+            <p><strong>Ej. 5 (Alcaraz):</strong> 2 GS, 4 Masters 1000 y 4 ATP 500.</p>
+          </div>
         </div>
         <div id="section-exercises-t3_problemas1" class="space-y-4"></div>
       </div>
@@ -782,6 +918,11 @@
       </div>
 
       <div id="t4-subtopic-t4_intervalos" class="t4-subtopic-panel hidden space-y-6">
+        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6 text-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-marista-dark">¿Qué es un intervalo? (Desde 0)</h3>
+          <p class="text-slate-700">Es un tramo de la recta real. <strong>Corchete <code>[ ]</code></strong> = punto relleno (el número SÍ entra, <code>≤</code> o <code>≥</code>). <strong>Paréntesis <code>( )</code></strong> = punto hueco (el número NO entra, <code>&lt;</code> o <code>&gt;</code>). En <code>−∞</code> y <code>+∞</code> siempre va paréntesis.</p>
+          <p class="text-slate-700"><strong>Intersección (<code>∩</code>):</strong> solo lo que está en los DOS a la vez. <strong>Unión (<code>∪</code>):</strong> todo lo que está en uno O en otro.</p>
+        </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
           <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
             <h4 class="text-lg font-extrabold text-slate-800">Visualizador interactivo en la recta real</h4>
@@ -798,24 +939,41 @@
       </div>
 
       <div id="t4-subtopic-t4_grado1" class="t4-subtopic-panel hidden space-y-6">
-        <div class="bg-rose-50 border-l-8 border-rose-500 rounded-2xl p-4 text-sm text-rose-950">
-          <strong>🚨 ¡Regla de oro!</strong> Si multiplicas o divides por un número negativo, <strong>da la vuelta al signo</strong> de la desigualdad.
+        <div class="bg-rose-50 border-l-8 border-rose-500 rounded-2xl p-5 text-sm text-rose-950 space-y-2">
+          <p><strong>🚨 ¡Regla de oro!</strong> Se resuelven igual que una ecuación normal (las <code>x</code> a un lado, números al otro), pero si multiplicas o divides por un número negativo, <strong>da la vuelta al signo</strong> de la desigualdad (ej. <code>−2x &gt; 6</code> ⇒ <code>x &lt; −3</code>).</p>
+          <p><strong>Sistemas:</strong> Resuelve cada inecuación por separado y haz la <strong>intersección (<code>∩</code>)</strong> de las dos soluciones.</p>
         </div>
         <div id="section-exercises-t4_grado1" class="space-y-4"></div>
       </div>
 
       <div id="t4-subtopic-t4_grado2" class="t4-subtopic-panel hidden space-y-6">
-        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-sm space-y-1.5">
-          <p><strong>Polinómica:</strong> <code>x² − x − 6 &gt; 0</code> ⇒ <code>(−∞, −2) ∪ (3, +∞)</code></p>
-          <p><strong>Racional:</strong> <code>(x + 1)/(x − 2) ≥ 0</code> ⇒ <code>(−∞, −1] ∪ (2, +∞)</code> (polo 2 siempre abierto)</p>
+        <div class="bg-white rounded-3xl border-l-8 border-emerald-500 shadow-sm p-6 text-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-emerald-900">Inecuaciones de 2º grado y racionales (Desde 0)</h3>
+          <ol class="list-decimal list-inside space-y-1 text-slate-700">
+            <li>Pasa todo a un lado para comparar con <strong>0</strong>.</li>
+            <li>Halla las raíces (igualando a 0 arriba y abajo si es fracción).</li>
+            <li>Coloca las raíces en la recta real y <strong>prueba un número</strong> en cada tramo para ver el signo (<code>+</code> o <code>−</code>).</li>
+            <li><strong>¡Ojo en las racionales!</strong> Las raíces del denominador (polos) van <strong>siempre abiertas <code>( )</code></strong> porque no se puede dividir por 0.</li>
+          </ol>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-1">
+            <p><strong>Polinómica:</strong> <code>x² − x − 6 &gt; 0</code> ⇒ <code>(−∞, −2) ∪ (3, +∞)</code></p>
+            <p><strong>Racional:</strong> <code>(x + 1)/(x − 2) ≥ 0</code> ⇒ <code>(−∞, −1] ∪ (2, +∞)</code></p>
+          </div>
         </div>
         <div id="section-exercises-t4_grado2" class="space-y-4"></div>
       </div>
 
       <div id="t4-subtopic-t4_dosincog" class="t4-subtopic-panel hidden space-y-6">
-        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-5 text-sm space-y-1.5">
-          <p><strong>Semiplano:</strong> dibuja la recta con <code>=</code> y prueba <code>P(0,0)</code>.</p>
-          <p><strong>Pista de pádel:</strong> <code>40 ≤ 20 + 2,5x ≤ 60</code> ⇒ <strong>entre 8 y 16 horas</strong>.</p>
+        <div class="bg-white rounded-3xl border-l-8 border-sky-500 shadow-sm p-6 text-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-marista-dark">Inecuaciones con 2 incógnitas y Problemas (Desde 0)</h3>
+          <ol class="list-decimal list-inside space-y-1 text-slate-700">
+            <li>Cambia el signo <code>&lt;, &gt;, ≤, ≥</code> por un <strong><code>=</code></strong> y dibuja esa recta (dando 2 valores a <code>x</code>).</li>
+            <li>Si es <code>≤</code> o <code>≥</code>, dibuja la recta <strong>continua</strong>. Si es <code>&lt;</code> o <code>&gt;</code>, dibújala <strong>discontinua</strong> (a rayitas).</li>
+            <li>Prueba el punto <code>P(0, 0)</code> en la inecuación: si se cumple, colorea el lado donde está el <code>(0,0)</code>; si no se cumple, colorea el otro lado.</li>
+          </ol>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
+            <p><strong>Problema Pista de pádel:</strong> <code>40 ≤ 20 + 2,5x ≤ 60</code> ⇒ resta 20: <code>20 ≤ 2,5x ≤ 40</code> ⇒ divide por 2,5: <strong>entre 8 y 16 horas</strong>.</p>
+          </div>
         </div>
         <div id="section-exercises-t4_dosincog" class="space-y-4"></div>
       </div>
@@ -1080,10 +1238,34 @@
 
   <footer class="bg-white border-t border-slate-200 py-4 px-6 mt-10">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-      <span><strong>Super Guia J</strong> · Guía de estudio offline para 4º ESO (Estilo Maristas Cartagena)</span>
-      <span>Secciones flexibles por tema · La última siempre es Repaso / Modo Examen</span>
+      <span><strong>Super Guia J</strong> · Guía de estudio offline para 4º ESO</span>
+      <button onclick="document.getElementById('agent-md-modal').classList.remove('hidden')" class="text-marista hover:underline font-bold cursor-pointer">agent.md</button>
     </div>
   </footer>
+
+  <!-- MODAL AGENT.MD -->
+  <div id="agent-md-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-xl font-extrabold text-marista-dark">📄 agent.md — Reglas y Guía del Proyecto</h3>
+        <button onclick="document.getElementById('agent-md-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-2xl font-bold leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-3">Copia y pega este contenido para clonar/recrear el repositorio o recordar las reglas del proyecto:</p>
+      <textarea id="agent-md-content" readonly class="flex-1 min-h-[260px] w-full p-4 rounded-2xl border border-slate-200 bg-slate-50 font-mono text-xs text-slate-800 resize-none focus:outline-none"># agent.md — Reglas de Super Guia J (4º ESO)
+
+1. Todo el contenido debe estar en un único archivo HTML autocontenido (`index.html`), sin dependencias locales externas (solo Tailwind CDN y Google Fonts).
+2. Sin referencias a "Maristas" ni nombres de centros educativos.
+3. Explicaciones paso a paso pensadas para alguien que empieza desde cero (nivel principiante, claro y visual).
+4. Priorizar el aprendizaje antes que los ejercicios: el alumno debe aprender primero las reglas básicas, conceptos fundamentales y posibles errores típicos antes de practicar.
+5. En los ejercicios: mostrar siempre el enunciado en el HTML y un botón "Ver resultado (PDF)" para poder comprobar la respuesta oficial del profesor.
+5. Avisos motivadores activados por defecto desde el inicio.
+6. Progreso guardado en `localStorage` del navegador.</textarea>
+      <div class="mt-4 flex justify-end gap-2">
+        <button onclick="navigator.clipboard.writeText(document.getElementById('agent-md-content').value).then(()=>showToast('agent.md copiado al portapapeles'))" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2 rounded-xl transition">📋 Copiar todo</button>
+        <button onclick="document.getElementById('agent-md-modal').classList.add('hidden')" class="bg-marista text-white text-sm font-bold px-5 py-2 rounded-xl">Cerrar</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL DE PROGRESO -->
   <div id="progress-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
@@ -1300,7 +1482,7 @@
     ];
 
     function normalizeMathInput(s) {
-      return (s || '').toLowerCase().replace(/\s+/g, '').replace(/−/g, '-').replace(/·|\*/g, '').replace(/²/g, '^2').replace(/³/g, '^3');
+      return (s || '').toLowerCase().replace(/\s+/g, '').replace(/−/g, '-').replace(/·|\*/g, '').replace(/⁰/g, '^0').replace(/¹/g, '^1').replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁴/g, '^4').replace(/⁵/g, '^5').replace(/⁶/g, '^6').replace(/⁷/g, '^7').replace(/⁸/g, '^8').replace(/⁹/g, '^9');
     }
     function getPointsCount() { return sectionExercises.filter(ex => progress.exerciseStatus[ex.id] === 'correct').length; }
 
@@ -1413,7 +1595,7 @@
       { title: 'Mantén el foco', sub: 'Lee el enunciado despacio y comprueba el signo.' }
     ];
 
-    let focusSettings = { enabled: false, intervalMinutes: 15, sound: true };
+    let focusSettings = { enabled: true, intervalMinutes: 15, sound: true };
     let focusTimerId = null;
     let focusAlertHideId = null;
     let lastPhraseIndex = -1;
@@ -1539,17 +1721,48 @@
       recordInteraction();
     }
 
-    function backToTema1Grid() { document.querySelectorAll('.subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema1-grid-menu')?.classList.remove('hidden'); document.getElementById('t1-subtopic-back-bar')?.classList.add('hidden'); }
-    function openSubtopic(id) { document.getElementById('tema1-grid-menu')?.classList.add('hidden'); document.getElementById('t1-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
+    function togglePanelBackBtns(show) { document.querySelectorAll('.view-section button[onclick="navigateTo(\'calculo\')"]').forEach(b => b.classList.toggle('hidden', !show)); }
+    function backToTema1Grid() { document.querySelectorAll('.subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema1-grid-menu')?.classList.remove('hidden'); document.getElementById('t1-subtopic-back-bar')?.classList.add('hidden'); togglePanelBackBtns(true); }
+    function openSubtopic(id) { document.getElementById('tema1-grid-menu')?.classList.add('hidden'); document.getElementById('t1-subtopic-back-bar')?.classList.remove('hidden'); togglePanelBackBtns(false); document.querySelectorAll('.subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
 
-    function backToTema2Grid() { document.querySelectorAll('.t2-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema2-grid-menu')?.classList.remove('hidden'); document.getElementById('t2-subtopic-back-bar')?.classList.add('hidden'); }
-    function openTema2Subtopic(id) { document.getElementById('tema2-grid-menu')?.classList.add('hidden'); document.getElementById('t2-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.t2-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t2-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
+    function backToTema2Grid() { document.querySelectorAll('.t2-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema2-grid-menu')?.classList.remove('hidden'); document.getElementById('t2-subtopic-back-bar')?.classList.add('hidden'); togglePanelBackBtns(true); }
+    function openTema2Subtopic(id) { document.getElementById('tema2-grid-menu')?.classList.add('hidden'); document.getElementById('t2-subtopic-back-bar')?.classList.remove('hidden'); togglePanelBackBtns(false); document.querySelectorAll('.t2-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t2-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
 
-    function backToTema3Grid() { document.querySelectorAll('.t3-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema3-grid-menu')?.classList.remove('hidden'); document.getElementById('t3-subtopic-back-bar')?.classList.add('hidden'); }
-    function openTema3Subtopic(id) { document.getElementById('tema3-grid-menu')?.classList.add('hidden'); document.getElementById('t3-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.t3-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t3-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
+    function backToTema3Grid() { document.querySelectorAll('.t3-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema3-grid-menu')?.classList.remove('hidden'); document.getElementById('t3-subtopic-back-bar')?.classList.add('hidden'); togglePanelBackBtns(true); }
+    function openTema3Subtopic(id) { document.getElementById('tema3-grid-menu')?.classList.add('hidden'); document.getElementById('t3-subtopic-back-bar')?.classList.remove('hidden'); togglePanelBackBtns(false); document.querySelectorAll('.t3-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t3-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
 
-    function backToTema4Grid() { document.querySelectorAll('.t4-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema4-grid-menu')?.classList.remove('hidden'); document.getElementById('t4-subtopic-back-bar')?.classList.add('hidden'); }
-    function openTema4Subtopic(id) { document.getElementById('tema4-grid-menu')?.classList.add('hidden'); document.getElementById('t4-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.t4-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t4-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
+    function backToTema4Grid() { document.querySelectorAll('.t4-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema4-grid-menu')?.classList.remove('hidden'); document.getElementById('t4-subtopic-back-bar')?.classList.add('hidden'); togglePanelBackBtns(true); }
+    function openTema4Subtopic(id) { document.getElementById('tema4-grid-menu')?.classList.add('hidden'); document.getElementById('t4-subtopic-back-bar')?.classList.remove('hidden'); togglePanelBackBtns(false); document.querySelectorAll('.t4-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t4-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
+
+    function formatMathHTML(str) {
+      if (!str) return '';
+      let s = String(str);
+      // Convertir raíces con paréntesis: ³√(48) o √(x-3)
+      s = s.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+)?√\(([^)]+)\)/g, (_, idx, rad) =>
+        `<span class="math-root">${idx ? `<span class="root-index">${idx}</span>` : ''}<span class="root-sign">√</span><span class="root-radicand">${rad}</span></span>`
+      );
+      // Convertir raíces simples: ³√48, √7, √12
+      s = s.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+)?√([a-zA-Z0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, idx, rad) =>
+        `<span class="math-root">${idx ? `<span class="root-index">${idx}</span>` : ''}<span class="root-sign">√</span><span class="root-radicand">${rad}</span></span>`
+      );
+      // Convertir fracciones simples: (a+b)/(c+d) o 6/35
+      s = s.replace(/(\([^)]+\)|[a-zA-Z0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*\/\s*(\([^)]+\)|[a-zA-Z0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, num, den) =>
+        `<span class="math-frac"><span class="num">${num.replace(/^\(|\)$/g, '')}</span><span class="den">${den.replace(/^\(|\)$/g, '')}</span></span>`
+      );
+      return s;
+    }
+
+    function calcRadicalDemo() {
+      const n = Math.max(2, parseInt(document.getElementById('rad-n')?.value || '2', 10));
+      const m = Math.max(1, parseInt(document.getElementById('rad-m')?.value || '7', 10));
+      const q = Math.floor(m / n), r = m % n;
+      const out = document.getElementById('rad-demo-out');
+      if (!out) return;
+      const outPart = q > 0 ? `a^${q}` : '';
+      const inPart = r > 0 ? `<span class="math-root"><span class="root-index">${n}</span><span class="root-sign">√</span><span class="root-radicand">a^${r}</span></span>` : '';
+      const sep = (q > 0 && r > 0) ? ' · ' : '';
+      out.innerHTML = `<span class="math-root"><span class="root-index">${n}</span><span class="root-sign">√</span><span class="root-radicand">a^${m}</span></span> = a<sup><span class="math-frac"><span class="num">${m}</span><span class="den">${n}</span></span></sup> = ${outPart}${sep}${inPart || '1'}`;
+    }
 
     function backToFyq1Grid() { document.querySelectorAll('.fq1-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('fyq1-grid-menu')?.classList.remove('hidden'); document.getElementById('fyq1-subtopic-back-bar')?.classList.add('hidden'); }
     function openFyq1Subtopic(id) { document.getElementById('fyq1-grid-menu')?.classList.add('hidden'); document.getElementById('fyq1-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.fq1-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`fq1-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
@@ -1627,6 +1840,72 @@
       document.getElementById('btn-cancel-demo').textContent = isCancelled ? '↺ Restaurar fracción' : '✂️ Tachando factores repetidos';
     }
 
+    const sectionVideos = {
+      identidades: [
+        { title: 'Identidades Notables: Binomio al cuadrado y Suma por diferencia (Susi Profe)', url: 'https://www.youtube.com/watch?v=goHUDRbeejM' },
+        { title: 'Ejercicios de Identidades Notables paso a paso (Susi Profe)', url: 'https://www.youtube.com/watch?v=sSUXaJ4VKzw' }
+      ],
+      factorizacion: [
+        { title: 'Cómo Factorizar Polinomios: Ruffini, Raíces y Factores (Susi Profe)', url: 'https://www.youtube.com/watch?v=iNCssLN_zts' },
+        { title: 'Factor común, Ruffini y Productos Notables (Susi Profe)', url: 'https://www.youtube.com/watch?v=Yng9FbUK2MY' }
+      ],
+      fracciones: [
+        { title: 'Simplificar Fracciones Algebraicas y m.c.m. 4º ESO (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+fracciones+algebraicas+4+eso' }
+      ],
+      problemas: [
+        { title: 'Problemas con Ecuaciones y Polinomios 4º ESO (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+problemas+ecuaciones+4+eso' }
+      ],
+      t2_propiedades: [
+        { title: 'Radicales: Propiedades, Simplificación y Extracción (Susi Profe)', url: 'https://www.youtube.com/watch?v=Cfl8HcObbGA' }
+      ],
+      t2_sumaresta: [
+        { title: 'Suma y Resta de Radicales 4º ESO (Susi Profe)', url: 'https://www.youtube.com/watch?v=Cfl8HcObbGA' }
+      ],
+      t2_producto: [
+        { title: 'Multiplicación y División de Radicales con distinto índice (Susi Profe)', url: 'https://www.youtube.com/watch?v=Cfl8HcObbGA' }
+      ],
+      t2_racionalizacion: [
+        { title: 'Racionalización de Radicales desde cero (Susi Profe)', url: 'https://www.youtube.com/watch?v=1RxpHLIcQUk' },
+        { title: 'Racionalizar usando Identidades Notables / Conjugado (Susi Profe)', url: 'https://www.youtube.com/watch?v=E8WQ3e5Xa-E' }
+      ],
+      t3_teoria: [
+        { title: 'Método de Gauss para Sistemas 3x3 paso a paso (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+metodo+de+gauss+3x3' }
+      ],
+      t3_sistemas: [
+        { title: 'Sistemas de Ecuaciones 3x3 por Gauss (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+metodo+de+gauss+3x3' }
+      ],
+      t3_problemas1: [
+        { title: 'Problemas de Sistemas de 3 Ecuaciones con 3 Incógnitas (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+problemas+sistemas+3+ecuaciones' }
+      ],
+      t3_problemas2: [
+        { title: 'Más Problemas de Sistemas 3x3 por Gauss (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+problemas+sistemas+3+ecuaciones' }
+      ],
+      t4_intervalos: [
+        { title: 'Intervalos y Semirrectas: Tipos, Unión e Intersección 4º ESO (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+intervalos+y+semirrectas+4+eso' }
+      ],
+      t4_grado1: [
+        { title: 'Inecuaciones de Primer Grado y Sistemas 4º ESO (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+inecuaciones+primer+grado+4+eso' }
+      ],
+      t4_grado2: [
+        { title: 'Inecuaciones de Segundo Grado y Racionales 4º ESO (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+inecuaciones+segundo+grado+y+racionales' }
+      ],
+      t4_dosincog: [
+        { title: 'Inecuaciones con Dos Incógnitas y Semiplanos (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+inecuaciones+dos+incognitas' }
+      ]
+    };
+
+    function renderSectionVideos() {
+      Object.entries(sectionVideos).forEach(([group, vids]) => {
+        const exContainer = document.getElementById(`section-exercises-${group}`);
+        if (!exContainer || document.getElementById(`section-videos-${group}`)) return;
+        const box = document.createElement('div');
+        box.id = `section-videos-${group}`;
+        box.className = 'bg-rose-50/90 border-2 border-rose-200 rounded-3xl p-6 shadow-sm';
+        box.innerHTML = `<h4 class="text-lg font-extrabold text-rose-900 mb-3">🎥 Vídeos recomendados (4º ESO · Español · Mismo método)</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${vids.map(v => `<a href="${v.url}" target="_blank" rel="noopener" class="flex items-center gap-3 bg-white hover:bg-rose-100 text-rose-900 border-2 border-rose-300 text-sm font-bold px-4 py-3.5 rounded-2xl shadow-sm transition"><span class="text-xl shrink-0">▶️</span><span>${v.title}</span></a>`).join('')}</div>`;
+        exContainer.parentNode.insertBefore(box, exContainer);
+      });
+    }
+
     // EJERCICIOS POR SECCIÓN Y EXÁMENES
     function renderSectionExercises() {
       const groups = ['identidades','factorizacion','fracciones','problemas','t2_propiedades','t2_sumaresta','t2_producto','t2_racionalizacion','t3_teoria','t3_sistemas','t3_problemas1','t3_problemas2','t4_intervalos','t4_grado1','t4_grado2','t4_dosincog','fq1_hidruros','fq1_oxidos','fq1_salesbin','fq1_ternarios','fq1_iones'];
@@ -1636,7 +1915,7 @@
         container.innerHTML = `<div class="bg-white rounded-3xl border-l-8 border-amber-400 shadow-sm p-6"><h3 class="text-lg font-extrabold text-marista-dark mb-4">📝 Ejercicios de esta sección (autocorregibles)</h3><div class="space-y-4">${list.map(ex => {
           const st = progress.exerciseStatus[ex.id];
           const badge = st==='correct' ? '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">✅ ¡Bien!</span>' : st==='wrong' ? '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">❌ Revisa</span>' : '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Pendiente</span>';
-          return `<div id="card-${ex.id}" class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4"><div class="flex justify-between mb-2"><span class="text-xs font-bold bg-indigo-50 text-indigo-800 px-2.5 py-1 rounded-full">📄 ${ex.ref}</span><span id="status-${ex.id}">${badge}</span></div><p class="font-bold text-slate-800 text-sm mb-2">${ex.title}</p><div class="flex gap-2"><input id="input-${ex.id}" type="text" placeholder="${ex.placeholder}" class="flex-1 px-4 py-2 rounded-xl border border-slate-300 bg-white font-mono text-sm"><button onclick="checkSectionExercise('${ex.id}')" class="bg-marista text-white font-bold text-sm px-4 py-2 rounded-xl">Comprobar</button></div><div id="feedback-${ex.id}" class="mt-2 text-xs font-semibold hidden"></div></div>`;
+          return `<div id="card-${ex.id}" class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4"><div class="flex justify-between mb-2"><span class="text-xs font-bold bg-indigo-50 text-indigo-800 px-2.5 py-1 rounded-full">📄 ${ex.ref}</span><span id="status-${ex.id}">${badge}</span></div><p class="font-bold text-slate-800 text-sm mb-2">${formatMathHTML(ex.title)}</p><div class="flex flex-wrap gap-2"><input id="input-${ex.id}" type="text" placeholder="${ex.placeholder}" class="flex-1 min-w-[180px] px-4 py-2 rounded-xl border border-slate-300 bg-white font-mono text-sm"><button onclick="checkSectionExercise('${ex.id}')" class="bg-marista text-white font-bold text-sm px-4 py-2 rounded-xl">Comprobar</button><button onclick="document.getElementById('pdf-res-${ex.id}').classList.toggle('hidden')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-3 py-2 rounded-xl transition">👁️ Ver resultado (PDF)</button></div><div id="feedback-${ex.id}" class="mt-2 text-xs font-semibold hidden"></div><div id="pdf-res-${ex.id}" class="mt-2 text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl px-3 py-2 hidden"><strong>Resultado en el PDF (${ex.ref}):</strong> <span class="font-mono font-bold">${formatMathHTML(ex.pdfResult)}</span></div></div>`;
         }).join('')}</div></div>`;
       });
     }
@@ -1771,7 +2050,7 @@
               <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">${ex.block}</span>
               <span class="text-xs font-semibold text-slate-500">${ex.exam} · pág. ${ex.page}</span>
             </div>
-            <a href="CORRECCIÓN ,EXÁMENES.pdf#page=${ex.page}" target="_blank" rel="noopener" class="text-xs font-bold text-marista bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1 rounded-full transition">📄 Abrir PDF (pág. ${ex.page})</a>
+            <span class="text-xs font-bold text-marista bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">📄 CORRECCIÓN ,EXÁMENES.pdf · Pág. ${ex.page}</span>
           </div>
           <p class="font-extrabold text-slate-800 text-sm sm:text-base my-2">${ex.title}</p>
           <button onclick="document.getElementById('rx-sol-${ex.id}').classList.toggle('hidden')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">👁️ Ver corrección</button>
@@ -1788,6 +2067,7 @@
       updateFocusUI();
       restartFocusTimer();
       updateSquareDemo(); renderRuffini(); renderGauss(); setIntervalDemo('closed');
+      renderSectionVideos();
       renderSectionExercises();
       setReviewOrder('sorted'); setTema2ReviewOrder('sorted'); setTema3ReviewOrder('sorted'); setTema4ReviewOrder('sorted'); setFyq1ReviewOrder('sorted');
       generateExamSet('random'); generateTema2ExamSet('random'); generateTema3ExamSet('random'); generateTema4ExamSet('random'); generateFyq1ExamSet('random');
