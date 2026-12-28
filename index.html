@@ -107,42 +107,6 @@
       line-height: 1.15;
     }
 
-    .math-root {
-      display: inline-flex;
-      align-items: stretch;
-      vertical-align: middle;
-      margin: 0 0.15rem;
-      font-weight: 600;
-    }
-    .math-root .root-index {
-      font-size: 0.65em;
-      line-height: 1;
-      align-self: flex-start;
-      margin-right: -0.15rem;
-      margin-top: -0.1rem;
-    }
-    .math-root .root-sign {
-      font-size: 1.15em;
-      line-height: 1;
-      padding-right: 0.05rem;
-    }
-    .math-root .root-radicand {
-      border-top: 2px solid currentColor;
-      padding: 0.08rem 0.25rem 0;
-      line-height: 1.15;
-    }
-
-    @media (max-width: 640px) {
-      button, input, select {
-        min-height: 44px;
-      }
-      .ruffini-cell {
-        min-width: 2.1rem;
-        padding: 0.35rem 0.25rem;
-        font-size: 0.85rem;
-      }
-    }
-
     .formula-pill {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       background: #FFFFFF;
@@ -213,7 +177,7 @@
         </div>
         <div>
           <span class="block text-lg sm:text-xl font-extrabold tracking-tight leading-none">Super Guia J</span>
-          <span class="block text-[11px] sm:text-xs text-sky-200 font-medium mt-0.5">4º ESO · Guía de Estudio</span>
+          <span class="block text-[11px] sm:text-xs text-sky-200 font-medium mt-0.5">4º ESO</span>
         </div>
       </button>
 
@@ -239,12 +203,9 @@
             <span class="text-sky-100 hidden sm:inline"> pts</span>
           </div>
         </div>
-        <button onclick="openProgressModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-3 py-1.5 rounded-xl shadow transition flex items-center gap-1.5">
-          <span>Mi Progreso</span>
-        </button>
-        <button onclick="openFocusModal()" id="focus-header-btn" class="bg-white/15 hover:bg-white/25 text-white font-bold px-3 py-1.5 rounded-xl border border-white/25 transition flex items-center gap-1.5" title="Configurar avisos motivadores con sonido">
+        <button onclick="openFocusModal()" id="focus-header-btn" class="bg-emerald-400 text-slate-900 font-extrabold px-3 py-1.5 rounded-xl shadow transition flex items-center gap-1.5" title="Configurar avisos motivadores con sonido">
           <span>🔔</span>
-          <span id="focus-status-label" class="hidden md:inline">Avisos OFF</span>
+          <span id="focus-status-label" class="hidden md:inline">Avisos 5m</span>
         </button>
       </div>
     </div>
@@ -264,15 +225,12 @@
           </span>
           <h1 class="text-4xl sm:text-5xl font-extrabold text-marista-dark tracking-tight mb-4">Super Guia J</h1>
           <div class="mb-4 flex flex-wrap justify-center gap-3">
-            <button onclick="openTutorialModal()" class="inline-flex items-center gap-2 bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300 font-extrabold text-sm px-5 py-2.5 rounded-2xl shadow-sm transition">
-              📖 ¿Cómo usar este material para estudiar?
-            </button>
             <button onclick="document.getElementById('planning-modal').classList.remove('hidden')" class="inline-flex items-center gap-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border-2 border-emerald-300 font-extrabold text-sm px-5 py-2.5 rounded-2xl shadow-sm transition">
               🎄 Planning Intensivo de Navidad (hasta 7 Ene)
             </button>
           </div>
           <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto">
-            Aprende paso a paso, sin saltarte ni el paso más obvio. Cada tema tiene <strong>las secciones que necesita para ser claro</strong> y siempre termina con su apartado de <strong>Repaso / Modo Examen</strong>.
+            Aprende paso a paso en <strong>modo estudio doble</strong>: en cada sección te decimos exactamente <strong>qué PDF, qué página y qué ejercicios</strong> practicar en paralelo mientras repasas aquí.
           </p>
         </div>
       </div>
@@ -338,7 +296,7 @@
             <div>
               <h3 class="text-2xl font-extrabold text-teal-900 group-hover:text-teal-700 transition">Física y Química</h3>
               <p class="text-slate-600 text-sm mt-2 leading-relaxed">
-                4º ESO · Química. Formulación inorgánica (compuestos binarios, ternarios, iones y sales) con práctica y refuerzo interactivo.
+                4º ESO. Formulación inorgánica (compuestos binarios, ternarios, iones y sales) con práctica y refuerzo interactivo.
               </p>
             </div>
             <div class="mt-5 flex items-center justify-between">
@@ -472,8 +430,7 @@
           </div>
         </button>
 
-        <button onclick="navigateTo('ecuaciones')" class="text-left bg-white rounded-3xl border-2 border-sky-400 shadow-md p-6"><h3 class="text-lg font-extrabold text-marista-dark">Ecuaciones y Sistemas</h3><p class="text-slate-600 text-xs mt-2">Teoría, ejemplos y problemas resueltos.</p></button>
-<button onclick="navigateTo('examenes-extra')" class="text-left bg-gradient-to-br from-rose-50 to-orange-50 rounded-3xl border-2 border-rose-400 shadow-md hover:shadow-xl transition-all p-5 flex flex-col justify-between group relative overflow-hidden md:col-span-2 lg:col-span-4">
+        <button onclick="navigateTo('examenes-extra')" class="text-left bg-gradient-to-br from-rose-50 to-orange-50 rounded-3xl border-2 border-rose-400 shadow-md hover:shadow-xl transition-all p-5 flex flex-col justify-between group relative overflow-hidden md:col-span-2 lg:col-span-4">
           <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
             <div>
               <div class="flex items-center gap-2 mb-2">
@@ -491,14 +448,12 @@
         </button>
       </div>
     </section>
-<section id="view-ecuaciones" class="view-section"><button onclick="navigateTo('calculo')" class="text-sm font-bold text-marista mb-4">← Volver a Cálculo</button><h2 class="text-2xl sm:text-3xl font-extrabold text-marista-dark mb-4">Ecuaciones y Sistemas</h2><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">1.er grado</h3><ul class="list-disc ml-5 space-y-1"><li>Quita denominadores (multiplica todo por el m.c.m.), quita paréntesis, pasa las x a un lado y los números al otro, despeja.</li><li>Ojo: un «−» delante de una fracción cambia todos los signos del numerador.</li></ul></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">2.º grado y bicuadradas</h3><ul class="list-disc ml-5 space-y-1"><li>ax² + bx + c = 0 → <b>x = (−b ± √(b² − 4ac)) / 2a</b>.</li><li>Si b² − 4ac &gt; 0 hay 2 soluciones; si es 0, una; si es negativo, ninguna real.</li><li>Sin término en x: despeja x². Sin número: saca factor común x.</li><li>x² − Sx + P = 0: S es la suma de las soluciones y P el producto.</li><li>Bicuadrada: cambia t = x² y al final x = ±√t.</li></ul><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">x² − 5x + 6 = 0</summary><p class="mt-2 text-teal-900">x = 2 y x = 3.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">x⁴ − 10x² + 9 = 0</summary><p class="mt-2 text-teal-900">t = 1 o 9 → x = ±1, ±3.</p></details></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Con fracciones y con raíces</h3><ul class="list-disc ml-5 space-y-1"><li>Fracciones: multiplica por el m.c.m. y descarta las soluciones que anulen un denominador.</li><li>Raíces: deja una raíz sola, eleva al cuadrado y <b>comprueba siempre</b> en la ecuación original.</li></ul><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">3/x + 2 = x</summary><p class="mt-2 text-teal-900">3 + 2x = x² → x = 3 y x = −1.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">√(x + 4) = x − 2</summary><p class="mt-2 text-teal-900">x + 4 = x² − 4x + 4 → x = 0 o 5. Solo vale <b>x = 5</b>.</p></details></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Sistemas</h3><ul class="list-disc ml-5 space-y-1"><li><b>Sustitución:</b> despeja una incógnita y métela en la otra ecuación.</li><li><b>Igualación:</b> despeja la misma en las dos e iguala.</li><li><b>Reducción:</b> multiplica para que una incógnita se anule al sumar.</li></ul><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">x + y = 7; x − y = 1</summary><p class="mt-2 text-teal-900">Sumando: 2x = 8 → x = 4, y = 3.</p></details></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Exponenciales y logaritmos</h3><ul class="list-disc ml-5 space-y-1"><li>Iguala bases: aᵐ = aⁿ → m = n. Si se repite aˣ, cambia t = aˣ. Si no se pueden igualar las bases, toma logaritmos.</li><li>logₐN = x significa aˣ = N.</li><li>log(M·N) = log M + log N · log(M/N) = log M − log N · log Mⁿ = n·log M.</li><li>Solo existe el logaritmo de números positivos: comprueba las soluciones.</li></ul><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">4ˣ − 6·2ˣ + 8 = 0</summary><p class="mt-2 text-teal-900">t = 2ˣ: t = 2 o 4 → x = 1, 2.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">log x + log(x − 3) = 1</summary><p class="mt-2 text-teal-900">x(x − 3) = 10 → x = 5 (−2 no vale).</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">log x + log y = 3; log x − log y = −1</summary><p class="mt-2 text-teal-900">log x = 1, log y = 2 → x = 10, y = 100.</p></details></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Problemas de la hoja de repaso</h3><p>Plantea cada uno antes de abrir la solución.</p><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Tres impares consecutivos que suman 63</summary><p class="mt-2 text-teal-900">3x = 63 → 19, 21, 23.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Un padre tiene 32 años más que su hija; en 31 años tendrá el doble</summary><p class="mt-2 text-teal-900">x + 63 = 2(x + 31) → hija 1, padre 33.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Azúcar de 1,20 € y 1,40 € para 50 kg a 1,35 €</summary><p class="mt-2 text-teal-900">1,2x + 1,4(50 − x) = 67,5 → 12,5 kg y 37,5 kg.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Producto 165 y suma 26</summary><p class="mt-2 text-teal-900">x² − 26x + 165 = 0 → 11 y 15.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Parcela de 16 m² vallada con 20 m</summary><p class="mt-2 text-teal-900">x + y = 10, xy = 16 → 8 m × 2 m.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">A 80 le restamos el doble de un número y da su cuadrado</summary><p class="mt-2 text-teal-900">x² + 2x − 80 = 0 → 8 (o −10).</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Hace 2 años María tenía la octava parte del cuadrado de su edad actual</summary><p class="mt-2 text-teal-900">x − 2 = x²/8 → 4 años.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Al disminuir el radio 5 cm, el área es la mitad del perímetro (mismo valor numérico)</summary><p class="mt-2 text-teal-900">π(r − 5)² = π(r − 5) → r = 6 cm.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Triángulo rectángulo de perímetro 36 cm; un cateto mide 6 cm menos que la hipotenusa. Área</summary><p class="mt-2 text-teal-900">Lados 9, 12, 15 → 54 cm².</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Fracción: sumando 3 y 5 queda 2/3; restando 2 y 1 queda 1/2</summary><p class="mt-2 text-teal-900">3x − 2y = 1, y = 2x − 3 → 5/7.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Producto 72; el mayor más el triple del menor es el quíntuplo del menor</summary><p class="mt-2 text-teal-900">x = 2y → 12 y 6 (o −12 y −6).</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Radios que difieren 5 cm; al sumar 1 a cada uno, un área es el cuádruple</summary><p class="mt-2 text-teal-900">R + 1 = 2(r + 1) → 9 cm y 4 cm.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Dos prendas cuestan 25 €; la mitad de la cara es 4 € menos que la otra</summary><p class="mt-2 text-teal-900">14 € y 11 €.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Triángulo isósceles de altura 4 y perímetro 16</summary><p class="mt-2 text-teal-900">Lados 5, 5 y 6 cm.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Viaje de 36 000 €: faltan 6, hay 5 % de descuento y cada uno paga 225 € más</summary><p class="mt-2 text-teal-900">xp = 36 000 y (x − 6)(p + 225) = 34 200 → 30 personas a 1200 €.</p></details></div></section>
 
     <!-- ================================================================ -->
     <!-- TEMA 1: POLINOMIOS, IDENTIDADES Y FRACCIONES                     -->
     <!-- ================================================================ -->
     <section id="view-tema1" class="view-section">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <button onclick="navigateTo('calculo')" class="inline-flex items-center gap-2 text-sm font-bold text-marista hover:text-marista-dark bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm transition">← Panel de Temas</button>
+      <div class="flex flex-wrap items-center justify-end gap-3 mb-5">
         <span class="bg-sky-100 text-marista font-bold px-3 py-1.5 rounded-full text-xs">Tema 1 · Polinomios</span>
       </div>
 
@@ -576,36 +531,6 @@
 
       <!-- SUBTEMA 1.2 -->
       <div id="subtopic-factorizacion" class="subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6 space-y-4 text-sm">
-          <h3 class="text-lg font-extrabold text-marista-dark">Factorización y Regla de Ruffini (Desde 0, sin saltarse nada)</h3>
-          <p class="text-slate-700"><strong>¿Qué es factorizar?</strong> Es descomponer un polinomio en una multiplicación de trozos más pequeños, igual que descomponemos el número <code>12 = 2 · 2 · 3</code>.</p>
-          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-2">
-            <p class="font-extrabold text-marista-dark">📋 Receta paso a paso (hazlos SIEMPRE en este orden):</p>
-            <ol class="list-decimal list-inside space-y-1.5 text-slate-700">
-              <li><strong>Paso 0 (Factor común):</strong> Mira si todos los términos tienen <code>x</code> (o un número en común). Si es así, sácala fuera primero. Ej: <code>x³ + 2x² = x²(x + 2)</code>.</li>
-              <li><strong>Prepara la tabla de Ruffini:</strong> Copia solo los números (coeficientes) ordenados de mayor a menor grado. <strong>¡OJO!</strong> Si falta algún grado (ej. en <code>x³ − 4x + 1</code> falta <code>x²</code>), pon un <strong><code>0</code></strong> en su sitio.</li>
-              <li><strong>¿Qué número pruebo a la izquierda?</strong> Prueba con los <strong>divisores del último número</strong> (el término independiente), tanto en positivo como en negativo (ej. para <code>−4</code> pruebas <code>±1, ±2, ±4</code>).</li>
-              <li><strong>Haz la mecánica de Ruffini:</strong>
-                <ul class="list-disc list-inside ml-5 mt-1 text-xs space-y-0.5 text-slate-600">
-                  <li><strong>Baja</strong> el primer número de arriba directamente abajo (sin hacerle nada).</li>
-                  <li><strong>Multiplica</strong> ese número de abajo por el número que estás probando a la izquierda, y escribe el resultado debajo del siguiente número.</li>
-                  <li><strong>Suma</strong> en vertical esos dos números y pon el resultado abajo.</li>
-                  <li>Repite (multiplicar en diagonal → sumar en vertical) hasta el final.</li>
-                </ul>
-              </li>
-              <li><strong>¿Cuándo sirve?</strong> Si el último número de abajo (el resto) da <strong><code>0</code></strong>, ¡ese número es una raíz! Si no da 0, borra y prueba otro divisor.</li>
-              <li><strong>Escribe el factor:</strong> Si ha funcionado con <code>x = 2</code>, el factor es <code>(x − 2)</code> (<strong>siempre cambiado de signo</strong>). Si funcionó con <code>−1</code>, el factor es <code>(x + 1)</code>.</li>
-              <li><strong>Lo que queda abajo:</strong> Los números de abajo (sin contar el 0 final) forman un polinomio de <strong>un grado menos</strong>. Ej: si empezaste en <code>x³</code> y abajo queda <code>1, 3, 2</code>, eso es <code>1x² + 3x + 2</code>.</li>
-            </ol>
-          </div>
-          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-amber-950">
-            <strong>⚠️ ¡Cuidado si el primer número NO es 1!</strong> Si factorizas <code>3x² + 7x + 2</code> y encuentras las raíces <code>−2</code> y <code>−1/3</code>, debes poner el <strong>3 delante</strong>: <code>3(x + 2)(x + 1/3)</code>.
-          </div>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-xs text-emerald-950 space-y-1">
-            <p><strong>📌 Ejemplo resuelto completo:</strong> Factoriza <code>P(x) = x⁵ + x⁴ − 4x³ − 4x²</code></p>
-            <p>1) Factor común <code>x²</code>: <code>x²(x³ + x² − 4x − 4)</code>. 2) Ruffini con <code>2</code>, <code>−2</code> y <code>−1</code> → <strong><code>x²(x − 2)(x + 2)(x + 1)</code></strong>.</p>
-          </div>
-        </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h4 class="text-lg sm:text-xl font-extrabold text-slate-800">Ruffini en vivo: <span class="font-mono text-marista">x³ + x² − 4x − 4</span> con <span class="text-amber-600 font-mono">x = 2</span></h4>
@@ -647,24 +572,17 @@
 
       <!-- SUBTEMA 1.3 -->
       <div id="subtopic-fracciones" class="subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6 space-y-4 text-sm">
-          <h3 class="text-xl font-extrabold text-marista-dark">Fracciones Algebraicas (Desde 0)</h3>
-          <p class="text-slate-700"><strong>¿Qué es una fracción algebraica?</strong> Es una división entre dos polinomios (con <code>x</code> en el denominador). Se comportan igual que las fracciones de números: para simplificarlas, hay que <strong>factorizar</strong> arriba y abajo primero.</p>
-          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-rose-950 text-xs">
-            <strong>🚫 ¡Error típico!</strong> NUNCA taches cosas que están sumando o restando. Solo se pueden tachar factores que están <strong>multiplicando</strong> a todo el numerador y a todo el denominador.
-          </div>
-          <div class="text-center pt-2">
-            <p class="font-bold text-slate-700 mb-2">Ejemplo visual interactivo (pulsa el botón para simplificar):</p>
-            <div class="text-lg sm:text-2xl font-mono font-bold text-slate-800 my-4 flex items-center justify-center gap-3 flex-wrap">
-              <div class="math-frac">
-                <div class="num flex gap-1"><span id="f-num-1" class="strike-anim">(x−5)</span><span id="f-num-2" class="strike-anim">(x+1)</span><span>(x+1)</span></div>
-                <div class="den flex gap-1"><span id="f-den-1" class="strike-anim">(x−5)</span><span id="f-den-2" class="strike-anim">(x+1)</span><span>(x−2)</span></div>
-              </div>
-              <span id="f-equals" class="text-marista hidden">=</span>
-              <div id="f-result" class="math-frac text-emerald-700 hidden"><div class="num">x+1</div><div class="den">x−2</div></div>
+        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6 text-center">
+          <h3 class="text-xl font-extrabold text-marista-dark mb-3">Simplificar Fracciones Algebraicas</h3>
+          <div class="text-lg sm:text-2xl font-mono font-bold text-slate-800 my-4 flex items-center justify-center gap-3 flex-wrap">
+            <div class="math-frac">
+              <div class="num flex gap-1"><span id="f-num-1" class="strike-anim">(x−5)</span><span id="f-num-2" class="strike-anim">(x+1)</span><span>(x+1)</span></div>
+              <div class="den flex gap-1"><span id="f-den-1" class="strike-anim">(x−5)</span><span id="f-den-2" class="strike-anim">(x+1)</span><span>(x−2)</span></div>
             </div>
-            <button onclick="toggleCancelDemo()" id="btn-cancel-demo" class="bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm px-5 py-2 rounded-xl shadow transition">✂️ Tachando factores repetidos</button>
+            <span id="f-equals" class="text-marista hidden">=</span>
+            <div id="f-result" class="math-frac text-emerald-700 hidden"><div class="num">x+1</div><div class="den">x−2</div></div>
           </div>
+          <button onclick="toggleCancelDemo()" id="btn-cancel-demo" class="bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm px-5 py-2 rounded-xl shadow transition">✂️ Tachando factores repetidos</button>
         </div>
         <div id="section-exercises-fracciones" class="space-y-4"></div>
       </div>
@@ -672,10 +590,9 @@
       <!-- SUBTEMA 1.4 -->
       <div id="subtopic-problemas" class="subtopic-panel hidden space-y-6">
         <div class="bg-white rounded-3xl border-l-8 border-emerald-500 shadow-sm p-6 space-y-4 text-sm">
-          <h3 class="text-xl font-extrabold text-emerald-900">Problemas con Polinomios y Ecuaciones (Desde 0)</h3>
-          <p class="text-slate-700"><strong>¿Cómo se plantea un problema?</strong> Sigue siempre estos 4 pasos: <strong>1)</strong> Lee y decide qué es <code>x</code> (lo que te preguntan). <strong>2)</strong> Traduce cada frase a una expresión con <code>x</code>. <strong>3)</strong> Resuelve la ecuación o sustituye el valor. <strong>4)</strong> Comprueba que el resultado tiene sentido (ej. no puede haber −5 personas).</p>
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><strong>Ej. 68 · Teatro:</strong> Si <code>x = 3</code> semanas, sustituimos en <code>P(x) = −40x² + 250x + 540</code> → <code>P(3) = −40·9 + 250·3 + 540 = <strong>930 asistentes</strong></code>.</div>
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><strong>Ej. 70 · Juguetera:</strong> Beneficio inicial significa <code>x = 0</code> → <code>B(0) = −0³ + 243·0 − 225 = <strong>−225 €</strong></code> (pérdida de 225 €).</div>
+          <h3 class="text-xl font-extrabold text-emerald-900">Problemas de Clase Resueltos</h3>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><strong>Ej. 68 · Teatro:</strong> <code>P(3) = −40·9 + 250·3 + 540 = <strong>930 asistentes</strong></code>.</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4"><strong>Ej. 70 · Juguetera:</strong> <code>B(x) = −x³ + 243x − 225</code> ⇒ <code>B(0) = <strong>−225 €</strong></code>.</div>
         </div>
         <div id="section-exercises-problemas" class="space-y-4"></div>
       </div>
@@ -715,8 +632,7 @@
     <!-- TEMA 2: RADICALES Y RACIONALIZACIÓN                              -->
     <!-- ================================================================ -->
     <section id="view-tema2" class="view-section">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <button onclick="navigateTo('calculo')" class="inline-flex items-center gap-2 text-sm font-bold text-marista bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">← Panel de Temas</button>
+      <div class="flex flex-wrap items-center justify-end gap-3 mb-5">
         <span class="bg-sky-100 text-marista font-bold px-3 py-1.5 rounded-full text-xs">Tema 2 · Radicales</span>
       </div>
       <div id="t2-subtopic-back-bar" class="hidden mb-4">
@@ -736,79 +652,23 @@
       </div>
 
       <div id="t2-subtopic-t2_propiedades" class="t2-subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6 space-y-4 text-sm">
-          <h3 class="text-lg font-extrabold text-marista-dark">1. ¿Qué es un radical y cómo se pasa a potencia? (Desde 0)</h3>
-          <p class="text-slate-700">Una raíz <code>ⁿ√(aᵐ)</code> es otra forma de escribir una potencia con exponente en fracción: el exponente de dentro (<code>m</code>) va arriba y el índice de la raíz (<code>n</code>) va abajo. Si no hay índice escrito, es un <strong>2</strong> (raíz cuadrada).</p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">ⁿ√(aᵐ) = a^(m/n)</div>
-            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">(ⁿ√a)ᵏ = ⁿ√(aᵏ)</div>
-            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">ⁿ√a · ⁿ√b = ⁿ√(a·b)</div>
-          </div>
-          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-3">
-            <p class="font-bold text-marista-dark">🧪 Simulador interactivo: Pasar a potencia y extraer factores de ⁿ√(aᵐ)</p>
-            <div class="flex flex-wrap items-center gap-3">
-              <label class="text-xs font-bold">Índice (n): <input id="rad-n" type="number" min="2" max="9" value="2" oninput="calcRadicalDemo()" class="w-14 px-2 py-1 rounded-lg border border-slate-300 bg-white font-mono text-center"></label>
-              <label class="text-xs font-bold">Exponente (m): <input id="rad-m" type="number" min="1" max="20" value="7" oninput="calcRadicalDemo()" class="w-14 px-2 py-1 rounded-lg border border-slate-300 bg-white font-mono text-center"></label>
-              <div id="rad-demo-out" class="font-mono font-bold text-sm text-emerald-800 bg-white px-3 py-1.5 rounded-xl border border-emerald-200">√(a⁷) = a^(7/2) = a³ · √a</div>
-            </div>
-          </div>
-          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-amber-950">
-            <strong>💡 Truco para extraer factores de una raíz:</strong> Divide el exponente entre el índice. El <strong>cociente</strong> sale fuera como exponente y el <strong>resto</strong> se queda dentro.<br>
-            <em>Ejemplo:</em> <code>√(a⁷)</code> → <code>7 ÷ 2 = 3</code> y sobra <code>1</code> → sale <code>a³</code> y queda <code>a¹</code> dentro: <strong><code>a³√a</code></strong>.
-          </div>
+        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6 text-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">ⁿ√(aᵐ) = a^(m/n)</div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">(ⁿ√a)ᵏ = ⁿ√(aᵏ)</div>
+          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 font-mono font-bold">ⁿ√a · ⁿ√b = ⁿ√(a·b)</div>
         </div>
         <div id="section-exercises-t2_propiedades" class="space-y-4"></div>
       </div>
       <div id="t2-subtopic-t2_sumaresta" class="t2-subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-emerald-500 shadow-sm p-6 space-y-3 text-sm">
-          <h3 class="text-lg font-extrabold text-emerald-900">2. Suma y resta de radicales (Desde 0)</h3>
-          <p class="text-slate-700"><strong>Regla de oro:</strong> Solo puedes sumar o restar radicales si son <strong>semejantes</strong> (tienen exactamente el mismo índice y el mismo radicando, como si fueran "manzanas").</p>
-          <ol class="list-decimal list-inside space-y-1 text-slate-700">
-            <li>Si los números de dentro son distintos, <strong>factorízalos en primos</strong> y extrae factores fuera de la raíz.</li>
-            <li>Cuando todas las raíces sean iguales (ej. todas <code>√3</code>), suma o resta solo los números de delante.</li>
-          </ol>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-1.5">
-            <p><strong>Ejemplo paso a paso:</strong> <code>4√12 − (2/3)√75 − (1/4)√48 + (3/2)√27</code></p>
-            <p class="text-xs text-slate-700">1) Factoriza cada raíz: <code>√12 = 2√3</code>, <code>√75 = 5√3</code>, <code>√48 = 4√3</code>, <code>√27 = 3√3</code>.</p>
-            <p class="text-xs text-slate-700">2) Multiplica por los números de delante: <code>8√3 − (10/3)√3 − 1√3 + (9/2)√3</code>.</p>
-            <p class="text-xs text-slate-700">3) Haz m.c.m. = 6 en los coeficientes: <code>(48 − 20 − 6 + 27)/6 · √3 = <strong>(49/6)√3</strong></code>.</p>
-          </div>
-        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-sm"><strong>Ejemplo PDF:</strong> <code>4√12 − (2/3)√75 − (1/4)√48 + (3/2)√27 = (49/6)√3</code></div>
         <div id="section-exercises-t2_sumaresta" class="space-y-4"></div>
       </div>
       <div id="t2-subtopic-t2_producto" class="t2-subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-teal-500 shadow-sm p-6 space-y-3 text-sm">
-          <h3 class="text-lg font-extrabold text-teal-900">3. Producto y cociente de radicales (Desde 0)</h3>
-          <p class="text-slate-700">Para multiplicar o dividir raíces, tienen que tener el <strong>mismo índice</strong>:</p>
-          <ul class="list-disc list-inside space-y-1 text-slate-700">
-            <li><strong>Mismo índice:</strong> Junta todo dentro de una sola raíz: <code>³√48 / ³√6 = ³√(48/6) = ³√8 = 2</code>.</li>
-            <li><strong>Distinto índice:</strong> Haz el <strong>m.c.m.</strong> de los índices. Divide el nuevo índice entre el antiguo y multiplica el exponente de dentro por ese resultado.</li>
-          </ul>
-          <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 text-xs text-slate-700 space-y-1">
-            <p><strong>Ejemplo de distinto índice:</strong> <code>√2 · ³√3</code></p>
-            <p>El m.c.m.(2, 3) = <strong>6</strong>. Entonces: <code>√2 = ⁶√(2³) = ⁶√8</code> y <code>³√3 = ⁶√(3²) = ⁶√9</code> → <code>⁶√(8·9) = <strong>⁶√72</strong></code>.</p>
-          </div>
-        </div>
+        <div class="bg-teal-50 border border-teal-200 rounded-2xl p-5 text-sm"><strong>Ejemplo PDF:</strong> <code>³√48 / ³√6 = ³√8 = 2</code></div>
         <div id="section-exercises-t2_producto" class="space-y-4"></div>
       </div>
       <div id="t2-subtopic-t2_racionalizacion" class="t2-subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-sky-500 shadow-sm p-6 space-y-3 text-sm">
-          <h3 class="text-lg font-extrabold text-marista-dark">4. Racionalización: quitar raíces del denominador (Desde 0)</h3>
-          <p class="text-slate-700">Racionalizar es multiplicar arriba y abajo por lo mismo para que desaparezca la raíz de abajo:</p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
-              <p class="font-bold text-marista-dark mb-1">Caso 1: Un solo radical abajo</p>
-              <p class="text-xs text-slate-600 mb-1">Multiplica arriba y abajo por la raíz que falta para completar el índice.</p>
-              <code>3 / √5 = (3·√5) / (√5·√5) = 3√5 / 5</code>
-            </div>
-            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
-              <p class="font-bold text-marista-dark mb-1">Caso 2: Suma o resta con raíz abajo</p>
-              <p class="text-xs text-slate-600 mb-1">Multiplica por el <strong>conjugado</strong> (cambia el signo de en medio) para usar <code>(a+b)(a−b) = a²−b²</code>.</p>
-              <code>2 / (√3 + 1) = 2(√3 − 1) / (3 − 1) = √3 − 1</code>
-              <p class="text-xs text-slate-600 mt-2"><strong>Ejemplo con coeficientes:</strong> <code>4 / (3 − √5) = 4(3 + √5) / (9 − 5) = <strong>3 + √5</strong></code></p>
-            </div>
-          </div>
-        </div>
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-5 text-sm"><strong>Caso 1:</strong> <code>3 / √5 = 3√5 / 5</code> · <strong>Caso 2 (conjugado):</strong> <code>2 / (√3 + 1) = √3 − 1</code></div>
         <div id="section-exercises-t2_racionalizacion" class="space-y-4"></div>
       </div>
       <div id="t2-subtopic-t2_repaso" class="t2-subtopic-panel hidden space-y-6">
@@ -825,8 +685,7 @@
     <!-- TEMA 3: MÉTODO DE GAUSS                                          -->
     <!-- ================================================================ -->
     <section id="view-tema3" class="view-section">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <button onclick="navigateTo('calculo')" class="inline-flex items-center gap-2 text-sm font-bold text-marista bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">← Panel de Temas</button>
+      <div class="flex flex-wrap items-center justify-end gap-3 mb-5">
         <span class="bg-indigo-100 text-indigo-800 font-bold px-3 py-1.5 rounded-full text-xs">Tema 3 · Método de Gauss</span>
       </div>
       <div id="t3-subtopic-back-bar" class="hidden mb-4">
@@ -864,29 +723,18 @@
         <div id="section-exercises-t3_teoria" class="space-y-4"></div>
       </div>
       <div id="t3-subtopic-t3_sistemas" class="t3-subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-emerald-500 shadow-sm p-6 text-sm space-y-3">
-          <h3 class="text-lg font-extrabold text-emerald-900">Cómo resolver un sistema 3×3 por Gauss (Desde 0)</h3>
-          <ol class="list-decimal list-inside space-y-1 text-slate-700">
-            <li>Escribe solo los números (coeficientes) en una tabla de 4 columnas: <code>x | y | z | T.I.</code></li>
-            <li><strong>Haz ceros debajo de la <code>x</code></strong> en las filas 2 y 3 combinándolas con la fila 1.</li>
-            <li><strong>Haz un cero debajo de la <code>y</code></strong> en la fila 3 combinándola con la fila 2 (¡nunca uses la fila 1 aquí o perderás el cero de la <code>x</code>!).</li>
-            <li>Despeja <code>z</code> en la fila 3, sustituye arriba para sacar <code>y</code>, y luego arriba del todo para sacar <code>x</code>.</li>
-          </ol>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-1">
-            <p><strong>1a:</strong> <code>x = −2, y = 4, z = −1</code> · <strong>1b:</strong> <code>x = −3, y = −2, z = 4</code> · <strong>1c:</strong> <code>x = −1, y = 0, z = −3</code></p>
-          </div>
+        <div class="bg-white rounded-3xl border-l-8 border-emerald-500 shadow-sm p-6 text-sm space-y-2">
+          <p><strong>1a:</strong> <code>x = −2, y = 4, z = −1</code></p>
+          <p><strong>1b:</strong> <code>x = −3, y = −2, z = 4</code></p>
+          <p><strong>1c:</strong> <code>x = −1, y = 0, z = −3</code></p>
         </div>
         <div id="section-exercises-t3_sistemas" class="space-y-4"></div>
       </div>
       <div id="t3-subtopic-t3_problemas1" class="t3-subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-teal-500 shadow-sm p-6 text-sm space-y-3">
-          <h3 class="text-lg font-extrabold text-teal-900">Cómo plantear problemas de 3 incógnitas (Desde 0)</h3>
-          <p class="text-slate-700"><strong>1)</strong> Define claramente <code>x</code>, <code>y</code>, <code>z</code> (las 3 cosas que te piden). <strong>2)</strong> Busca 3 frases en el enunciado: cada frase te da una ecuación. <strong>3)</strong> Ordénalas en forma <code>ax + by + cz = d</code> y aplica Gauss.</p>
-          <div class="bg-teal-50 border border-teal-200 rounded-2xl p-3 space-y-1">
-            <p><strong>Ej. 3 (Restaurante):</strong> 100 manteles, 70 sillas y 30 mesas.</p>
-            <p><strong>Ej. 4 (Viajes):</strong> 12 Londres, 40 París y 8 Roma.</p>
-            <p><strong>Ej. 5 (Alcaraz):</strong> 2 GS, 4 Masters 1000 y 4 ATP 500.</p>
-          </div>
+        <div class="bg-white rounded-3xl border-l-8 border-teal-500 shadow-sm p-6 text-sm space-y-2">
+          <p><strong>Ej. 3 (Restaurante):</strong> 100 manteles, 70 sillas y 30 mesas.</p>
+          <p><strong>Ej. 4 (Viajes):</strong> 12 Londres, 40 París y 8 Roma.</p>
+          <p><strong>Ej. 5 (Alcaraz):</strong> 2 GS, 4 Masters 1000 y 4 ATP 500.</p>
         </div>
         <div id="section-exercises-t3_problemas1" class="space-y-4"></div>
       </div>
@@ -912,8 +760,7 @@
     <!-- TEMA 4: INTERVALOS E INECUACIONES                                -->
     <!-- ================================================================ -->
     <section id="view-tema4" class="view-section">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <button onclick="navigateTo('calculo')" class="inline-flex items-center gap-2 text-sm font-bold text-marista bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">← Panel de Temas</button>
+      <div class="flex flex-wrap items-center justify-end gap-3 mb-5">
         <span class="bg-amber-100 text-amber-900 font-bold px-3 py-1.5 rounded-full text-xs">Tema 4 · Intervalos e Inecuaciones</span>
       </div>
       <div id="t4-subtopic-back-bar" class="hidden mb-4">
@@ -933,16 +780,6 @@
       </div>
 
       <div id="t4-subtopic-t4_intervalos" class="t4-subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-marista shadow-sm p-6 text-sm space-y-3">
-          <h3 class="text-lg font-extrabold text-marista-dark">¿Qué es un intervalo? (Desde 0)</h3>
-          <p class="text-slate-700">Es un tramo de la recta real. <strong>Corchete <code>[ ]</code></strong> = punto relleno (el número SÍ entra, <code>≤</code> o <code>≥</code>). <strong>Paréntesis <code>( )</code></strong> = punto hueco (el número NO entra, <code>&lt;</code> o <code>&gt;</code>). En <code>−∞</code> y <code>+∞</code> siempre va paréntesis.</p>
-          <p class="text-slate-700"><strong>Intersección (<code>∩</code>):</strong> solo lo que está en los DOS a la vez. <strong>Unión (<code>∪</code>):</strong> todo lo que está en uno O en otro.</p>
-          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 text-xs text-slate-700 space-y-1">
-            <p><strong>📌 Ejemplos del PDF:</strong></p>
-            <p>• <code>[1, 6] ∩ [3, 8] = [3, 6]</code> · <code>[−3, 2] ∩ [2, 6) = {2}</code> (solo comparten el 2) · <code>[−3, 2) ∩ [2, 6] = ∅</code> (vacío).</p>
-            <p>• <code>(−4, 1) ∪ [−1, 4] = (−4, 4]</code>.</p>
-          </div>
-        </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
           <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
             <h4 class="text-lg font-extrabold text-slate-800">Visualizador interactivo en la recta real</h4>
@@ -959,41 +796,24 @@
       </div>
 
       <div id="t4-subtopic-t4_grado1" class="t4-subtopic-panel hidden space-y-6">
-        <div class="bg-rose-50 border-l-8 border-rose-500 rounded-2xl p-5 text-sm text-rose-950 space-y-2">
-          <p><strong>🚨 ¡Regla de oro!</strong> Se resuelven igual que una ecuación normal (las <code>x</code> a un lado, números al otro), pero si multiplicas o divides por un número negativo, <strong>da la vuelta al signo</strong> de la desigualdad (ej. <code>−2x &gt; 6</code> ⇒ <code>x &lt; −3</code>).</p>
-          <p><strong>Sistemas:</strong> Resuelve cada inecuación por separado y haz la <strong>intersección (<code>∩</code>)</strong> de las dos soluciones.</p>
+        <div class="bg-rose-50 border-l-8 border-rose-500 rounded-2xl p-4 text-sm text-rose-950">
+          <strong>🚨 ¡Regla de oro!</strong> Si multiplicas o divides por un número negativo, <strong>da la vuelta al signo</strong> de la desigualdad.
         </div>
         <div id="section-exercises-t4_grado1" class="space-y-4"></div>
       </div>
 
       <div id="t4-subtopic-t4_grado2" class="t4-subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-emerald-500 shadow-sm p-6 text-sm space-y-3">
-          <h3 class="text-lg font-extrabold text-emerald-900">Inecuaciones de 2º grado y racionales (Desde 0)</h3>
-          <ol class="list-decimal list-inside space-y-1 text-slate-700">
-            <li>Pasa todo a un lado para comparar con <strong>0</strong>.</li>
-            <li>Halla las raíces (igualando a 0 arriba y abajo si es fracción).</li>
-            <li>Coloca las raíces en la recta real y <strong>prueba un número</strong> en cada tramo para ver el signo (<code>+</code> o <code>−</code>).</li>
-            <li><strong>¡Ojo en las racionales!</strong> Las raíces del denominador (polos) van <strong>siempre abiertas <code>( )</code></strong> porque no se puede dividir por 0.</li>
-          </ol>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-1">
-            <p><strong>Polinómica:</strong> <code>x² − x − 6 &gt; 0</code> ⇒ <code>(−∞, −2) ∪ (3, +∞)</code></p>
-            <p><strong>Racional:</strong> <code>(x + 1)/(x − 2) ≥ 0</code> ⇒ <code>(−∞, −1] ∪ (2, +∞)</code></p>
-          </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-sm space-y-1.5">
+          <p><strong>Polinómica:</strong> <code>x² − x − 6 &gt; 0</code> ⇒ <code>(−∞, −2) ∪ (3, +∞)</code></p>
+          <p><strong>Racional:</strong> <code>(x + 1)/(x − 2) ≥ 0</code> ⇒ <code>(−∞, −1] ∪ (2, +∞)</code> (polo 2 siempre abierto)</p>
         </div>
         <div id="section-exercises-t4_grado2" class="space-y-4"></div>
       </div>
 
       <div id="t4-subtopic-t4_dosincog" class="t4-subtopic-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl border-l-8 border-sky-500 shadow-sm p-6 text-sm space-y-3">
-          <h3 class="text-lg font-extrabold text-marista-dark">Inecuaciones con 2 incógnitas y Problemas (Desde 0)</h3>
-          <ol class="list-decimal list-inside space-y-1 text-slate-700">
-            <li>Cambia el signo <code>&lt;, &gt;, ≤, ≥</code> por un <strong><code>=</code></strong> y dibuja esa recta (dando 2 valores a <code>x</code>).</li>
-            <li>Si es <code>≤</code> o <code>≥</code>, dibuja la recta <strong>continua</strong>. Si es <code>&lt;</code> o <code>&gt;</code>, dibújala <strong>discontinua</strong> (a rayitas).</li>
-            <li>Prueba el punto <code>P(0, 0)</code> en la inecuación: si se cumple, colorea el lado donde está el <code>(0,0)</code>; si no se cumple, colorea el otro lado.</li>
-          </ol>
-          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
-            <p><strong>Problema Pista de pádel:</strong> <code>40 ≤ 20 + 2,5x ≤ 60</code> ⇒ resta 20: <code>20 ≤ 2,5x ≤ 40</code> ⇒ divide por 2,5: <strong>entre 8 y 16 horas</strong>.</p>
-          </div>
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-5 text-sm space-y-1.5">
+          <p><strong>Semiplano:</strong> dibuja la recta con <code>=</code> y prueba <code>P(0,0)</code>.</p>
+          <p><strong>Pista de pádel:</strong> <code>40 ≤ 20 + 2,5x ≤ 60</code> ⇒ <strong>entre 8 y 16 horas</strong>.</p>
         </div>
         <div id="section-exercises-t4_dosincog" class="space-y-4"></div>
       </div>
@@ -1013,8 +833,7 @@
     <!-- TEMA EXTRA: BANCO ALEATORIO DE EXÁMENES CORREGIDOS               -->
     <!-- ================================================================ -->
     <section id="view-examenes-extra" class="view-section">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <button onclick="navigateTo('calculo')" class="inline-flex items-center gap-2 text-sm font-bold text-marista bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm">← Panel de Temas</button>
+      <div class="flex flex-wrap items-center justify-end gap-3 mb-5">
         <span class="bg-rose-100 text-rose-800 font-bold px-3 py-1.5 rounded-full text-xs">Tema Extra · Exámenes Reales</span>
       </div>
 
@@ -1113,20 +932,8 @@
             <span class="font-extrabold text-teal-700 text-xs group-hover:translate-x-1 transition-transform">Abrir →</span>
           </div>
         </button>
-<button onclick="navigateTo('fyq-tema2')" class="text-left bg-white rounded-3xl border-2 border-teal-400 p-5 hover:shadow-lg"><span class="text-xs font-bold text-teal-800">Tema 2</span><h3 class="text-lg font-extrabold text-teal-950 mt-2">El átomo y sus modelos</h3><p class="text-slate-600 text-xs mt-2">Teoría resumida y ejercicios resueltos.</p></button>
-<button onclick="navigateTo('fyq-tema3')" class="text-left bg-white rounded-3xl border-2 border-teal-400 p-5 hover:shadow-lg"><span class="text-xs font-bold text-teal-800">Tema 3</span><h3 class="text-lg font-extrabold text-teal-950 mt-2">Configuración electrónica y tabla periódica</h3><p class="text-slate-600 text-xs mt-2">Teoría resumida y ejercicios resueltos.</p></button>
-<button onclick="navigateTo('fyq-tema4')" class="text-left bg-white rounded-3xl border-2 border-teal-400 p-5 hover:shadow-lg"><span class="text-xs font-bold text-teal-800">Tema 4</span><h3 class="text-lg font-extrabold text-teal-950 mt-2">Enlace químico</h3><p class="text-slate-600 text-xs mt-2">Teoría resumida y ejercicios resueltos.</p></button>
       </div>
     </section>
-<section id="view-fyq-tema2" class="view-section"><button onclick="navigateTo('fyq')" class="text-sm font-bold text-teal-700 mb-4">← Volver a Física y Química</button><h2 class="text-2xl sm:text-3xl font-extrabold text-teal-950 mb-4">Tema 2. El átomo y sus modelos</h2><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">De la idea de átomo a Dalton</h3><ul class="list-disc ml-5 space-y-1"><li>Demócrito y Leucipo: la materia está formada por átomos. Aristóteles defendió los elementos (tierra, agua, aire, fuego y éter).</li><li>Boyle (1661) y Lavoisier: concepto de elemento.</li><li><b>Leyes ponderales:</b> Lavoisier (la masa se conserva), Proust (proporción de masas constante), Dalton (proporciones múltiples: números sencillos), Richter (pesos equivalentes).</li><li><b>Dalton (1808):</b> 1) átomos muy pequeños; 2) los de un elemento son idénticos; 3) los de elementos distintos son diferentes; 4) los compuestos los unen en proporciones enteras sencillas; 5) en las reacciones solo se reorganizan. Hoy sabemos que son divisibles (1) y que hay isótopos (2).</li></ul></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Modelos atómicos</h3><table class="w-full mt-2 border-collapse"><tr><td class="border border-slate-200 p-2 align-top"><b>Modelo</b></td><td class="border border-slate-200 p-2 align-top"><b>Idea</b></td><td class="border border-slate-200 p-2 align-top"><b>Qué no explica</b></td></tr><tr><td class="border border-slate-200 p-2 align-top">Thomson (1902)</td><td class="border border-slate-200 p-2 align-top">Esfera positiva con electrones incrustados («pastel de pasas»). Explica los iones.</td><td class="border border-slate-200 p-2 align-top">Lámina de oro: algunas partículas α se desvían mucho.</td></tr><tr><td class="border border-slate-200 p-2 align-top">Rutherford (1911)</td><td class="border border-slate-200 p-2 align-top">Núcleo pequeño, positivo, con casi toda la masa; electrones girando en la corteza. Átomo casi vacío.</td><td class="border border-slate-200 p-2 align-top">El electrón debería caer al núcleo; espectros de líneas.</td></tr><tr><td class="border border-slate-200 p-2 align-top">Bohr (1913)</td><td class="border border-slate-200 p-2 align-top">Órbitas estacionarias permitidas (L = n·h/2π). Al saltar, ΔE = h·ν.</td><td class="border border-slate-200 p-2 align-top">Átomos con muchos electrones, efecto Zeeman.</td></tr></table></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Partículas, iones e isótopos</h3><ul class="list-disc ml-5 space-y-1"><li>Protón (+, en el núcleo), neutrón (sin carga, en el núcleo), electrón (−, en la corteza, masa casi nula).</li><li><b>Z</b> = protones. <b>A</b> = protones + neutrones. Neutrones = A − Z.</li><li>Átomo neutro: electrones = Z. <b>Catión</b> (+): perdió electrones. <b>Anión</b> (−): ganó electrones. Los protones nunca cambian en un ion.</li><li><b>Isótopos:</b> mismo Z, distinto A. Masa del elemento = Σ (masa × % / 100).</li></ul></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Espectros y números cuánticos</h3><ul class="list-disc ml-5 space-y-1"><li>Emisión: líneas brillantes que emite un gas caliente. Absorción: líneas oscuras en la luz blanca. Cada elemento tiene las suyas.</li><li>Planck: la energía va en paquetes, E = h·ν (h = 6,626·10⁻³⁴ J·s).</li><li>n = nivel (1, 2, 3…); l = subnivel (0 a n−1); m = orientación (−l a +l); s = giro (±1/2).</li></ul></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Ejercicios resueltos (piensa antes de abrir)</h3><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Un átomo neutro gana 4 electrones. ¿Y si gana 2 o pierde 3?</summary><p class="mt-2 text-teal-900">Gana 4: carga 4−. Gana 2: 2− (anión). Pierde 3: 3+ (catión). Se explica desde Thomson.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">X²⁺ con Z = 42 y A = 96: ¿p, n, e?</summary><p class="mt-2 text-teal-900">42 protones, 54 neutrones, 40 electrones.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Electrones de Mg, F⁻, Na⁺ (Z = 12, 9, 11) y Fe³⁺ (Z = 26)</summary><p class="mt-2 text-teal-900">12, 10, 10 y 23.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Ga: 68,9256 u (60,4 %) y 70,9247 u (39,6 %). Masa media</summary><p class="mt-2 text-teal-900">68,9256·0,604 + 70,9247·0,396 = <b>69,72 u</b>.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">B (10,8 u): un isótopo de 11 u está al 80,3 %. ¿El otro?</summary><p class="mt-2 text-teal-900">Abundancia 19,7 %. x = (10,8 − 11·0,803)/0,197 ≈ <b>10 u</b>.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">En Bohr, el electrón recibe energía insuficiente para saltar</summary><p class="mt-2 text-teal-900">No la absorbe y sigue en su órbita.</p></details></div>
-<div class="bg-rose-50/90 border-2 border-rose-200 rounded-3xl p-6 shadow-sm mb-4"><h4 class="text-lg font-extrabold text-rose-900 mb-3">🎥 Vídeos recomendados (4º ESO · Español)</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><a href="https://www.youtube.com/results?search_query=modelos+atomicos+4+eso+dalton+thomson+rutherford+bohr" target="_blank" rel="noopener" class="flex items-center gap-3 bg-white hover:bg-rose-100 text-rose-900 border-2 border-rose-300 text-sm font-bold px-4 py-3.5 rounded-2xl shadow-sm transition"><span class="text-xl shrink-0">▶️</span><span>Modelos Atómicos e Isótopos 4º ESO</span></a><a href="https://www.youtube.com/results?search_query=numeros+cuanticos+4+eso+ejercicios" target="_blank" rel="noopener" class="flex items-center gap-3 bg-white hover:bg-rose-100 text-rose-900 border-2 border-rose-300 text-sm font-bold px-4 py-3.5 rounded-2xl shadow-sm transition"><span class="text-xl shrink-0">▶️</span><span>Números Cuánticos paso a paso</span></a></div></div></section>
-
-<section id="view-fyq-tema3" class="view-section"><button onclick="navigateTo('fyq')" class="text-sm font-bold text-teal-700 mb-4">← Volver a Física y Química</button><h2 class="text-2xl sm:text-3xl font-extrabold text-teal-950 mb-4">Tema 3. Configuración electrónica y tabla periódica</h2><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Cómo llenar los orbitales</h3><ul class="list-disc ml-5 space-y-1"><li>Capacidad de un nivel: 2n². Subniveles: s (2), p (6), d (10), f (14).</li><li>Orden (Moeller): <b>1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p</b>.</li><li>Mínima energía: primero los más bajos. Pauli: no hay dos electrones con los 4 números iguales. Hund: primero uno en cada orbital, luego se emparejan.</li><li>Excitado: hay un electrón en un nivel superior dejando hueco debajo.</li></ul></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Número de oxidación y carácter metálico</h3><ul class="list-disc ml-5 space-y-1"><li>Los átomos buscan la configuración de gas noble.</li><li>K: [Ar] 4s¹ pierde 1 → K⁺ (metal). Cl: [Ne] 3s² 3p⁵ gana 1 → Cl⁻ (no metal). Na → 1+. S: [Ne] 3s² 3p⁴ → 2−.</li></ul></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Propiedades periódicas</h3><table class="w-full mt-2 border-collapse"><tr><td class="border border-slate-200 p-2 align-top"><b>Propiedad</b></td><td class="border border-slate-200 p-2 align-top"><b>Al bajar en un grupo</b></td><td class="border border-slate-200 p-2 align-top"><b>Hacia la derecha</b></td></tr><tr><td class="border border-slate-200 p-2 align-top">Radio atómico</td><td class="border border-slate-200 p-2 align-top">Aumenta</td><td class="border border-slate-200 p-2 align-top">Disminuye</td></tr><tr><td class="border border-slate-200 p-2 align-top">Energía de ionización (arrancar un e⁻)</td><td class="border border-slate-200 p-2 align-top">Disminuye</td><td class="border border-slate-200 p-2 align-top">Aumenta</td></tr><tr><td class="border border-slate-200 p-2 align-top">Electronegatividad (atraer e⁻ del enlace)</td><td class="border border-slate-200 p-2 align-top">Disminuye</td><td class="border border-slate-200 p-2 align-top">Aumenta</td></tr><tr><td class="border border-slate-200 p-2 align-top">Carácter metálico</td><td class="border border-slate-200 p-2 align-top">Aumenta</td><td class="border border-slate-200 p-2 align-top">Disminuye</td></tr></table></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Ejercicios resueltos</h3><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">He, C, Fe</summary><p class="mt-2 text-teal-900">1s² · 1s² 2s² 2p² · [Ar] 4s² 3d⁶</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Zn, Br, Ag</summary><p class="mt-2 text-teal-900">[Ar] 4s² 3d¹⁰ · [Ar] 4s² 3d¹⁰ 4p⁵ · [Kr] 5s¹ 4d¹⁰ (excepción)</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">K⁺, Al³⁺, Cl⁻, Se²⁻</summary><p class="mt-2 text-teal-900">[Ar] · [Ne] · [Ar] · [Kr]</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">¿1s² 2s² 2p⁵ 3s²?</summary><p class="mt-2 text-teal-900">Posible, pero excitado: falta un electrón en 2p.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">¿…3s² 3p⁶ 4s³?</summary><p class="mt-2 text-teal-900">Imposible: en 4s solo caben 2 (Pauli).</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Electrón diferenciador (n, l, m, s) de 4s¹, 2s², 3p⁴</summary><p class="mt-2 text-teal-900">(4,0,0,+½) · (2,0,0,−½) · (3,1,−1,−½), tomando m de −1 a +1.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Ordena por radio: S, F, O, K, Na</summary><p class="mt-2 text-teal-900">F &lt; O &lt; S &lt; Na &lt; K</p></details></div>
-<div class="bg-rose-50/90 border-2 border-rose-200 rounded-3xl p-6 shadow-sm mb-4"><h4 class="text-lg font-extrabold text-rose-900 mb-3">🎥 Vídeos recomendados (4º ESO · Español)</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><a href="https://www.youtube.com/results?search_query=configuracion+electronica+4+eso+diagrama+moeller" target="_blank" rel="noopener" class="flex items-center gap-3 bg-white hover:bg-rose-100 text-rose-900 border-2 border-rose-300 text-sm font-bold px-4 py-3.5 rounded-2xl shadow-sm transition"><span class="text-xl shrink-0">▶️</span><span>Configuración Electrónica (Moeller) 4º ESO</span></a><a href="https://www.youtube.com/results?search_query=propiedades+periodicas+4+eso+radio+ionizacion+electronegatividad" target="_blank" rel="noopener" class="flex items-center gap-3 bg-white hover:bg-rose-100 text-rose-900 border-2 border-rose-300 text-sm font-bold px-4 py-3.5 rounded-2xl shadow-sm transition"><span class="text-xl shrink-0">▶️</span><span>Propiedades Periódicas paso a paso</span></a></div></div></section>
-
-<section id="view-fyq-tema4" class="view-section"><button onclick="navigateTo('fyq')" class="text-sm font-bold text-teal-700 mb-4">← Volver a Física y Química</button><h2 class="text-2xl sm:text-3xl font-extrabold text-teal-950 mb-4">Tema 4. Enlace químico</h2><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Los tres enlaces</h3><table class="w-full mt-2 border-collapse"><tr><td class="border border-slate-200 p-2 align-top"></td><td class="border border-slate-200 p-2 align-top"><b>Iónico</b></td><td class="border border-slate-200 p-2 align-top"><b>Covalente</b></td><td class="border border-slate-200 p-2 align-top"><b>Metálico</b></td></tr><tr><td class="border border-slate-200 p-2 align-top">Entre</td><td class="border border-slate-200 p-2 align-top">Metal + no metal</td><td class="border border-slate-200 p-2 align-top">No metales</td><td class="border border-slate-200 p-2 align-top">Metales</td></tr><tr><td class="border border-slate-200 p-2 align-top">Electrones</td><td class="border border-slate-200 p-2 align-top">Se ceden</td><td class="border border-slate-200 p-2 align-top">Se comparten</td><td class="border border-slate-200 p-2 align-top">Mar de electrones</td></tr><tr><td class="border border-slate-200 p-2 align-top">Forma</td><td class="border border-slate-200 p-2 align-top">Cristal</td><td class="border border-slate-200 p-2 align-top">Moléculas o red</td><td class="border border-slate-200 p-2 align-top">Red</td></tr><tr><td class="border border-slate-200 p-2 align-top">Conduce</td><td class="border border-slate-200 p-2 align-top">Fundido o disuelto</td><td class="border border-slate-200 p-2 align-top">No (grafito sí)</td><td class="border border-slate-200 p-2 align-top">Sí</td></tr><tr><td class="border border-slate-200 p-2 align-top">Fusión</td><td class="border border-slate-200 p-2 align-top">Alta</td><td class="border border-slate-200 p-2 align-top">Baja en moléculas; muy alta en redes</td><td class="border border-slate-200 p-2 align-top">Variable, a menudo alta</td></tr><tr><td class="border border-slate-200 p-2 align-top">En agua</td><td class="border border-slate-200 p-2 align-top">Suele disolverse</td><td class="border border-slate-200 p-2 align-top">Si es polar</td><td class="border border-slate-200 p-2 align-top">No se disuelve</td></tr><tr><td class="border border-slate-200 p-2 align-top">Ejemplo</td><td class="border border-slate-200 p-2 align-top">NaCl, MgO</td><td class="border border-slate-200 p-2 align-top">H₂O, CO₂; diamante, SiO₂</td><td class="border border-slate-200 p-2 align-top">Fe, Cu</td></tr></table><p class="mt-2">Se forma enlace porque el conjunto queda con menos energía. Iónicos: duros y frágiles. Metales: brillan, son dúctiles y maleables.</p></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Lewis y polaridad</h3><ul class="list-disc ml-5 space-y-1"><li>Puntos = electrones de valencia; raya = un par. Objetivo: 8 (H: 2).</li><li>Excepciones: B se queda con 6; P en PCl₅ tiene 10; S en SF₆ tiene 12.</li><li>Enlace polar si los átomos tienen distinta electronegatividad. CCl₄ tiene enlaces polares pero es apolar por simetría; H₂O es polar.</li></ul></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Fuerzas entre moléculas</h3><ul class="list-disc ml-5 space-y-1"><li>London (apolares, Cl₂) &lt; dipolo-dipolo (HCl) &lt; puente de hidrógeno (H unido a F, O o N: H₂O, NH₃, HF).</li><li>Cuanto más fuertes, más altos los puntos de fusión y ebullición. «Semejante disuelve a semejante».</li></ul></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Estructuras de Lewis</h3><table class="w-full mt-2 border-collapse"><tr><td class="border border-slate-200 p-2 align-top">Cl₂, I₂</td><td class="border border-slate-200 p-2 align-top">Enlace simple; 3 pares en cada átomo</td></tr><tr><td class="border border-slate-200 p-2 align-top">H₂, O₂, N₂</td><td class="border border-slate-200 p-2 align-top">H–H · O=O · N≡N</td></tr><tr><td class="border border-slate-200 p-2 align-top">H₂O, H₂S</td><td class="border border-slate-200 p-2 align-top">2 enlaces y 2 pares en el átomo central</td></tr><tr><td class="border border-slate-200 p-2 align-top">NH₃, PCl₃, NI₃</td><td class="border border-slate-200 p-2 align-top">3 enlaces y 1 par central</td></tr><tr><td class="border border-slate-200 p-2 align-top">CH₄, SiH₄, CCl₄</td><td class="border border-slate-200 p-2 align-top">4 enlaces</td></tr><tr><td class="border border-slate-200 p-2 align-top">BH₃, BHCl₂</td><td class="border border-slate-200 p-2 align-top">3 enlaces; B con 6 e⁻</td></tr><tr><td class="border border-slate-200 p-2 align-top">CO₂ · CO · HCN</td><td class="border border-slate-200 p-2 align-top">O=C=O · C≡O · H–C≡N</td></tr><tr><td class="border border-slate-200 p-2 align-top">PCl₅ · SF₆</td><td class="border border-slate-200 p-2 align-top">5 y 6 enlaces simples</td></tr><tr><td class="border border-slate-200 p-2 align-top">HNO₃</td><td class="border border-slate-200 p-2 align-top">H–O–N, un N=O y un N→O (dativo)</td></tr><tr><td class="border border-slate-200 p-2 align-top">HClO₃</td><td class="border border-slate-200 p-2 align-top">H–O–Cl y dos Cl→O; 1 par en Cl</td></tr></table></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Preguntas resueltas</h3><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Tipo de enlace: NaCl, H₂O, Fe, CO₂, MgO, Cl₂</summary><p class="mt-2 text-teal-900">Iónico, covalente, metálico, covalente, iónico, covalente.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Molécula o cristal: CO₂, Cu, NaCl, H₂O, O₂, SiO₂</summary><p class="mt-2 text-teal-900">Moléculas: CO₂, H₂O, O₂. Cristales: Cu, NaCl, SiO₂.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">¿Red o moléculas?: diamante, grafito, HCl, CH₄</summary><p class="mt-2 text-teal-900">Red: diamante y grafito. Moléculas: HCl y CH₄.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">¿Por qué NaCl solo conduce fundido o disuelto?</summary><p class="mt-2 text-teal-900">En sólido los iones están fijos; así pueden moverse.</p></details><details class="mt-2 border border-slate-200 rounded-xl p-3"><summary class="cursor-pointer font-semibold">Ordena por punto de fusión: H₂O, NaCl, Fe, CO₂</summary><p class="mt-2 text-teal-900">CO₂ &lt; H₂O &lt; NaCl &lt; Fe.</p></details></div>
-<div class="bg-rose-50/90 border-2 border-rose-200 rounded-3xl p-6 shadow-sm mb-4"><h4 class="text-lg font-extrabold text-rose-900 mb-3">🎥 Vídeos recomendados (4º ESO · Español)</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><a href="https://www.youtube.com/results?search_query=enlace+quimico+ionico+covalente+metalico+4+eso" target="_blank" rel="noopener" class="flex items-center gap-3 bg-white hover:bg-rose-100 text-rose-900 border-2 border-rose-300 text-sm font-bold px-4 py-3.5 rounded-2xl shadow-sm transition"><span class="text-xl shrink-0">▶️</span><span>Enlace Iónico, Covalente y Metálico 4º ESO</span></a><a href="https://www.youtube.com/results?search_query=estructuras+de+lewis+4+eso+paso+a+paso" target="_blank" rel="noopener" class="flex items-center gap-3 bg-white hover:bg-rose-100 text-rose-900 border-2 border-rose-300 text-sm font-bold px-4 py-3.5 rounded-2xl shadow-sm transition"><span class="text-xl shrink-0">▶️</span><span>Estructuras de Lewis y Polaridad</span></a></div></div></section>
-
 
     <!-- ================================================================ -->
     <!-- FÍSICA Y QUÍMICA - TEMA 1: FORMULACIÓN INORGÁNICA                -->
@@ -1185,31 +992,24 @@
           <div id="tontos-fq1-h" class="tontos-box bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-amber-950">
             El <strong>más electronegativo va a la derecha</strong> y recibe el signo negativo. Con metales, el hidrógeno manda como <strong>H⁻¹</strong> (hidruro de...). Con grupos 16 y 17, el hidrógeno va a la izquierda como <strong>H⁺¹</strong> (ácido ...hídrico).
           </div>
-          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-1.5 text-xs text-slate-700">
-            <p class="font-extrabold text-marista-dark">📝 Cómo formular paso a paso (Desde 0):</p>
-            <p><strong>1)</strong> Escribe primero el elemento menos electronegativo (el positivo) y a la derecha el más electronegativo (el negativo).</p>
-            <p><strong>2)</strong> Pon sus números de oxidación arriba e <strong>intercámbialos</strong> abajo (sin signo). Ej: <code>Al (+3)</code> y <code>H (-1)</code> → <code>Al₁H₃</code> → <strong><code>AlH₃</code></strong>.</p>
-            <p><strong>3)</strong> Si los dos números de abajo se pueden dividir por el mismo número, <strong>simplifica</strong> (ej. <code>Ca₂O₂</code> → <code>CaO</code>).</p>
-          </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4"><strong>Metálicos (MHₙ):</strong><br><code>NaH</code>, <code>CaH₂</code>, <code>AlH₃</code>, <code>CuH</code></div>
             <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4"><strong>Hidrácidos (HₙN):</strong><br><code>HCl</code> (clorhídrico), <code>H₂S</code> (sulfhídrico), <code>HI</code></div>
             <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4"><strong>Otros hidruros:</strong><br><code>NH₃</code> (amoniaco), <code>PH₃</code> (fosfano), <code>CH₄</code> (metano), <code>SiH₄</code></div>
           </div>
         </div>
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Reglas básicas y nombres</h3><ul class="list-disc ml-5 space-y-1"><li>Número de oxidación: electrones que un átomo cede (+) o gana (−). En un compuesto neutro suman 0.</li><li>Se escribe primero el menos electronegativo. Se intercambian los números de oxidación y se simplifica.</li></ul><table class="w-full mt-2 border-collapse"><tr><td class="border border-slate-200 p-2 align-top"><b>Grupo</b></td><td class="border border-slate-200 p-2 align-top"><b>Números de oxidación habituales</b></td></tr><tr><td class="border border-slate-200 p-2 align-top">Li, Na, K, Rb, Cs, Ag</td><td class="border border-slate-200 p-2 align-top">+1</td></tr><tr><td class="border border-slate-200 p-2 align-top">Be, Mg, Ca, Sr, Ba, Zn, Cd</td><td class="border border-slate-200 p-2 align-top">+2</td></tr><tr><td class="border border-slate-200 p-2 align-top">Al, Ga</td><td class="border border-slate-200 p-2 align-top">+3</td></tr><tr><td class="border border-slate-200 p-2 align-top">Fe, Co, Ni</td><td class="border border-slate-200 p-2 align-top">+2, +3</td></tr><tr><td class="border border-slate-200 p-2 align-top">Cu, Hg</td><td class="border border-slate-200 p-2 align-top">+1, +2</td></tr><tr><td class="border border-slate-200 p-2 align-top">Au</td><td class="border border-slate-200 p-2 align-top">+1, +3</td></tr><tr><td class="border border-slate-200 p-2 align-top">Sn, Pb</td><td class="border border-slate-200 p-2 align-top">+2, +4</td></tr><tr><td class="border border-slate-200 p-2 align-top">F, Cl, Br, I (con metal o H)</td><td class="border border-slate-200 p-2 align-top">−1 (Cl, Br, I con O: +1, +3, +5, +7)</td></tr><tr><td class="border border-slate-200 p-2 align-top">O, S, Se, Te (con metal o H)</td><td class="border border-slate-200 p-2 align-top">−2 (S, Se, Te con O: +2, +4, +6)</td></tr><tr><td class="border border-slate-200 p-2 align-top">N, P, As, Sb (con metal o H)</td><td class="border border-slate-200 p-2 align-top">−3 (con O: +3, +5)</td></tr></table><table class="w-full mt-2 border-collapse"><tr><td class="border border-slate-200 p-2 align-top"><b>Fórmula</b></td><td class="border border-slate-200 p-2 align-top"><b>Estequiométrica</b></td><td class="border border-slate-200 p-2 align-top"><b>Stock u otro nombre</b></td></tr><tr><td class="border border-slate-200 p-2 align-top">CaH₂</td><td class="border border-slate-200 p-2 align-top">dihidruro de calcio</td><td class="border border-slate-200 p-2 align-top">hidruro de calcio</td></tr><tr><td class="border border-slate-200 p-2 align-top">H₂S</td><td class="border border-slate-200 p-2 align-top">sulfuro de dihidrógeno</td><td class="border border-slate-200 p-2 align-top">en agua: ácido sulfhídrico</td></tr><tr><td class="border border-slate-200 p-2 align-top">NH₃ · PH₃ · AsH₃ · SbH₃</td><td class="border border-slate-200 p-2 align-top">trihidruro de…</td><td class="border border-slate-200 p-2 align-top">amoniaco (azano) · fosfano · arsano · estibano</td></tr><tr><td class="border border-slate-200 p-2 align-top">N₂H₄ · CH₄ · SiH₄ · BH₃</td><td class="border border-slate-200 p-2 align-top"></td><td class="border border-slate-200 p-2 align-top">diazano · metano · silano · borano</td></tr></table></div><div id="section-exercises-fq1_hidruros" class="space-y-4"></div>
+        <div id="section-exercises-fq1_hidruros" class="space-y-4"></div>
       </div>
 
       <div id="fq1-subtopic-fq1_oxidos" class="fq1-subtopic-panel hidden space-y-6">
         <div class="bg-white rounded-3xl border-l-8 border-teal-600 shadow-sm p-6 text-sm space-y-3">
           <h3 class="text-xl font-extrabold text-teal-950">Óxidos (O²⁻) y Peróxidos (O₂²⁻) (PDF págs. 6–8)</h3>
-          <p class="text-slate-700"><strong>¿Cómo distinguir un óxido de un peróxido?</strong> En un óxido normal el oxígeno actúa con <strong>−2</strong> y se simplifica si es par. En un peróxido el grupo entero es <strong>O₂²⁻</strong> (cada oxígeno va con −1) y <strong>NUNCA se simplifica el 2 del O₂</strong> (ej. <code>H₂O₂</code>, <code>K₂O₂</code>).</p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4"><strong>Óxidos (X₂Oₙ, simplificar):</strong><br><code>Fe₂O₃</code> óxido de hierro(III) · <code>SO₃</code> óxido de azufre(VI) · <code>OCl₂</code> dicloruro de oxígeno.</div>
             <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4"><strong>Peróxidos (no simplificar el O₂):</strong><br><code>H₂O₂</code> peróxido de hidrógeno · <code>Li₂O₂</code> peróxido de litio · <code>BaO₂</code> peróxido de bario.</div>
           </div>
         </div>
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Cómo nombrar óxidos y peróxidos</h3><table class="w-full mt-2 border-collapse"><tr><td class="border border-slate-200 p-2 align-top"><b>Fórmula</b></td><td class="border border-slate-200 p-2 align-top"><b>Estequiométrica</b></td><td class="border border-slate-200 p-2 align-top"><b>Stock</b></td></tr><tr><td class="border border-slate-200 p-2 align-top">FeO</td><td class="border border-slate-200 p-2 align-top">monóxido de hierro</td><td class="border border-slate-200 p-2 align-top">óxido de hierro(II)</td></tr><tr><td class="border border-slate-200 p-2 align-top">Al₂O₃</td><td class="border border-slate-200 p-2 align-top">trióxido de dialuminio</td><td class="border border-slate-200 p-2 align-top">óxido de aluminio</td></tr><tr><td class="border border-slate-200 p-2 align-top">SO₃</td><td class="border border-slate-200 p-2 align-top">trióxido de azufre</td><td class="border border-slate-200 p-2 align-top">óxido de azufre(VI)</td></tr><tr><td class="border border-slate-200 p-2 align-top">Na₂O₂</td><td class="border border-slate-200 p-2 align-top">dióxido(2−) de disodio</td><td class="border border-slate-200 p-2 align-top">peróxido de sodio</td></tr></table><ul class="list-disc ml-5 space-y-1"><li>Peróxido: grupo O₂²⁻. CuO₂ es peróxido de cobre(II); no se simplifica Na₂O₂ a NaO.</li><li>Con halógenos, los apuntes (IUPAC 2005) escriben O₇Cl₂, dicloruro de heptaoxígeno. Las hojas de práctica usan Cl₂O₇, óxido de cloro(VII). Pregunta a tu profesor cuál pide.</li></ul></div><div id="section-exercises-fq1_oxidos" class="space-y-4"></div>
+        <div id="section-exercises-fq1_oxidos" class="space-y-4"></div>
       </div>
 
       <div id="fq1-subtopic-fq1_salesbin" class="fq1-subtopic-panel hidden space-y-6">
@@ -1218,7 +1018,7 @@
           <p><strong>Metal + no metal:</strong> <code>CaF₂</code> fluoruro de calcio · <code>FeCl₃</code> cloruro de hierro(III) · <code>Cu₂S</code> sulfuro de cobre(I).</p>
           <p><strong>No metal + no metal:</strong> <code>BrF₃</code> trifluoruro de bromo · <code>CCl₄</code> tetracloruro de carbono · <code>CS₂</code> disulfuro de carbono.</p>
         </div>
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Reglas de las sales binarias</h3><ul class="list-disc ml-5 space-y-1"><li>No metal terminado en <b>-uro</b> + metal: AlCl₃, tricloruro de aluminio o cloruro de aluminio.</li><li>Número del metal en Stock solo si tiene varios: CuBr₂, bromuro de cobre(II).</li><li>No metal + no metal: a la derecha el más electronegativo, con su número negativo: As₂Se₃, seleniuro de arsénico(III).</li><li>NH₄Cl (cloruro de amonio) y KCN (cianuro de potasio) también son sales.</li></ul></div><div id="section-exercises-fq1_salesbin" class="space-y-4"></div>
+        <div id="section-exercises-fq1_salesbin" class="space-y-4"></div>
       </div>
 
       <div id="fq1-subtopic-fq1_ternarios" class="fq1-subtopic-panel hidden space-y-6">
@@ -1229,23 +1029,17 @@
             <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4"><strong>Oxoácidos HₙXOᵧ:</strong><br>Impares (1 H): <code>HClO</code>, <code>HNO₃</code>.<br>Pares (2 H): <code>H₂SO₄</code>, <code>H₂CO₃</code>, <code>H₂CrO₄</code>.<br>Especiales: <code>H₃PO₄</code>, <code>H₂S₂O₇</code> (disulfúrico), <code>H₂Cr₂O₇</code> (dicrómico), <code>H₂S₂O₃</code> (tiosulfúrico).</div>
           </div>
         </div>
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Hidróxidos y oxoácidos paso a paso</h3><ul class="list-disc ml-5 space-y-1"><li>Hidróxido: M(OH)ₙ, con n = número del metal.</li><li>Truco del oxoácido: la suma de cargas es 0. En H₂SO₄: 2(+1) + S + 4(−2) = 0 → S = +6.</li></ul><table class="w-full mt-2 border-collapse"><tr><td class="border border-slate-200 p-2 align-top"><b>Elemento</b></td><td class="border border-slate-200 p-2 align-top"><b>hipo…oso</b></td><td class="border border-slate-200 p-2 align-top"><b>…oso</b></td><td class="border border-slate-200 p-2 align-top"><b>…ico</b></td><td class="border border-slate-200 p-2 align-top"><b>per…ico</b></td></tr><tr><td class="border border-slate-200 p-2 align-top">Cl, Br, I</td><td class="border border-slate-200 p-2 align-top">HClO (+1)</td><td class="border border-slate-200 p-2 align-top">HClO₂ (+3)</td><td class="border border-slate-200 p-2 align-top">HClO₃ (+5)</td><td class="border border-slate-200 p-2 align-top">HClO₄ (+7)</td></tr><tr><td class="border border-slate-200 p-2 align-top">S, Se, Te</td><td class="border border-slate-200 p-2 align-top">H₂SO₂ (+2)</td><td class="border border-slate-200 p-2 align-top">H₂SO₃ (+4)</td><td class="border border-slate-200 p-2 align-top">H₂SO₄ (+6)</td><td class="border border-slate-200 p-2 align-top"></td></tr><tr><td class="border border-slate-200 p-2 align-top">N</td><td class="border border-slate-200 p-2 align-top"></td><td class="border border-slate-200 p-2 align-top">HNO₂ (+3)</td><td class="border border-slate-200 p-2 align-top">HNO₃ (+5)</td><td class="border border-slate-200 p-2 align-top"></td></tr><tr><td class="border border-slate-200 p-2 align-top">C</td><td class="border border-slate-200 p-2 align-top"></td><td class="border border-slate-200 p-2 align-top"></td><td class="border border-slate-200 p-2 align-top">H₂CO₃ (+4)</td><td class="border border-slate-200 p-2 align-top"></td></tr><tr><td class="border border-slate-200 p-2 align-top">Cr</td><td class="border border-slate-200 p-2 align-top"></td><td class="border border-slate-200 p-2 align-top"></td><td class="border border-slate-200 p-2 align-top">H₂CrO₄ (+6)</td><td class="border border-slate-200 p-2 align-top"></td></tr><tr><td class="border border-slate-200 p-2 align-top">Mn</td><td class="border border-slate-200 p-2 align-top"></td><td class="border border-slate-200 p-2 align-top">H₂MnO₃ (+4)</td><td class="border border-slate-200 p-2 align-top">H₂MnO₄ (+6)</td><td class="border border-slate-200 p-2 align-top">HMnO₄ (+7)</td></tr></table></div><div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Ácidos especiales</h3><ul class="list-disc ml-5 space-y-1"><li><b>Meta:</b> óxido + 1 H₂O (HPO₃). <b>Orto:</b> óxido + 3 H₂O en impares (H₃PO₄) o + 2 H₂O en Si y Te (H₄SiO₄).</li><li><b>Di, tri:</b> n moléculas de ácido menos (n−1) H₂O: H₂S₂O₇, H₅P₃O₁₀, H₆Si₂O₇.</li><li><b>Peroxo:</b> un O se cambia por O₂: H₂SO₅, HNO₄.</li><li><b>Tio:</b> O se cambia por S: H₂S₂O₃ (tiosulfúrico), H₂CS₃ (tritiocarbónico).</li><li>Otros: HCN (cianhídrico), H₂S₂O₄ (ditionoso).</li></ul></div><div id="section-exercises-fq1_ternarios" class="space-y-4"></div>
+        <div id="section-exercises-fq1_ternarios" class="space-y-4"></div>
       </div>
 
       <div id="fq1-subtopic-fq1_iones" class="fq1-subtopic-panel hidden space-y-6">
         <div class="bg-white rounded-3xl border-l-8 border-teal-600 shadow-sm p-6 text-sm space-y-2">
           <h3 class="text-xl font-extrabold text-teal-950">Iones, Oxisales y Sales Básicas (PDF págs. 14–16)</h3>
-          <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs text-slate-700 space-y-1">
-            <p class="font-extrabold text-marista-dark">🧪 Receta en 3 pasos para formular una oxisal (ej. sulfato de hierro(III)):</p>
-            <p><strong>1)</strong> Busca el ácido del que viene (<em>-ato</em> viene de <em>-ico</em> → ácido sulfúrico: <code>H₂SO₄</code>).</p>
-            <p><strong>2)</strong> Quita todos los H para sacar el anión: <code>H₂SO₄</code> sin 2 H⁺ → <strong><code>SO₄²⁻</code></strong>.</p>
-            <p><strong>3)</strong> Junta con el catión (<code>Fe³⁺</code>) e intercambia las cargas: <strong><code>Fe₂(SO₄)₃</code></strong>.</p>
-          </div>
           <p><strong>Regla de oro del cambio de sufijo:</strong> <em>-oso → -ito</em> · <em>-ico → -ato</em>.</p>
           <p><strong>Oxisales:</strong> <code>NaNO₃</code> nitrato de sodio · <code>Fe₂(SO₄)₃</code> sulfato de hierro(III) · <code>CaCO₃</code> carbonato de calcio · <code>KMnO₄</code> permanganato de potasio.</p>
           <p><strong>Sales básicas (con OH⁻):</strong> <code>Na₂ClO(OH)</code> hipoclorito básico de sodio · <code>CdBr(OH)</code> bromuro básico de cadmio.</p>
         </div>
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 mb-4 text-sm leading-relaxed text-slate-700 overflow-x-auto"><h3 class="text-lg font-extrabold text-teal-900 mb-2">Cómo formular una sal</h3><ul class="list-disc ml-5 space-y-1"><li>Quita H al ácido: cada H quitado da una carga negativa. H₂SO₄ → HSO₄⁻ (hidrogenosulfato) y SO₄²⁻ (sulfato).</li><li>Cruza las cargas: Fe³⁺ y SO₄²⁻ → Fe₂(SO₄)₃.</li><li>Cationes: Fe²⁺ hierro(II), NH₄⁺ amonio, H₃O⁺ oxonio.</li><li>-oso → -ito · -ico → -ato · hídrico → -uro.</li><li>Sal ácida: conserva H (Mg(HCO₃)₂). Sal básica: lleva OH (CdBr(OH), bromuro básico de cadmio).</li></ul></div><div id="section-exercises-fq1_iones" class="space-y-4"></div>
+        <div id="section-exercises-fq1_iones" class="space-y-4"></div>
       </div>
 
       <div id="fq1-subtopic-fq1_repaso" class="fq1-subtopic-panel hidden space-y-6">
@@ -1258,63 +1052,79 @@
         </div>
         <div id="fq1-review-exercises-container" class="space-y-4"></div>
       </div>
-
-      <div id="fq1-subtopic-fq1_examen" class="fq1-subtopic-panel hidden space-y-6">
-        <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-5 flex flex-wrap justify-between items-center gap-3">
-          <div>
-            <h3 class="text-xl font-extrabold text-indigo-900">🎲 Repaso / Modo Examen — FyQ Tema 1</h3>
-            <p class="text-xs font-bold text-indigo-900 mt-1">Progreso: <span id="fq1-exam-score-text">0 / 0 aciertos</span></p>
-          </div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <select id="fq1-exam-count-select" onchange="generateFyq1ExamSet('random')" class="bg-white border-2 border-indigo-300 text-indigo-900 text-xs font-bold px-3 py-2 rounded-xl">
-              <option value="5">5 ejercicios</option>
-              <option value="10" selected>10 ejercicios</option>
-              <option value="all">Todos</option>
-            </select>
-            <button onclick="generateFyq1ExamSet('sorted')" class="bg-white text-teal-800 border-2 border-teal-700 text-xs font-bold px-4 py-2 rounded-xl">📋 Ordenados</button>
-            <button onclick="generateFyq1ExamSet('random')" class="bg-teal-700 text-white text-xs font-bold px-4 py-2 rounded-xl">🔀 Mezclar</button>
-          </div>
-        </div>
-        <div id="fq1-exam-exercises-container" class="space-y-4"></div>
-      </div>
     </section>
 
   </main>
 
-  <footer class="bg-white border-t border-slate-200 py-4 px-6 mt-10">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-      <span><strong>Super Guia J</strong> · Guía de estudio offline para 4º ESO</span>
-      <button onclick="document.getElementById('agent-md-modal').classList.remove('hidden')" class="text-marista hover:underline font-bold cursor-pointer">agent.md</button>
+  <!-- ===================== PIE DE PÁGINA (FOOTER) ===================== -->
+  <footer class="bg-white/90 border-t border-slate-200 mt-10 py-4 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+      <div class="flex items-center gap-2 font-semibold">
+        <span>Super Guia J · 4º ESO</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="document.getElementById('agent-md-modal').classList.remove('hidden')" class="bg-marista/10 hover:bg-marista/20 text-marista-dark font-bold px-3 py-1.5 rounded-xl border border-marista/20 transition flex items-center gap-1.5">
+          <span>📄</span>
+          <span>agent.md</span>
+        </button>
+      </div>
     </div>
   </footer>
 
-  <!-- MODAL TUTORIAL / CÓMO ESTUDIAR -->
-  <div id="tutorial-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 flex flex-col max-h-[85vh] overflow-y-auto">
+  <!-- MODAL AGENT.MD -->
+  <div id="agent-md-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 flex flex-col max-h-[85vh]">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-xl font-extrabold text-marista-dark">📖 Cómo estudiar con Super Guia J</h3>
-        <button onclick="closeTutorialModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold leading-none">&times;</button>
+        <h3 class="text-xl font-extrabold text-marista-dark">📄 agent.md — Reglas y Guía del Proyecto</h3>
+        <button onclick="document.getElementById('agent-md-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-2xl font-bold leading-none">&times;</button>
       </div>
-      <div class="space-y-3 text-sm text-slate-700">
-        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5">
-          <p class="font-extrabold text-marista-dark">1️⃣ Empieza por la teoría "Desde 0"</p>
-          <p class="text-xs mt-1">No vayas directo a los ejercicios. Lee primero las reglas básicas, los avisos de errores típicos y prueba los simuladores interactivos (Ruffini, Gauss, Radicales, Intervalos).</p>
-        </div>
-        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3.5">
-          <p class="font-extrabold text-rose-900">2️⃣ Mira los vídeos si te atascas</p>
-          <p class="text-xs mt-1">En cada apartado tienes vídeos en español de 4º ESO con el mismo método que los apuntes de clase.</p>
-        </div>
-        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5">
-          <p class="font-extrabold text-amber-900">3️⃣ Haz los ejercicios en papel primero</p>
-          <p class="text-xs mt-1">Escribe tu respuesta en la caja y pulsa <strong>Comprobar</strong>. Si quieres verificar el resultado oficial, pulsa <strong>👁️ Ver resultado (PDF)</strong> y compáralo con tu cuaderno.</p>
-        </div>
-        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
-          <p class="font-extrabold text-emerald-900">4️⃣ Ponte a prueba con el Modo Examen</p>
-          <p class="text-xs mt-1">Al final de cada tema tienes un apartado de <strong>Repaso / Modo Examen</strong> y en Cálculo el bloque de <strong>Exámenes Reales</strong>.</p>
-        </div>
-      </div>
-      <div class="mt-5 flex justify-end">
-        <button onclick="closeTutorialModal()" class="bg-marista hover:bg-marista-light text-white text-sm font-bold px-6 py-2.5 rounded-xl shadow transition">¡Entendido, a estudiar!</button>
+      <p class="text-xs text-slate-500 mb-3">Copia y pega este contenido para clonar/recrear el repositorio o recordar las reglas del proyecto:</p>
+      <textarea id="agent-md-content" readonly class="flex-1 min-h-[260px] w-full p-4 rounded-2xl border border-slate-200 bg-slate-50 font-mono text-xs text-slate-800 resize-none focus:outline-none"># agent.md — README Interno y Reglas de Super Guia J (4º ESO)
+
+## 1. Arquitectura y archivo único
+- Todo el código (HTML, CSS, JS) reside en un único archivo autocontenido (`index.html`), usando únicamente Tailwind CSS CDN y Google Fonts (`Inter`).
+- No crear archivos CSS/JS externos.
+- El progreso del alumno (`activeDays`, `viewedSubtopics`, `interactions`, `exerciseStatus`) se guarda en `localStorage` bajo `superGuiaJ_progress_v1`.
+
+## 2. Temática y diseño visual (Estilo Maristas)
+- Paleta principal `marista` en `tailwind.config` y variables CSS:
+  - `dark`: `#002B54`, `DEFAULT`: `#004A8F`, `light`: `#0072CE`, `sky`: `#E6F2FB`
+  - `gold`: `#F59E0B`, `goldSoft`: `#FEF3C7`
+  - `teal`: `#0D9488`, `tealSoft`: `#CCFBF1` (usado para Física y Química)
+- Fondo de página degradado azul suave (`#CFE0F0` → `#DCE9F5` → `#C8DBED`) y cabecera `.marista-header-bg`.
+- Diseño con tarjetas redondeadas (`rounded-3xl`), sombras suaves y responsive adaptado a móvil (botones/inputs con `min-height: 44px`).
+- Mantener la identidad visual actual (escudo SVG de la cabecera y colores `marista`) sin añadir texto innecesario de centros en los títulos.
+
+## 3. Estructura de contenidos
+- **Home (`#view-home`):** Título, botones de tutorial ("¿Cómo usar este material?") y "Planning Intensivo de Navidad", y tarjetas de asignaturas.
+- **Cálculo (`#view-calculo`):**
+  - Mapa de ejercicios (`#exercises-big-square`).
+  - Tema 1: Polinomios, Identidades y Fracciones (`#view-tema1`).
+  - Tema 2: Radicales y Racionalización (`#view-tema2`).
+  - Tema 3: Método de Gauss (`#view-tema3`).
+  - Tema 4: Intervalos e Inecuaciones (`#view-tema4`).
+  - Ecuaciones y Sistemas (`#view-ecuaciones`).
+  - Extra: Banco Aleatorio de Exámenes Corregidos (`#view-examenes-extra`).
+- **Física y Química (`#view-fyq`):**
+  - Mapa de ejercicios (`#fyq-big-square`).
+  - Tema 1: Formulación Inorgánica (`#view-fyq-tema1`).
+  - Tema 2: El átomo y sus modelos (`#view-fyq-tema2`).
+  - Tema 3: Configuración electrónica y tabla periódica (`#view-fyq-tema3`).
+  - Tema 4: Enlace químico (`#view-fyq-tema4`).
+- En los temas por secciones, la última sección es siempre **Repaso / Modo Examen (Aleatorio)**.
+
+## 4. Pedagógica y formato
+- Explicaciones paso a paso "Desde 0" (nivel principiante, sin saltarse pasos obvios) antes de los ejercicios.
+- Formato matemático con `.math-frac` (fracciones apiladas) y `.math-root` (raíces con barra superior).
+- Vídeos recomendados de YouTube en español (4º ESO) y modales integrados (Tutorial, Planning, Mi Progreso, Avisos motivadores, `agent.md`).
+
+## 5. REGLA DE ORO PARA CAMBIOS
+- **No hacer cambios exagerados ni refactorizaciones innecesarias.**
+- Modificar únicamente las líneas o bloques que el usuario pida explícitamente, respetando el resto del código, estilos y funciones tal como están.
+- **El botón `agent.md` siempre debe aparecer visible en el pie de página (`<footer>`).**</textarea>
+      <div class="mt-4 flex justify-end gap-2">
+        <button onclick="navigator.clipboard.writeText(document.getElementById('agent-md-content').value).then(()=>showToast('agent.md copiado al portapapeles'))" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2 rounded-xl transition">📋 Copiar todo</button>
+        <button onclick="document.getElementById('agent-md-modal').classList.add('hidden')" class="bg-marista text-white text-sm font-bold px-5 py-2 rounded-xl">Cerrar</button>
       </div>
     </div>
   </div>
@@ -1330,10 +1140,6 @@
         <button onclick="document.getElementById('planning-modal').classList.add('hidden')" class="text-white/80 hover:text-white text-2xl font-bold leading-none">&times;</button>
       </div>
       <div class="space-y-4 text-sm text-slate-700">
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-2xl p-3">
-          <span class="text-xs font-bold text-amber-950">🔔 La web te avisará automáticamente a la hora de cada descanso, comida, merienda y fin de estudio.</span>
-          <button onclick="enableScheduleNotifications()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-sm transition">Activar avisos del navegador</button>
-        </div>
         <div>
           <p class="font-extrabold text-slate-800 mb-2">📆 Franjas de trabajo por día de la semana (Lun – Dom)</p>
           <div class="overflow-x-auto">
@@ -1400,67 +1206,18 @@
     </div>
   </div>
 
-  <!-- MODAL AGENT.MD -->
-  <div id="agent-md-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 flex flex-col max-h-[85vh]">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-xl font-extrabold text-marista-dark">📄 agent.md — Reglas y Guía del Proyecto</h3>
-        <button onclick="document.getElementById('agent-md-modal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 text-2xl font-bold leading-none">&times;</button>
+  <!-- NOTIFICACIÓN FIJA DE FASE ACTUAL (NO SE PUEDE QUITAR) -->
+  <div id="phase-persistent-banner" class="fixed bottom-4 left-4 z-50 max-w-sm w-[calc(100%-2rem)] bg-marista-dark text-white border-2 border-emerald-400 rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-3">
+    <div id="phase-banner-icon" class="w-10 h-10 rounded-xl bg-emerald-400 text-slate-900 flex items-center justify-center text-xl font-extrabold shrink-0">📚</div>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">Fase actual · Fija</span>
+        <span id="phase-banner-time" class="text-[11px] font-mono text-sky-200">--:--</span>
       </div>
-      <p class="text-xs text-slate-500 mb-3">Copia y pega este contenido para clonar/recrear el repositorio o recordar las reglas del proyecto:</p>
-      <textarea id="agent-md-content" readonly class="flex-1 min-h-[260px] w-full p-4 rounded-2xl border border-slate-200 bg-slate-50 font-mono text-xs text-slate-800 resize-none focus:outline-none"># agent.md — Reglas de Super Guia J (4º ESO)
-
-1. Todo el contenido debe estar en un único archivo HTML autocontenido (`index.html`), sin dependencias locales externas (solo Tailwind CDN y Google Fonts).
-2. Sin referencias a "Maristas" ni nombres de centros educativos.
-3. Explicaciones paso a paso pensadas para alguien que empieza desde cero (nivel principiante, claro y visual), incluyendo hasta los pasos obvios.
-4. Priorizar el aprendizaje antes que los ejercicios: el alumno debe aprender primero las reglas básicas, conceptos fundamentales y posibles errores típicos antes de practicar.
-5. Formato matemático real: raíces (`.math-root`) con barra superior cubriendo todo el radicando y fracciones (`.math-frac`) apiladas (numerador arriba, línea en medio, denominador abajo).
-6. En cada sección de Cálculo: incluir vídeos recomendados de YouTube en español (4º ESO, mismo método que los apuntes) con tarjetas grandes y visibles.
-7. En los ejercicios: mostrar siempre el enunciado en el HTML y un botón "Ver resultado (PDF)" para comprobar la respuesta oficial; en Exámenes Reales mostrar solo el nombre del PDF y la página (sin enlaces rotos a PDFs).
-8. Navegación limpia: ocultar el botón "Volver al Panel de Temas" al entrar en una subsección.
-9. Diseño responsive adaptado a móvil (botones y campos con altura táctil >= 44px, tablas con scroll horizontal).
-10. Tutorial inicial automático en la primera visita y botón "¿Cómo usar este material para estudiar?" bajo el título principal.
-11. Avisos motivadores activados por defecto desde el inicio y progreso guardado en `localStorage`.</textarea>
-      <div class="mt-4 flex justify-end gap-2">
-        <button onclick="navigator.clipboard.writeText(document.getElementById('agent-md-content').value).then(()=>showToast('agent.md copiado al portapapeles'))" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2 rounded-xl transition">📋 Copiar todo</button>
-        <button onclick="document.getElementById('agent-md-modal').classList.add('hidden')" class="bg-marista text-white text-sm font-bold px-5 py-2 rounded-xl">Cerrar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL DE PROGRESO -->
-  <div id="progress-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-fade-in">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-xl font-extrabold text-marista-dark">📊 Tu Progreso Local</h3>
-        <button onclick="closeProgressModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
-      </div>
-      <div class="grid grid-cols-3 gap-3 mb-5 text-center">
-        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3"><div id="modal-days" class="text-2xl font-extrabold text-amber-600">0</div><div class="text-[11px] font-bold text-amber-900">Días activos</div></div>
-        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3"><div id="modal-interactions" class="text-2xl font-extrabold text-marista">0</div><div class="text-[11px] font-bold text-marista-dark">Interacciones</div></div>
-        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3"><div id="modal-topics-count" class="text-2xl font-extrabold text-emerald-600">0/32</div><div class="text-[11px] font-bold text-emerald-900">Secciones</div></div>
-      </div>
-      <ul id="modal-topics-list" class="space-y-1.5 text-sm max-h-60 overflow-y-auto pr-1 mb-5"></ul>
-      <div class="flex justify-between items-center pt-4 border-t border-slate-100">
-        <button onclick="confirmResetProgress()" class="text-xs font-bold text-rose-600 hover:underline">Reiniciar progreso</button>
-        <button onclick="closeProgressModal()" class="bg-marista text-white text-sm font-bold px-5 py-2 rounded-xl hover:bg-marista-light transition">Cerrar</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="fixed bottom-5 right-5 bg-marista-dark text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold hidden z-50 animate-fade-in"></div>
-
-  <!-- AVISO MOTIVADOR FLOTANTE CON SONIDO -->
-  <div id="focus-alert-banner" class="fixed top-20 right-5 max-w-sm w-[calc(100%-2.5rem)] bg-slate-900 text-white border-2 border-amber-400 rounded-3xl shadow-2xl p-4 hidden z-50 animate-fade-in">
-    <div class="flex items-start gap-3">
-      <div class="w-10 h-10 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center text-xl font-extrabold shrink-0">⚡</div>
-      <div class="flex-1 min-w-0">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Aviso de enfoque</span>
-          <button onclick="dismissFocusAlert()" class="text-slate-400 hover:text-white text-xs font-bold">✕</button>
-        </div>
-        <p id="focus-alert-phrase" class="text-base font-extrabold mt-0.5 leading-snug">¡No te distraigas!</p>
-        <p id="focus-alert-sub" class="text-xs text-slate-300 mt-1">Sigue trabajando y supera tus límites.</p>
+      <p id="phase-banner-title" class="text-sm font-extrabold leading-snug truncate">Calculando fase...</p>
+      <div class="flex items-center justify-between gap-2">
+        <p id="phase-banner-sub" class="text-[11px] text-sky-100/90 truncate">Planning Intensivo de Navidad</p>
+        <span id="phase-banner-countdown" class="text-[11px] font-mono font-extrabold text-amber-300 shrink-0">--:--</span>
       </div>
     </div>
   </div>
@@ -1478,9 +1235,9 @@
           <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Intervalo</label>
           <select id="focus-interval-select" onchange="updateFocusSettings()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-sm text-slate-800">
             <option value="1">Cada 1 minuto (prueba rápida)</option>
-            <option value="5">Cada 5 minutos</option>
+            <option value="5" selected>Cada 5 minutos</option>
             <option value="10">Cada 10 minutos</option>
-            <option value="15" selected>Cada 15 minutos</option>
+            <option value="15">Cada 15 minutos</option>
             <option value="25">Cada 25 minutos (Pomodoro)</option>
           </select>
         </div>
@@ -1535,6 +1292,216 @@
       { id: 'fq1_repaso', label: 'FyQ T1 · 6. Ejercicios para Repasar' },
       { id: 'fq1_examen', label: 'FyQ T1 · 7. Repaso / Modo Examen (Aleatorio)' }
     ];
+
+    // GUÍA DE ESTUDIO DOBLE (PDF + PÁGINAS + EJERCICIOS) PARA CADA SECCIÓN
+    const PDF_STUDY_GUIDE = {
+      identidades: {
+        pdf: 'REPASO. POLINOMIOS. IDENTIDADES NOTABLES (1).pdf',
+        pages: 'Págs. 1–4',
+        read: 'Repasa las 5 fórmulas de identidades notables y los ejemplos resueltos de desarrollo e inversa.',
+        practice: 'En el PDF: haz los ejercicios de desarrollar (pág. 3) y convertir en potencia (pág. 4). Después completa aquí ID 1 al ID 7.'
+      },
+      factorizacion: {
+        pdf: 'NOTA_ Factorización de Polinomios (1).pdf y REPASO. POLINOMIOS...pdf',
+        pages: 'NOTA: Págs. 1–3 · REPASO: Págs. 5–7',
+        read: 'Estudia primero el orden obligatorio (factor común → identidad notable → Ruffini / 2º grado).',
+        practice: 'En el PDF: practica las factorizaciones de las págs. 5–7 de REPASO y págs. 2–3 de NOTA. Después haz FA 1 al FA 5 aquí.'
+      },
+      fracciones: {
+        pdf: 'REPASO. POLINOMIOS. IDENTIDADES NOTABLES (1).pdf',
+        pages: 'Págs. 8–11',
+        read: 'Mira cómo se factorizan numerador y denominador antes de tachar, y la regla del m.c.m. (comunes y no comunes al mayor exponente).',
+        practice: 'En el PDF: resuelve simplificaciones (págs. 9–10) y m.c.m. (pág. 11). Después comprueba FR 1 al FR 5 en la web.'
+      },
+      problemas: {
+        pdf: 'REPASO. POLINOMIOS. IDENTIDADES NOTABLES (1).pdf',
+        pages: 'Págs. 12–20',
+        read: 'Lee los enunciados del teatro (Ej. 68), juguetera (Ej. 70), mezcla de naranjas y enteros consecutivos.',
+        practice: 'Intenta plantear la ecuación en papel sin mirar la solución y luego verifica PR 1 al PR 5.'
+      },
+      t2_propiedades: {
+        pdf: 'Radicales (repaso 3eso).pdf',
+        pages: 'Págs. 1–2',
+        read: 'Repasa el paso de radical a potencia fraccionaria y las reglas de extracción/introducción de factores.',
+        practice: 'Haz los ejercicios de pasar a potencia y extraer factores de la pág. 2 del PDF. Luego resuelve T2-P1 y T2-P2.'
+      },
+      t2_sumaresta: {
+        pdf: 'Radicales (repaso 3eso).pdf',
+        pages: 'Pág. 3',
+        read: 'Observa cómo se factorizan los radicandos antes de agrupar los radicales semejantes.',
+        practice: 'Resuelve en papel la suma/resta con fracciones de la pág. 3 del PDF y compruébalo con T2-S1 y T2-S2.'
+      },
+      t2_producto: {
+        pdf: 'Radicales (repaso 3eso).pdf',
+        pages: 'Págs. 6 y 12',
+        read: 'Repasa cómo reducir a índice común usando el m.c.m. de los índices antes de multiplicar o dividir.',
+        practice: 'Haz los ejercicios de cociente (pág. 6) e índice común (pág. 12). Luego haz T2-M1 y T2-M2.'
+      },
+      t2_racionalizacion: {
+        pdf: 'Apuntes_Racionalizacion_4ESO.pdf',
+        pages: 'Págs. 1–4',
+        read: 'Distingue bien Caso 1 (un solo radical), Caso 1B (índice > 2) y Caso 2 (binomio con conjugado).',
+        practice: 'Resuelve los ejercicios de la pág. 4 del PDF (6/(5√7), 7/(2√3), 6/(√7+1), 3/(2−√5)) y valídalos en T2-R1 a T2-R4.'
+      },
+      t3_teoria: {
+        pdf: 'Copy of Método de Gauss2.pdf (Gauss2_2.pdf)',
+        pages: 'Págs. 1–4',
+        read: 'Sigue en el PDF el ejemplo paso a paso de triangularización y las operaciones elementales entre filas.',
+        practice: 'Reproduce la animación de arriba en tu cuaderno y responde T3-E1.'
+      },
+      t3_sistemas: {
+        pdf: 'Hoja de ejercicios del Método de Gauss.pdf',
+        pages: 'Pág. 1 (Ej. 1a, 1b, 1c)',
+        read: 'Fíjate en la forma matricial y en cómo escalonar sin equivocarte con los signos negativos.',
+        practice: 'Resuelve en papel los sistemas 1a, 1b y 1c y comprueba las ternas en T3-S1, T3-S2 y T3-S3.'
+      },
+      t3_problemas1: {
+        pdf: 'Hoja de ejercicios del Método de Gauss.pdf',
+        pages: 'Págs. 1–2 (Ejs. 2 al 6)',
+        read: 'Identifica las 3 incógnitas (x, y, z) antes de escribir las tres ecuaciones de cada problema.',
+        practice: 'Haz los problemas 3 (restaurante), 4 (viajes) y 5 (Alcaraz) en papel y comprueba T3-P1 a T3-P3.'
+      },
+      t3_problemas2: {
+        pdf: 'Hoja de ejercicios del Método de Gauss.pdf',
+        pages: 'Págs. 2–3 (Ejs. 7 al 10)',
+        read: 'Presta atención a porcentajes y relaciones lineales entre incógnitas en Cartagena, Bruno y Becas Murcia.',
+        practice: 'Resuelve los problemas 8, 9 y 10 y comprueba tus resultados en T3-P4 a T3-P6.'
+      },
+      t4_intervalos: {
+        pdf: 'Apuntes_Intervalos.pdf',
+        pages: 'Ejs. 7, 8 y 13',
+        read: 'Repasa la diferencia entre corchete [ ] (incluido) y paréntesis ( ) (abierto), así como unión ∪ e intersección ∩.',
+        practice: 'Dibuja en la recta real los Ejs. 7, 8 y 13 del PDF antes de contestar T4-I1, T4-I2 y T4-I3.'
+      },
+      t4_grado1: {
+        pdf: 'Hoja 3 — Inecuaciones',
+        pages: 'Ejs. 1a, 1b y 6a, 6b (también 7a–7f)',
+        read: 'Recuerda la regla de oro: al multiplicar o dividir por un número negativo se invierte el sentido de la desigualdad.',
+        practice: 'Resuelve Ejs. 1a, 1b, 6a y 6b en papel y compruébalos en T4-G1, T4-G2, T4-S1 y T4-S2.'
+      },
+      t4_grado2: {
+        pdf: 'Hoja 3 (Ej. 3b) e INECUACIONES _.pdf',
+        pages: 'INECUACIONES _.pdf: Pág. 28',
+        read: 'Estudia la tabla de signos en cada tramo entre raíces y recuerda que los polos del denominador van siempre abiertos.',
+        practice: 'Haz 2x² − 7x + 3 ≤ 0 y x² − 5x + 6 < 0 en papel y comprueba T4-P1 y T4-P2.'
+      },
+      t4_dosincog: {
+        pdf: 'INECUACIONES _.pdf y Hoja 3 (Ej. 9)',
+        pages: 'INECUACIONES _.pdf: Pág. 46',
+        read: 'Aprende a trazar la recta frontera (continua o discontinua) y probar con el punto P(0,0).',
+        practice: 'Resuelve el problema de la pista de pádel (pág. 46) y practica 3 apartados del Ej. 9 de la Hoja 3. Luego contesta T4-D1.'
+      },
+      fq1_hidruros: {
+        pdf: 'Formulación Inorgánica (2).pdf · Practica_Formulacion...pdf · Refuerzo_Formulacion...pdf',
+        pages: 'Teoría: págs. 4–6 · Práctica: Bloque 3 · Refuerzo: Hoja 1',
+        read: 'Repasa las diferencias entre hidruros metálicos (H⁻¹), hidrácidos (H⁺¹) y otros hidruros (NH₃, PH₃, CH₄).',
+        practice: 'En el cuadernillo, haz los primeros 10 de hidruros y luego responde FQ-H1, FQ-H2 y FQ-H3 aquí.'
+      },
+      fq1_oxidos: {
+        pdf: 'Formulación Inorgánica (2).pdf y Practica_Formulacion...pdf',
+        pages: 'Teoría: págs. 6–8 · Práctica: Bloques 1 y 2',
+        read: 'Diferencia bien entre óxido (O²⁻, sí se simplifica) y peróxido (O₂²⁻, no se simplifica el 2 del bloque O₂).',
+        practice: 'Haz en el PDF el Bloque 1 (Ejs. 1–15) y el Bloque 2 de peróxidos. Luego valida FQ-O1 a FQ-O4.'
+      },
+      fq1_salesbin: {
+        pdf: 'Formulación Inorgánica (2).pdf y Practica_Formulacion...pdf',
+        pages: 'Teoría: págs. 8–9 · Práctica: Bloque 4',
+        read: 'Repasa el orden de electronegatividad (el más electronegativo va a la derecha con terminación -uro).',
+        practice: 'Haz el Bloque 4 y el Repaso mixto I (binarios) del cuadernillo. Después responde FQ-S1 a FQ-S3.'
+      },
+      fq1_ternarios: {
+        pdf: 'Formulación Inorgánica (2).pdf y Practica_Formulacion...pdf',
+        pages: 'Teoría: págs. 9–14 · Práctica: Bloques 5, 6 y 7',
+        read: 'Repasa hidróxidos M(OH)ₙ y el método de sumar agua para deducir oxoácidos normales e isopoliácidos.',
+        practice: 'Practica los Bloques 5, 6 y 7 del cuadernillo y comprueba FQ-T1 a FQ-T4 en la web.'
+      },
+      fq1_iones: {
+        pdf: 'Formulación Inorgánica (2).pdf · Practica_Formulacion...pdf · Refuerzo_Formulacion...pdf',
+        pages: 'Teoría: págs. 14–16 · Práctica: Bloque 8 · Refuerzo: Hoja 2',
+        read: 'Aprende el cambio de sufijos (-oso → -ito, -ico → -ato) y cómo neutralizar cargas en oxisales y sales básicas.',
+        practice: 'Completa el Bloque 8 (oxisales) y los repasos mixtos del PDF. Luego resuelve FQ-I1 a FQ-I4.'
+      }
+    };
+
+    // VÍDEOS CONCRETOS Y VERIFICADOS DE YOUTUBE POR SECCIÓN (mismo método paso a paso que tus profes)
+    const SECTION_VIDEOS = {
+      identidades: [
+        { label: 'Identidades notables desde 0 (Susi Profe)', url: 'https://www.youtube.com/watch?v=goHUDRbeejM' },
+        { label: 'Factorizar por productos notables (Susi Profe)', url: 'https://www.youtube.com/watch?v=gaC-C3dPQ2g' }
+      ],
+      factorizacion: [
+        { label: 'Regla de Ruffini paso a paso (Susi Profe)', url: 'https://www.youtube.com/watch?v=kL85aI70rD8' },
+        { label: 'Factorizar polinomios completos (Susi Profe)', url: 'https://www.youtube.com/watch?v=dfWMHwO9cmo' }
+      ],
+      fracciones: [
+        { label: 'Fracciones algebraicas: simplificar (Susi Profe)', url: 'https://www.youtube.com/watch?v=WvJuqlLwjxI' },
+        { label: 'm.c.m. de polinomios (Susi Profe)', url: 'https://www.youtube.com/watch?v=W1AneYzj7JY' }
+      ],
+      problemas: [
+        { label: 'Problemas de ecuaciones: números (Susi Profe)', url: 'https://www.youtube.com/watch?v=5DiRZE67HAs' },
+        { label: 'Problemas de mezclas (Susi Profe)', url: 'https://www.youtube.com/watch?v=quiD1Oxk78M' }
+      ],
+      t2_propiedades: [
+        { label: 'Potencias fraccionarias y radicales (Susi Profe)', url: 'https://www.youtube.com/watch?v=Q6VkDyzfjGg' },
+        { label: 'Calcular y simplificar radicales (Susi Profe)', url: 'https://www.youtube.com/watch?v=oixAXCNqbB8' }
+      ],
+      t2_sumaresta: [
+        { label: 'Suma y resta de radicales (Susi Profe)', url: 'https://www.youtube.com/watch?v=Lfl4L98yqTg' }
+      ],
+      t2_producto: [
+        { label: 'Multiplicación y división de radicales (Susi Profe)', url: 'https://www.youtube.com/watch?v=Jota9Bmh4Ys' },
+        { label: 'Reducir radicales a índice común (Susi Profe)', url: 'https://www.youtube.com/watch?v=oJp5Az4rJ1U' }
+      ],
+      t2_racionalizacion: [
+        { label: 'Racionalización de radicales (Susi Profe)', url: 'https://www.youtube.com/watch?v=1RxpHLIcQUk' },
+        { label: 'Racionalizar binomio / conjugado (Profe Alex)', url: 'https://www.youtube.com/watch?v=9YT83Uzl6nw' }
+      ],
+      t3_teoria: [
+        { label: 'Método de Gauss 3×3 SCD (Susi Profe)', url: 'https://www.youtube.com/watch?v=Ix9hDqfNuIA' }
+      ],
+      t3_sistemas: [
+        { label: 'Sistema 3×3 por Gauss ejemplo 1 (Profe Alex)', url: 'https://www.youtube.com/watch?v=XRcx8-2lLJI' }
+      ],
+      t3_problemas1: [
+        { label: 'Problemas resueltos por Gauss 3×3 (profesor10demates)', url: 'https://www.youtube.com/watch?v=UXTTchx2bRs' }
+      ],
+      t3_problemas2: [
+        { label: 'Más problemas de Gauss 3×3 (profesor10demates)', url: 'https://www.youtube.com/watch?v=ocwn1t3XWZU' }
+      ],
+      t4_intervalos: [
+        { label: 'Intervalos y semirrectas (Susi Profe)', url: 'https://www.youtube.com/watch?v=WtQRhh0nJGM' },
+        { label: 'Unión e intersección de intervalos (Susi Profe)', url: 'https://www.youtube.com/watch?v=LB5oDr4RA50' }
+      ],
+      t4_grado1: [
+        { label: 'Inecuaciones de 1º grado (Susi Profe)', url: 'https://www.youtube.com/watch?v=5z9V-cDV9mI' },
+        { label: 'Sistemas de inecuaciones 1 incógnita (Susi Profe)', url: 'https://www.youtube.com/watch?v=3I4D2aQ5L1I' }
+      ],
+      t4_grado2: [
+        { label: 'Inecuaciones de 2º grado (Susi Profe)', url: 'https://www.youtube.com/watch?v=AZ1_gwZSi-g' },
+        { label: 'Inecuaciones racionales (Susi Profe)', url: 'https://www.youtube.com/watch?v=7zJf6-bq7Oc' }
+      ],
+      t4_dosincog: [
+        { label: 'Sistemas con 2 incógnitas: método gráfico (Susi Profe)', url: 'https://www.youtube.com/watch?v=FT6rKVYWDCs' }
+      ],
+      fq1_hidruros: [
+        { label: 'Hidruros metálicos e hidrácidos (Amigos de la Química)', url: 'https://www.youtube.com/watch?v=wkqoQjpxAUk' }
+      ],
+      fq1_oxidos: [
+        { label: 'Óxidos metálicos y no metálicos (Amigos de la Química)', url: 'https://www.youtube.com/watch?v=lBCHQugsl2E' },
+        { label: 'Peróxidos vs óxidos (Amigos de la Química)', url: 'https://www.youtube.com/watch?v=t_tSXV8E2ug' }
+      ],
+      fq1_salesbin: [
+        { label: 'Sales binarias (Amigos de la Química)', url: 'https://www.youtube.com/watch?v=xRSkwbvtW8c' }
+      ],
+      fq1_ternarios: [
+        { label: 'Hidróxidos (Amigos de la Química)', url: 'https://www.youtube.com/watch?v=b2Ao2ZShR68' },
+        { label: 'Oxoácidos y trucos (Amigos de la Química)', url: 'https://www.youtube.com/watch?v=PNRihu8L1BE' }
+      ],
+      fq1_iones: [
+        { label: 'Oxisales neutras (Amigos de la Química)', url: 'https://www.youtube.com/watch?v=wrlw3qKpj2Y' },
+        { label: 'Oxisales ácidas (Amigos de la Química)', url: 'https://www.youtube.com/watch?v=a_f07hfZOhI' }
+      ]
+    };
 
     function getTodayString() { return new Date().toISOString().split('T')[0]; }
     function loadProgress() {
@@ -1601,9 +1568,9 @@
       { id: 'ex-t2-ra4', subtopic: 't2_racionalizacion', tema: 2, shortLabel: 'T2-R4', ref: 'Apuntes_Racionalizacion...pdf — Pág. 4', title: 'Racionaliza: 3/(2−√5)', placeholder: 'Ej: -3√5-6', hint: 'Abajo queda −1.', answers: ['-3√5-6', '-6-3√5'], pdfResult: '−3√5 − 6' },
       // TEMA 3
       { id: 'ex-t3-e1', subtopic: 't3_teoria', tema: 3, shortLabel: 'T3-E1', ref: 'Gauss2_2.pdf — Pág. 3–4', title: 'En el ejemplo animado, ¿cuál es el valor de z?', placeholder: 'Número', hint: '4z = 12.', answers: ['3', 'z=3'], pdfResult: 'z = 3' },
-      { id: 'ex-t3-s1', subtopic: 't3_sistemas', tema: 3, shortLabel: 'T3-S1', ref: 'Gauss — Ej. 1a', title: 'Resuelve por Gauss (1a): x + 3y + 4z = 6 | 2x − y − 7z = −1 | 5x + 2y − z = −1', placeholder: 'Ej: -2,4,-1', hint: 'z = −1.', answers: ['-2,4,-1'], pdfResult: 'x=−2, y=4, z=−1' },
-      { id: 'ex-t3-s2', subtopic: 't3_sistemas', tema: 3, shortLabel: 'T3-S2', ref: 'Gauss — Ej. 1b', title: 'Resuelve por Gauss (1b): 3x + y − 5z = 12 | x − 6y + z = −4 | 4x − 2y − 3z = 5', placeholder: 'Ej: -3,-2,4', hint: 'z = 4.', answers: ['-3,-2,4'], pdfResult: 'x=−3, y=−2, z=4' },
-      { id: 'ex-t3-s3', subtopic: 't3_sistemas', tema: 3, shortLabel: 'T3-S3', ref: 'Gauss — Ej. 1c', title: 'Resuelve por Gauss (1c): 2x − 6y + z = 10 | x + 2y + 4z = 9 | x − 3y + 5z = 23', placeholder: 'Ej: -1,0,-3', hint: 'z = −3.', answers: ['-1,0,-3'], pdfResult: 'x=−1, y=0, z=−3' },
+      { id: 'ex-t3-s1', subtopic: 't3_sistemas', tema: 3, shortLabel: 'T3-S1', ref: 'Gauss — Ej. 1a', title: 'Solución (x, y, z) del sistema 1a', placeholder: 'Ej: -2,4,-1', hint: 'z = −1.', answers: ['-2,4,-1'], pdfResult: 'x=−2, y=4, z=−1' },
+      { id: 'ex-t3-s2', subtopic: 't3_sistemas', tema: 3, shortLabel: 'T3-S2', ref: 'Gauss — Ej. 1b', title: 'Solución (x, y, z) del sistema 1b', placeholder: 'Ej: -3,-2,4', hint: 'z = 4.', answers: ['-3,-2,4'], pdfResult: 'x=−3, y=−2, z=4' },
+      { id: 'ex-t3-s3', subtopic: 't3_sistemas', tema: 3, shortLabel: 'T3-S3', ref: 'Gauss — Ej. 1c', title: 'Solución (x, y, z) del sistema 1c', placeholder: 'Ej: -1,0,-3', hint: 'z = −3.', answers: ['-1,0,-3'], pdfResult: 'x=−1, y=0, z=−3' },
       { id: 'ex-t3-p1', subtopic: 't3_problemas1', tema: 3, shortLabel: 'T3-P1', ref: 'Gauss — Ej. 3', title: '¿Cuántos manteles compró el restaurante?', placeholder: 'Número', hint: 'Manteles = sillas + mesas.', answers: ['100'], pdfResult: '100' },
       { id: 'ex-t3-p2', subtopic: 't3_problemas1', tema: 3, shortLabel: 'T3-P2', ref: 'Gauss — Ej. 4', title: '¿Cuántos billetes a París se vendieron?', placeholder: 'Número', hint: 'Total 60.', answers: ['40'], pdfResult: '40' },
       { id: 'ex-t3-p3', subtopic: 't3_problemas1', tema: 3, shortLabel: 'T3-P3', ref: 'Gauss — Ej. 5', title: '¿Cuántos Grand Slam ganó Alcaraz?', placeholder: 'Número', hint: '2 GS, 4 M1000, 4 ATP500.', answers: ['2'], pdfResult: '2' },
@@ -1643,7 +1610,7 @@
     ];
 
     function normalizeMathInput(s) {
-      return (s || '').toLowerCase().replace(/\s+/g, '').replace(/−/g, '-').replace(/·|\*/g, '').replace(/⁰/g, '^0').replace(/¹/g, '^1').replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁴/g, '^4').replace(/⁵/g, '^5').replace(/⁶/g, '^6').replace(/⁷/g, '^7').replace(/⁸/g, '^8').replace(/⁹/g, '^9');
+      return (s || '').toLowerCase().replace(/\s+/g, '').replace(/−/g, '-').replace(/·|\*/g, '').replace(/²/g, '^2').replace(/³/g, '^3');
     }
     function getPointsCount() { return sectionExercises.filter(ex => progress.exerciseStatus[ex.id] === 'correct').length; }
 
@@ -1756,7 +1723,7 @@
       { title: 'Mantén el foco', sub: 'Lee el enunciado despacio y comprueba el signo.' }
     ];
 
-    let focusSettings = { enabled: true, intervalMinutes: 15, sound: true };
+    let focusSettings = { enabled: true, intervalMinutes: 5, sound: true };
     let focusTimerId = null;
     let focusAlertHideId = null;
     let lastPhraseIndex = -1;
@@ -1859,6 +1826,113 @@
       showToast(enable ? `Avisos activados cada ${focusSettings.intervalMinutes} min` : 'Avisos desactivados');
     }
 
+    // ===================== AVISOS FIJOS DE FASE (PLANNING NAVIDEÑO) =====================
+    const STUDY_PHASES = [
+      { id: 'pre', start: 0, end: 570, icon: '🌅', title: 'Antes de empezar', sub: 'Prepárate · Inicio a las 09:30' },
+      { id: 'b1', start: 570, end: 690, icon: '📚', title: 'Bloque 1: Teoría "Desde 0" + Vídeos', sub: '09:30 – 11:30' },
+      { id: 'd1', start: 690, end: 720, icon: '☕', title: 'Descanso (30 min)', sub: '11:30 – 12:00' },
+      { id: 'b2', start: 720, end: 810, icon: '💻', title: 'Bloque 2: Simuladores + Ejercicios', sub: '12:00 – 13:30' },
+      { id: 'd2', start: 810, end: 840, icon: '☕', title: 'Descanso (30 min)', sub: '13:30 – 14:00' },
+      { id: 'b3', start: 840, end: 900, icon: '📝', title: 'Bloque 3: Repaso y corrección', sub: '14:00 – 15:00' },
+      { id: 'com', start: 900, end: 990, icon: '🍽️', title: 'Comida y descanso', sub: '15:00 – 16:30' },
+      { id: 'b4', start: 990, end: 1080, icon: '🔥', title: 'Bloque 4: Práctica intensa y Problemas', sub: '16:30 – 18:00' },
+      { id: 'mer', start: 1080, end: 1110, icon: '🥪', title: 'Merienda (30 min)', sub: '18:00 – 18:30' },
+      { id: 'b5', start: 1110, end: 1200, icon: '🎯', title: 'Bloque 5: Modo Examen / Exámenes Reales', sub: '18:30 – 20:00' },
+      { id: 'fin', start: 1200, end: 1440, icon: '✅', title: 'Fin del estudio', sub: 'A partir de las 20:00 · ¡Buen trabajo!' }
+    ];
+
+    let currentPhaseId = null;
+
+    function playPhaseChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99]; // Do5 -> Mi5 -> Sol5
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.4);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.42);
+        });
+        setTimeout(() => ctx.close().catch(() => {}), 1000);
+      } catch (e) {}
+    }
+
+    function enableScheduleNotifications() {
+      if (!('Notification' in window)) {
+        showToast('Tu navegador no soporta notificaciones');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        showToast(perm === 'granted' ? 'Avisos del navegador activados' : 'Permiso no concedido');
+        if (perm === 'granted') playPhaseChime();
+      });
+    }
+
+    function getCurrentStudyPhase(now = new Date()) {
+      const day = now.getDay(); // 0=Dom, 6=Sáb
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      const holidays = ['2026-12-25', '2026-12-31', '2027-01-01', '2027-01-06'];
+      if (holidays.includes(dateStr)) {
+        return { id: 'holiday', icon: '🎉', title: 'Día festivo (no se estudia)', sub: 'Disfruta del descanso' };
+      }
+      if (day === 0 || day === 6) {
+        return { id: 'weekend', icon: '🌴', title: 'Fin de semana (no se estudia)', sub: 'Vuelta el lunes a las 09:30' };
+      }
+      const mins = now.getHours() * 60 + now.getMinutes();
+      return STUDY_PHASES.find(p => mins >= p.start && mins < p.end) || STUDY_PHASES[STUDY_PHASES.length - 1];
+    }
+
+    function updatePhaseBanner() {
+      const now = new Date();
+      const phase = getCurrentStudyPhase(now);
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const iconEl = document.getElementById('phase-banner-icon');
+      const timeEl = document.getElementById('phase-banner-time');
+      const titleEl = document.getElementById('phase-banner-title');
+      const subEl = document.getElementById('phase-banner-sub');
+      const countdownEl = document.getElementById('phase-banner-countdown');
+      if (iconEl) iconEl.textContent = phase.icon;
+      if (timeEl) timeEl.textContent = `${hh}:${mm}`;
+      if (titleEl) titleEl.textContent = phase.title;
+      if (subEl) subEl.textContent = phase.sub;
+
+      if (countdownEl) {
+        if (typeof phase.end === 'number' && phase.id !== 'fin') {
+          const endDate = new Date(now);
+          endDate.setHours(Math.floor(phase.end / 60), phase.end % 60, 0, 0);
+          let diffSec = Math.max(0, Math.floor((endDate - now) / 1000));
+          const cH = Math.floor(diffSec / 3600);
+          const cM = Math.floor((diffSec % 3600) / 60);
+          const cS = diffSec % 60;
+          const formatted = cH > 0
+            ? `${String(cH).padStart(2, '0')}:${String(cM).padStart(2, '0')}:${String(cS).padStart(2, '0')}`
+            : `${String(cM).padStart(2, '0')}:${String(cS).padStart(2, '0')}`;
+          countdownEl.textContent = `⏳ ${formatted}`;
+        } else {
+          countdownEl.textContent = '';
+        }
+      }
+
+      if (currentPhaseId !== null && currentPhaseId !== phase.id) {
+        playPhaseChime();
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try { new Notification(`${phase.icon} ${phase.title}`, { body: phase.sub }); } catch (e) {}
+        }
+      }
+      currentPhaseId = phase.id;
+    }
+
     function openFocusModal() {
       updateFocusUI();
       const m = document.getElementById('focus-modal');
@@ -1869,61 +1943,43 @@
       m.classList.add('hidden'); m.classList.remove('flex');
     }
 
+    function openAgentModal() {
+      const m = document.getElementById('agent-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeAgentModal() {
+      const m = document.getElementById('agent-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
     function navigateTo(viewId) {
-      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-      document.getElementById(`view-${viewId}`)?.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.querySelectorAll('.view-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) {
+        target.classList.add('active');
+      }
       if (viewId === 'tema1') backToTema1Grid();
       else if (viewId === 'tema2') backToTema2Grid();
       else if (viewId === 'tema3') backToTema3Grid();
       else if (viewId === 'tema4') backToTema4Grid();
       else if (viewId === 'fyq-tema1') backToFyq1Grid();
-      else if (viewId === 'examenes-extra') { recordInteraction('extra_examenes'); generateRealExamSet(); return; }
-      recordInteraction();
+      else if (viewId === 'examenes-extra') recordInteraction('extra_examenes');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function togglePanelBackBtns(show) { document.querySelectorAll('.view-section button[onclick="navigateTo(\'calculo\')"]').forEach(b => b.classList.toggle('hidden', !show)); }
-    function backToTema1Grid() { document.querySelectorAll('.subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema1-grid-menu')?.classList.remove('hidden'); document.getElementById('t1-subtopic-back-bar')?.classList.add('hidden'); togglePanelBackBtns(true); }
-    function openSubtopic(id) { document.getElementById('tema1-grid-menu')?.classList.add('hidden'); document.getElementById('t1-subtopic-back-bar')?.classList.remove('hidden'); togglePanelBackBtns(false); document.querySelectorAll('.subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
+    function backToTema1Grid() { document.querySelectorAll('.subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema1-grid-menu')?.classList.remove('hidden'); document.getElementById('t1-subtopic-back-bar')?.classList.add('hidden'); }
+    function openSubtopic(id) { document.getElementById('tema1-grid-menu')?.classList.add('hidden'); document.getElementById('t1-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
 
-    function backToTema2Grid() { document.querySelectorAll('.t2-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema2-grid-menu')?.classList.remove('hidden'); document.getElementById('t2-subtopic-back-bar')?.classList.add('hidden'); togglePanelBackBtns(true); }
-    function openTema2Subtopic(id) { document.getElementById('tema2-grid-menu')?.classList.add('hidden'); document.getElementById('t2-subtopic-back-bar')?.classList.remove('hidden'); togglePanelBackBtns(false); document.querySelectorAll('.t2-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t2-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
+    function backToTema2Grid() { document.querySelectorAll('.t2-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema2-grid-menu')?.classList.remove('hidden'); document.getElementById('t2-subtopic-back-bar')?.classList.add('hidden'); }
+    function openTema2Subtopic(id) { document.getElementById('tema2-grid-menu')?.classList.add('hidden'); document.getElementById('t2-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.t2-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t2-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
 
-    function backToTema3Grid() { document.querySelectorAll('.t3-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema3-grid-menu')?.classList.remove('hidden'); document.getElementById('t3-subtopic-back-bar')?.classList.add('hidden'); togglePanelBackBtns(true); }
-    function openTema3Subtopic(id) { document.getElementById('tema3-grid-menu')?.classList.add('hidden'); document.getElementById('t3-subtopic-back-bar')?.classList.remove('hidden'); togglePanelBackBtns(false); document.querySelectorAll('.t3-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t3-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
+    function backToTema3Grid() { document.querySelectorAll('.t3-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema3-grid-menu')?.classList.remove('hidden'); document.getElementById('t3-subtopic-back-bar')?.classList.add('hidden'); }
+    function openTema3Subtopic(id) { document.getElementById('tema3-grid-menu')?.classList.add('hidden'); document.getElementById('t3-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.t3-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t3-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
 
-    function backToTema4Grid() { document.querySelectorAll('.t4-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema4-grid-menu')?.classList.remove('hidden'); document.getElementById('t4-subtopic-back-bar')?.classList.add('hidden'); togglePanelBackBtns(true); }
-    function openTema4Subtopic(id) { document.getElementById('tema4-grid-menu')?.classList.add('hidden'); document.getElementById('t4-subtopic-back-bar')?.classList.remove('hidden'); togglePanelBackBtns(false); document.querySelectorAll('.t4-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t4-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
-
-    function formatMathHTML(str) {
-      if (!str) return '';
-      let s = String(str);
-      // Convertir raíces con paréntesis: ³√(48) o √(x-3)
-      s = s.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+)?√\(([^)]+)\)/g, (_, idx, rad) =>
-        `<span class="math-root">${idx ? `<span class="root-index">${idx}</span>` : ''}<span class="root-sign">√</span><span class="root-radicand">${rad}</span></span>`
-      );
-      // Convertir raíces simples: ³√48, √7, √12
-      s = s.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+)?√([a-zA-Z0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, idx, rad) =>
-        `<span class="math-root">${idx ? `<span class="root-index">${idx}</span>` : ''}<span class="root-sign">√</span><span class="root-radicand">${rad}</span></span>`
-      );
-      // Convertir fracciones simples: (a+b)/(c+d) o 6/35
-      s = s.replace(/(\([^)]+\)|[a-zA-Z0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*\/\s*(\([^)]+\)|[a-zA-Z0-9⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, num, den) =>
-        `<span class="math-frac"><span class="num">${num.replace(/^\(|\)$/g, '')}</span><span class="den">${den.replace(/^\(|\)$/g, '')}</span></span>`
-      );
-      return s;
-    }
-
-    function calcRadicalDemo() {
-      const n = Math.max(2, parseInt(document.getElementById('rad-n')?.value || '2', 10));
-      const m = Math.max(1, parseInt(document.getElementById('rad-m')?.value || '7', 10));
-      const q = Math.floor(m / n), r = m % n;
-      const out = document.getElementById('rad-demo-out');
-      if (!out) return;
-      const outPart = q > 0 ? `a^${q}` : '';
-      const inPart = r > 0 ? `<span class="math-root"><span class="root-index">${n}</span><span class="root-sign">√</span><span class="root-radicand">a^${r}</span></span>` : '';
-      const sep = (q > 0 && r > 0) ? ' · ' : '';
-      out.innerHTML = `<span class="math-root"><span class="root-index">${n}</span><span class="root-sign">√</span><span class="root-radicand">a^${m}</span></span> = a<sup><span class="math-frac"><span class="num">${m}</span><span class="den">${n}</span></span></sup> = ${outPart}${sep}${inPart || '1'}`;
-    }
+    function backToTema4Grid() { document.querySelectorAll('.t4-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('tema4-grid-menu')?.classList.remove('hidden'); document.getElementById('t4-subtopic-back-bar')?.classList.add('hidden'); }
+    function openTema4Subtopic(id) { document.getElementById('tema4-grid-menu')?.classList.add('hidden'); document.getElementById('t4-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.t4-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`t4-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
 
     function backToFyq1Grid() { document.querySelectorAll('.fq1-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById('fyq1-grid-menu')?.classList.remove('hidden'); document.getElementById('fyq1-subtopic-back-bar')?.classList.add('hidden'); }
     function openFyq1Subtopic(id) { document.getElementById('fyq1-grid-menu')?.classList.add('hidden'); document.getElementById('fyq1-subtopic-back-bar')?.classList.remove('hidden'); document.querySelectorAll('.fq1-subtopic-panel').forEach(p => p.classList.add('hidden')); document.getElementById(`fq1-subtopic-${id}`)?.classList.remove('hidden'); recordInteraction(id); }
@@ -2001,82 +2057,40 @@
       document.getElementById('btn-cancel-demo').textContent = isCancelled ? '↺ Restaurar fracción' : '✂️ Tachando factores repetidos';
     }
 
-    const sectionVideos = {
-      identidades: [
-        { title: 'Identidades Notables: Binomio al cuadrado y Suma por diferencia (Susi Profe)', url: 'https://www.youtube.com/watch?v=goHUDRbeejM' },
-        { title: 'Ejercicios de Identidades Notables paso a paso (Susi Profe)', url: 'https://www.youtube.com/watch?v=sSUXaJ4VKzw' }
-      ],
-      factorizacion: [
-        { title: 'Cómo Factorizar Polinomios: Ruffini, Raíces y Factores (Susi Profe)', url: 'https://www.youtube.com/watch?v=iNCssLN_zts' },
-        { title: 'Factor común, Ruffini y Productos Notables (Susi Profe)', url: 'https://www.youtube.com/watch?v=Yng9FbUK2MY' }
-      ],
-      fracciones: [
-        { title: 'Simplificar Fracciones Algebraicas y m.c.m. 4º ESO (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+fracciones+algebraicas+4+eso' }
-      ],
-      problemas: [
-        { title: 'Problemas con Ecuaciones y Polinomios 4º ESO (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+problemas+ecuaciones+4+eso' }
-      ],
-      t2_propiedades: [
-        { title: 'Radicales: Propiedades, Simplificación y Extracción (Susi Profe)', url: 'https://www.youtube.com/watch?v=Cfl8HcObbGA' }
-      ],
-      t2_sumaresta: [
-        { title: 'Suma y Resta de Radicales 4º ESO (Susi Profe)', url: 'https://www.youtube.com/watch?v=Cfl8HcObbGA' }
-      ],
-      t2_producto: [
-        { title: 'Multiplicación y División de Radicales con distinto índice (Susi Profe)', url: 'https://www.youtube.com/watch?v=Cfl8HcObbGA' }
-      ],
-      t2_racionalizacion: [
-        { title: 'Racionalización de Radicales desde cero (Susi Profe)', url: 'https://www.youtube.com/watch?v=1RxpHLIcQUk' },
-        { title: 'Racionalizar usando Identidades Notables / Conjugado (Susi Profe)', url: 'https://www.youtube.com/watch?v=E8WQ3e5Xa-E' }
-      ],
-      t3_teoria: [
-        { title: 'Método de Gauss para Sistemas 3x3 paso a paso (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+metodo+de+gauss+3x3' }
-      ],
-      t3_sistemas: [
-        { title: 'Sistemas de Ecuaciones 3x3 por Gauss (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+metodo+de+gauss+3x3' }
-      ],
-      t3_problemas1: [
-        { title: 'Problemas de Sistemas de 3 Ecuaciones con 3 Incógnitas (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+problemas+sistemas+3+ecuaciones' }
-      ],
-      t3_problemas2: [
-        { title: 'Más Problemas de Sistemas 3x3 por Gauss (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+problemas+sistemas+3+ecuaciones' }
-      ],
-      t4_intervalos: [
-        { title: 'Intervalos y Semirrectas: Tipos, Unión e Intersección 4º ESO (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+intervalos+y+semirrectas+4+eso' }
-      ],
-      t4_grado1: [
-        { title: 'Inecuaciones de Primer Grado y Sistemas 4º ESO (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+inecuaciones+primer+grado+4+eso' }
-      ],
-      t4_grado2: [
-        { title: 'Inecuaciones de Segundo Grado y Racionales 4º ESO (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+inecuaciones+segundo+grado+y+racionales' }
-      ],
-      t4_dosincog: [
-        { title: 'Inecuaciones con Dos Incógnitas y Semiplanos (Susi Profe)', url: 'https://www.youtube.com/results?search_query=Susi+Profe+inecuaciones+dos+incognitas' }
-      ]
-    };
-
-    function renderSectionVideos() {
-      Object.entries(sectionVideos).forEach(([group, vids]) => {
-        const exContainer = document.getElementById(`section-exercises-${group}`);
-        if (!exContainer || document.getElementById(`section-videos-${group}`)) return;
-        const box = document.createElement('div');
-        box.id = `section-videos-${group}`;
-        box.className = 'bg-rose-50/90 border-2 border-rose-200 rounded-3xl p-6 shadow-sm';
-        box.innerHTML = `<h4 class="text-lg font-extrabold text-rose-900 mb-3">🎥 Vídeos recomendados (4º ESO · Español · Mismo método)</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${vids.map(v => `<a href="${v.url}" target="_blank" rel="noopener" class="flex items-center gap-3 bg-white hover:bg-rose-100 text-rose-900 border-2 border-rose-300 text-sm font-bold px-4 py-3.5 rounded-2xl shadow-sm transition"><span class="text-xl shrink-0">▶️</span><span>${v.title}</span></a>`).join('')}</div>`;
-        exContainer.parentNode.insertBefore(box, exContainer);
-      });
-    }
-
-    // EJERCICIOS POR SECCIÓN Y EXÁMENES
+    // EJERCICIOS POR SECCIÓN Y EXÁMENES (CON GUÍA DE ESTUDIO DOBLE PDF + PÁGINA + VÍDEOS + EJERCICIOS)
     function renderSectionExercises() {
       const groups = ['identidades','factorizacion','fracciones','problemas','t2_propiedades','t2_sumaresta','t2_producto','t2_racionalizacion','t3_teoria','t3_sistemas','t3_problemas1','t3_problemas2','t4_intervalos','t4_grado1','t4_grado2','t4_dosincog','fq1_hidruros','fq1_oxidos','fq1_salesbin','fq1_ternarios','fq1_iones'];
       groups.forEach(group => {
         const container = document.getElementById(`section-exercises-${group}`); if (!container) return;
         const list = sectionExercises.filter(ex => ex.subtopic === group);
-        container.innerHTML = `<div class="bg-white rounded-3xl border-l-8 border-amber-400 shadow-sm p-6"><h3 class="text-lg font-extrabold text-marista-dark mb-4">📝 Ejercicios de esta sección (autocorregibles)</h3><div class="space-y-4">${list.map(ex => {
+        const guide = PDF_STUDY_GUIDE[group];
+        const videos = SECTION_VIDEOS[group] || [];
+        const guideHtml = guide ? `
+          <div class="bg-sky-50 border-2 border-sky-300 rounded-3xl p-5 shadow-sm text-sm text-slate-800 space-y-2 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider bg-marista text-white px-3 py-1 rounded-full">📖 Estudio doble: PDF + Web</span>
+              <span class="text-xs font-extrabold text-marista-dark bg-white px-3 py-1 rounded-full border border-sky-200">📍 ${guide.pages}</span>
+            </div>
+            <p><strong>📄 PDF a abrir:</strong> <span class="font-mono text-xs bg-white px-2 py-0.5 rounded border border-sky-200">${guide.pdf}</span></p>
+            <p><strong>👀 Qué mirar ahora:</strong> ${guide.read}</p>
+            <p><strong>✍️ Qué ejercicios hacer:</strong> ${guide.practice}</p>
+          </div>
+        ` : '';
+        const videosHtml = videos.length ? `
+          <div class="bg-rose-50 border-2 border-rose-200 rounded-3xl p-5 shadow-sm text-sm mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider bg-rose-600 text-white px-3 py-1 rounded-full">🎬 Vídeos recomendados</span>
+              <span class="text-[11px] font-bold text-rose-800">Mismo método paso a paso que tus profes</span>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              ${videos.map(v => `<a href="${v.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white hover:bg-rose-600 text-rose-800 hover:text-white border-2 border-rose-300 hover:border-rose-600 font-bold text-xs px-4 py-2.5 rounded-2xl shadow-sm transition min-h-[44px]"><span>▶️</span><span>${v.label}</span></a>`).join('')}
+            </div>
+          </div>
+        ` : '';
+        container.innerHTML = `${guideHtml}${videosHtml}<div class="bg-white rounded-3xl border-l-8 border-amber-400 shadow-sm p-6"><h3 class="text-lg font-extrabold text-marista-dark mb-4">📝 Ejercicios de esta sección (autocorregibles)</h3><div class="space-y-4">${list.map(ex => {
           const st = progress.exerciseStatus[ex.id];
           const badge = st==='correct' ? '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">✅ ¡Bien!</span>' : st==='wrong' ? '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">❌ Revisa</span>' : '<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Pendiente</span>';
-          return `<div id="card-${ex.id}" class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4"><div class="flex justify-between mb-2"><span class="text-xs font-bold bg-indigo-50 text-indigo-800 px-2.5 py-1 rounded-full">📄 ${ex.ref}</span><span id="status-${ex.id}">${badge}</span></div><p class="font-bold text-slate-800 text-sm mb-2">${formatMathHTML(ex.title)}</p><div class="flex flex-wrap gap-2"><input id="input-${ex.id}" type="text" placeholder="${ex.placeholder}" class="flex-1 min-w-[180px] px-4 py-2 rounded-xl border border-slate-300 bg-white font-mono text-sm"><button onclick="checkSectionExercise('${ex.id}')" class="bg-marista text-white font-bold text-sm px-4 py-2 rounded-xl">Comprobar</button><button onclick="document.getElementById('pdf-res-${ex.id}').classList.toggle('hidden')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-3 py-2 rounded-xl transition">👁️ Ver resultado (PDF)</button></div><div id="feedback-${ex.id}" class="mt-2 text-xs font-semibold hidden"></div><div id="pdf-res-${ex.id}" class="mt-2 text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl px-3 py-2 hidden"><strong>Resultado en el PDF (${ex.ref}):</strong> <span class="font-mono font-bold">${formatMathHTML(ex.pdfResult)}</span></div></div>`;
+          return `<div id="card-${ex.id}" class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4"><div class="flex justify-between mb-2"><span class="text-xs font-bold bg-indigo-50 text-indigo-800 px-2.5 py-1 rounded-full">📄 ${ex.ref}</span><span id="status-${ex.id}">${badge}</span></div><p class="font-bold text-slate-800 text-sm mb-2">${ex.title}</p><div class="flex gap-2"><input id="input-${ex.id}" type="text" placeholder="${ex.placeholder}" class="flex-1 px-4 py-2 rounded-xl border border-slate-300 bg-white font-mono text-sm"><button onclick="checkSectionExercise('${ex.id}')" class="bg-marista text-white font-bold text-sm px-4 py-2 rounded-xl">Comprobar</button></div><div id="feedback-${ex.id}" class="mt-2 text-xs font-semibold hidden"></div></div>`;
         }).join('')}</div></div>`;
       });
     }
@@ -2160,7 +2174,7 @@
 
     function renderReviewList(cid, list) {
       const c = document.getElementById(cid); if (!c) return;
-      c.innerHTML = list.map(ex => `<div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm"><span class="text-xs font-bold bg-indigo-50 text-indigo-800 px-2.5 py-1 rounded-full">📄 ${ex.ref}</span><p class="font-extrabold text-slate-800 my-2">${formatMathHTML(ex.title)}</p><button onclick="document.getElementById('sol-${ex.id}').classList.toggle('hidden')" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl">👁️ Ver solución</button><div id="sol-${ex.id}" class="hidden mt-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-sm"><ol class="list-decimal list-inside mb-2">${ex.steps.map(s=>`<li>${formatMathHTML(s)}</li>`).join('')}</ol><b>Resultado: ${formatMathHTML(ex.pdfResult)}</b></div></div>`).join('');
+      c.innerHTML = list.map(ex => `<div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm"><span class="text-xs font-bold bg-indigo-50 text-indigo-800 px-2.5 py-1 rounded-full">📄 ${ex.ref}</span><p class="font-extrabold text-slate-800 my-2">${ex.title}</p><button onclick="document.getElementById('sol-${ex.id}').classList.toggle('hidden')" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl">👁️ Ver solución</button><div id="sol-${ex.id}" class="hidden mt-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-sm"><ol class="list-decimal list-inside mb-2">${ex.steps.map(s=>`<li>${s}</li>`).join('')}</ol><b>Resultado: ${ex.pdfResult}</b></div></div>`).join('');
     }
     function setReviewOrder(m) { let l=[...reviewData.t1]; if(m==='random') l.sort(()=>Math.random()-0.5); renderReviewList('review-exercises-container', l); }
     function setTema2ReviewOrder(m) { let l=[...reviewData.t2]; if(m==='random') l.sort(()=>Math.random()-0.5); renderReviewList('t2-review-exercises-container', l); }
@@ -2211,77 +2225,30 @@
               <span class="text-xs font-bold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full">${ex.block}</span>
               <span class="text-xs font-semibold text-slate-500">${ex.exam} · pág. ${ex.page}</span>
             </div>
-            <span class="text-xs font-bold text-marista bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">📄 CORRECCIÓN ,EXÁMENES.pdf · Pág. ${ex.page}</span>
+            <a href="CORRECCIÓN ,EXÁMENES.pdf#page=${ex.page}" target="_blank" rel="noopener" class="text-xs font-bold text-marista bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1 rounded-full transition">📄 Abrir PDF (pág. ${ex.page})</a>
           </div>
-          <p class="font-extrabold text-slate-800 text-sm sm:text-base my-2">${formatMathHTML(ex.title)}</p>
+          <p class="font-extrabold text-slate-800 text-sm sm:text-base my-2">${ex.title}</p>
           <button onclick="document.getElementById('rx-sol-${ex.id}').classList.toggle('hidden')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">👁️ Ver corrección</button>
           <div id="rx-sol-${ex.id}" class="hidden mt-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-sm text-emerald-950">
             <ol class="list-decimal list-inside space-y-1 mb-2">${ex.steps.map(s => `<li>${s}</li>`).join('')}</ol>
-            <p class="font-extrabold text-emerald-900">Resultado: ${formatMathHTML(ex.result)}</p>
+            <p class="font-extrabold text-emerald-900">Resultado: ${ex.result}</p>
           </div>
         </div>
       `).join('');
-    }
-
-    function openTutorialModal() {
-      document.getElementById('tutorial-modal')?.classList.remove('hidden');
-    }
-    function closeTutorialModal() {
-      document.getElementById('tutorial-modal')?.classList.add('hidden');
-      try { localStorage.setItem('superguia_tutorial_seen', '1'); } catch (e) {}
-    }
-
-    const planningAlerts = {
-      '09:30': '📚 ¡09:30! Hora de empezar el Bloque 1 (Teoría + Vídeos)',
-      '11:30': '☕ ¡11:30! Toca descanso de 30 minutos',
-      '12:00': '💻 ¡12:00! Vuelta al Bloque 2 (Simuladores + Ejercicios)',
-      '13:30': '☕ ¡13:30! Toca descanso de 30 minutos',
-      '14:00': '📝 ¡14:00! Bloque 3 (Repaso y corrección)',
-      '15:00': '🍽️ ¡15:00! Hora de comer y descansar',
-      '16:30': '🔥 ¡16:30! Vuelta por la tarde: Bloque 4 (Problemas)',
-      '18:00': '🥪 ¡18:00! Hora de merendar (30 minutos)',
-      '18:30': '🎯 ¡18:30! Último empujón: Modo Examen',
-      '20:00': '🎉 ¡20:00! Fin del estudio por hoy. ¡A descansar!'
-    };
-    let lastPlanningAlertMinute = '';
-    function checkPlanningSchedule() {
-      const now = new Date();
-      const day = now.getDay();
-      if (day === 0 || day === 6) return; // Sábados y domingos no se estudia
-      const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-      if (planningAlerts[hhmm] && lastPlanningAlertMinute !== hhmm) {
-        lastPlanningAlertMinute = hhmm;
-        const msg = planningAlerts[hhmm];
-        showToast(msg);
-        if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification('Super Guia J — Planning', { body: msg });
-        }
-      }
-    }
-    function enableScheduleNotifications() {
-      if (!('Notification' in window)) { showToast('Tu navegador no soporta notificaciones de escritorio, pero verás los avisos en pantalla.'); return; }
-      Notification.requestPermission().then(p => {
-        showToast(p === 'granted' ? '🔔 ¡Avisos del horario activados!' : 'Verás los avisos dentro de la web.');
-      });
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       loadFocusSettings();
       updateFocusUI();
       restartFocusTimer();
+      updatePhaseBanner();
+      setInterval(updatePhaseBanner, 1000);
       updateSquareDemo(); renderRuffini(); renderGauss(); setIntervalDemo('closed');
-      document.querySelectorAll('code').forEach(el => { if (el.textContent.includes('√') || el.textContent.includes('/')) el.innerHTML = formatMathHTML(el.textContent); });
-      renderSectionVideos();
       renderSectionExercises();
       setReviewOrder('sorted'); setTema2ReviewOrder('sorted'); setTema3ReviewOrder('sorted'); setTema4ReviewOrder('sorted'); setFyq1ReviewOrder('sorted');
       generateExamSet('random'); generateTema2ExamSet('random'); generateTema3ExamSet('random'); generateTema4ExamSet('random'); generateFyq1ExamSet('random');
       generateRealExamSet();
       updateProgressUI();
-      checkPlanningSchedule();
-      setInterval(checkPlanningSchedule, 30000);
-      try {
-        if (!localStorage.getItem('superguia_tutorial_seen')) openTutorialModal();
-      } catch (e) {}
     });
   </script>
 </body>
